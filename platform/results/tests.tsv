@@ -1,0 +1,3 @@
+release of a new version	requests=1000	failed=0	failing_period_s=0	longest_full_outage_s=0	median_ms=14	p99_ms=33
+broken release, stopped and removed	requests=2000	failed=0	failing_period_s=0	longest_full_outage_s=0	median_ms=13	p99_ms=24
+return to the previous version	requests=1000	failed=0	failing_period_s=0	longest_full_outage_s=0	median_ms=14	p99_ms=31

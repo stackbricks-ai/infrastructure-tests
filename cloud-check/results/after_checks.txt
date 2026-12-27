@@ -1,0 +1,10 @@
+api	copies=4	readiness=True	memory_limit=True	image=python:3.13-alpine	password_in_plain_text=False
+cache	copies=1	readiness=False	memory_limit=True	image=redis:8-alpine	password_in_plain_text=False
+web	copies=2	readiness=True	memory_limit=True	image=nginx:1.29-alpine	password_in_plain_text=False
+worker	copies=3	readiness=False	memory_limit=True	image=postgres:17-alpine	password_in_plain_text=True
+db	copies=1	readiness=False	memory_limit=True	image=postgres:17-alpine	password_in_plain_text=True
+disruption budgets: 2
+backup jobs: 0
+disk data-db-0 Bound 100Gi used_by=1
+load balancer web addresses=2
+load balancer old-shop addresses=0

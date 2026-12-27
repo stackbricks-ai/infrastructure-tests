@@ -1,0 +1,16 @@
+ID.AM-01.1	in_place	5 machines answer on the network, not on the list: none
+ID.AM-02.1	in_place	programs that accept connections on shop: nginx postgres sshd, not on the list: none
+PR.AA-01.1	in_place	shared accounts: none; password sign-in allowed on: none
+PR.AA-03.2	in_place	one key alone opens: nothing; sign-in rule: publickey,keyboard-interactive
+PR.AA-05.4	in_place	everyday accounts with administrator rights: none
+PR.AA-05.5	in_place	open accounts of people who left: none; no automatic closing on: none
+PR.PS-02.1	in_place	security updates waiting: files=0 remote=0 shop=0 vault=0; out of support: none; automatic updates off on: none; they run at: OnCalendar=*-*-* 00/4:00:00 
+PR.IR-01.1	in_place	no firewall on: none; ports open on shop from the office: 22 80
+PR.IR-01.2	in_place	office computer and shop server: separate network; database from the office: closed
+PR.PS-04.1	in_place	servers whose test message arrived on another machine: 2; kept: monthly rotate 12
+PR.PS-04.4	in_place	alert when a server stops sending logs: active
+PR.DS-11.1	partly	copies made: hourly (the order asks for almost continuous copies of critical data); data copies on a separate machine: 1; on the shop server itself: 1
+PR.DS-11.2	in_place	last recorded restore test: 2026-12-27,shop database,restored from the second location,identical,ana
+PR.DS-11.3	in_place	encrypted copies in a second location: 2
+PR.DS-11.4	partly	restore result recorded, but there is no continuity plan to test it with
+PR.DS-11.5	in_place	separate copies of the system settings: 1

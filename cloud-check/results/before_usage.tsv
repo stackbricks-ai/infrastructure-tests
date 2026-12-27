@@ -1,0 +1,7 @@
+app	copies	cpu_requested_m	cpu_peak_m	mem_requested_Mi	mem_peak_Mi
+api	4	800	44	2048	12
+cache	1	200	4	1024	6
+db	1	800	95	4096	27
+web	1	200	4	512	4
+worker	3	800	9	1024	0
+total	10	6800	306

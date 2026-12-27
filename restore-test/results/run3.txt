@@ -1,0 +1,27 @@
+Test environment has no way out to other systems	0.0	0.0	ok
+Backup files are complete (checksums match)	0.0	0.0	ok
+New database server started	0.1	0.5	ok
+First database restore	0.6	0.0	FAILED
+Repair: database accounts created by hand	0.7	0.0	ok
+Second database restore	0.8	4.5	ok
+Files restored	5.3	0.8	ok
+First application start	6.1	1.0	FAILED
+Repair: missing application key replaced	7.1	0.0	ok
+Second application start	7.2	1.0	ok
+Test user signs in	8.2	0.0	ok
+Agreed order opens with the right total	8.2	0.2	ok
+Its delivery note opens	8.4	0.0	ok
+TOTAL	8.5
+customers|20000|20000
+orders|1200960|1200000
+order lines|3602880|3600000
+documents|24123|23163
+order value|2676372915.16|2674273108.33
+line value|2676372915.16|2674273108.33
+paid orders|1197380|1196680
+latest order|2026-12-22 11:39:54|2026-12-22 01:59:24
+orders missing 960 | orders with an old status 700
+documents without a file: 267 of 23163; files restored 22896
+first and last order without a file|2026-12-21 22:00|2026-12-22 01:59
+opening the note of order 1199734: {"error": "document missing"}
+wrong password: 401  no sign-in: 401

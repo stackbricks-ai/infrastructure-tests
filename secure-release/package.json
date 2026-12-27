@@ -1,0 +1,9 @@
+{
+  "name": "stackbricks-demo-export",
+  "version": "1.0.0",
+  "description": "Demonstration program for a signed release. Not a product.",
+  "private": true,
+  "license": "UNLICENSED",
+  "bin": { "demo-export": "bin/export.js" },
+  "dependencies": { "lodash": "4.17.20", "minimist": "1.2.5" }
+}

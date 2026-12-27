@@ -1,0 +1,16 @@
+# Infrastructure tests by StackBricks
+
+Five tests that we ran on our own demonstration systems on 27 December 2026. You can read the scripts, check the measurements and run them yourself.
+No client systems and no client data. We built the gaps in on purpose, and the passwords in the scripts exist only here.
+
+| Test | What it shows | Report |
+|---|---|---|
+| [restore-test](restore-test) | A shop is deleted and restored from its backups. 960 orders are lost, because the database was copied once a night. | [stackbricks.com/recovery](https://stackbricks.com/recovery/) |
+| [cloud-check](cloud-check) | The same shop on five servers and then on three, with its outages measured before and after the corrections. | [stackbricks.com/cloud-check](https://stackbricks.com/cloud-check/) |
+| [platform](platform) | A platform is deleted and rebuilt from code in 66 seconds, with the same data. A broken release stops by itself. | [stackbricks.com/platform](https://stackbricks.com/platform/) |
+| [nis2-check](nis2-check) | Sixteen controls from the Romanian NIS2 rules, checked on two servers before and after the fixes: one in place, then 14. | [stackbricks.com/nis2-example](https://stackbricks.com/nis2-example/) |
+| [secure-release](secure-release) | A software release gets a component list, a scan and a signature. Known weaknesses with a fix go from 65 to none. | [stackbricks.com/secure-releases](https://stackbricks.com/secure-releases/) |
+
+The numbers in the reports come from the `results` folder of each test. Your own numbers will differ with the machine and the date.
+
+STACKBRICKS S.R.L., Bucharest. Questions: liviu@stackbricks.com

@@ -1,0 +1,12 @@
+NAME                      READY   STATUS    RESTARTS   AGE    IP            NODE           NOMINATED NODE   READINESS GATES
+api-f7948bc45-6mkx4       1/1     Running   0          37s    10.244.5.9    shop-worker3   <none>           <none>
+api-f7948bc45-dlgm6       1/1     Running   0          37s    10.244.3.7    shop-worker    <none>           <none>
+api-f7948bc45-g5cvr       1/1     Running   0          35s    10.244.5.10   shop-worker3   <none>           <none>
+api-f7948bc45-s8tbk       1/1     Running   0          34s    10.244.3.8    shop-worker    <none>           <none>
+cache-5f6b6559d4-sntbk    1/1     Running   0          114s   10.244.3.5    shop-worker    <none>           <none>
+db-0                      1/1     Running   0          112s   10.244.1.6    shop-worker2   <none>           <none>
+web-5c576685dc-mkfwp      1/1     Running   0          33s    10.244.5.11   shop-worker3   <none>           <none>
+web-5c576685dc-vhc7q      1/1     Running   0          37s    10.244.1.9    shop-worker2   <none>           <none>
+worker-6bfbb84674-j8ssd   1/1     Running   0          115s   10.244.3.4    shop-worker    <none>           <none>
+worker-6bfbb84674-mzrgk   1/1     Running   0          111s   10.244.1.7    shop-worker2   <none>           <none>
+worker-6bfbb84674-twgb2   1/1     Running   0          100s   10.244.5.5    shop-worker3   <none>           <none>

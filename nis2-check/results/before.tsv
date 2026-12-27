@@ -1,0 +1,16 @@
+ID.AM-01.1	partly	3 machines answer on the network, not on the list: files
+ID.AM-02.1	partly	programs that accept connections on shop: nginx postgres sshd vsftpd, not on the list: postgres vsftpd
+PR.AA-01.1	partly	shared accounts: files:support shop:support; password sign-in allowed on: files shop
+PR.AA-03.2	missing	one key alone opens: files shop; sign-in rule: any
+PR.AA-05.4	missing	everyday accounts with administrator rights: files:ana files:bogdan files:maria files:support shop:ana shop:bogdan shop:maria shop:support
+PR.AA-05.5	missing	open accounts of people who left: files:maria shop:maria; no automatic closing on: files shop
+PR.PS-02.1	missing	security updates waiting: files=17 shop=46; out of support: files (support ended 2025-05-29); automatic updates off on: files shop
+PR.IR-01.1	missing	no firewall on: files shop; ports open on shop from the office: 21 22 80 5432
+PR.IR-01.2	missing	office computer and shop server: same network; database from the office: reachable
+PR.PS-04.1	partly	servers whose test message arrived on another machine: 0; kept: rotate 4 weekly on the same machine
+PR.PS-04.4	missing	alert when a server stops sending logs: none
+PR.DS-11.1	partly	copies made: daily (the order asks for almost continuous copies of critical data); data copies on a separate machine: 0; on the shop server itself: 1
+PR.DS-11.2	missing	last recorded restore test: none
+PR.DS-11.3	missing	encrypted copies in a second location: 0
+PR.DS-11.4	missing	no continuity plan and no recorded test
+PR.DS-11.5	in_place	separate copies of the system settings: 1

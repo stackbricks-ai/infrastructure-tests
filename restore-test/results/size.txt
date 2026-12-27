@@ -1,0 +1,6 @@
+573 MB|600906775
+total 56892
+-rw-r--r-- 1 root     root          155 Dec 27 11:55 SHA256SUMS
+-rw-r--r-- 1 root     root      1496935 Dec 27 11:55 files.tar.gz
+-rw-r--r-- 1 postgres postgres 56752771 Dec 27 11:55 shop.dump
+24123

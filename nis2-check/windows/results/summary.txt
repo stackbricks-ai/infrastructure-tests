@@ -1,0 +1,5 @@
+Microsoft Windows Server 2025 Datacenter build 26100, PowerShell 5.1.26100.34029
+before	23 seconds	settings changed by the check: 0 of 1326 compared
+restored files: 200, identical: True
+after	8 seconds	settings changed by the check: 0 of 1329 compared
+refused readings that still look clean: 0

@@ -1,0 +1,17 @@
+ID.AM-01.1	by_hand	NOT READ, refused: ec2:describe_instances rds:describe_db_instances. 0 servers and databases in 2 regions; without an owner tag: none seen
+ID.AM-02.1	by_hand	NOT READ, refused: ec2:describe_instances ssm:describe_instance_information. servers that Systems Manager cannot see, so their software is unknown: none seen. Compare the software of the others with the list
+PR.AA-01.1	by_hand	NOT READ, refused: iam:list_users iam:get_account_summary. accounts with a password that belong to no person on the list: none seen; root access keys: 0; access keys older than 90 days: none seen
+PR.AA-03.2	by_hand	NOT READ, refused: iam:list_users iam:get_account_summary. accounts with a password and no second step: none seen; second step on root, or no root password: no. If people sign in through IAM Identity Center, check its settings by hand
+PR.AA-05.4	by_hand	NOT READ, refused: iam:list_users. everyday accounts with AdministratorAccess: none seen. Custom policies need a look by hand
+PR.AA-05.5	by_hand	NOT READ, refused: iam:list_users. open accounts of people who left: none seen. Ask who closes accounts, and how fast
+PR.PS-02.1	by_hand	NOT READ, refused: ec2:describe_instances rds:describe_db_instances. servers with updates missing: none seen; no patch report from: none seen; databases without automatic minor updates: none seen
+PR.IR-01.1	by_hand	NOT READ, refused: ec2:describe_security_groups ec2:describe_network_interfaces. ports open to the whole internet, besides 80 and 443: none seen
+PR.IR-01.2	by_hand	NOT READ, refused: rds:describe_db_instances ec2:describe_instances ec2:describe_vpcs. databases with a public address: none seen; servers in the default network: none seen. Compare the networks with the drawing
+PR.PS-04.1	by_hand	NOT READ, refused: cloudtrail:describe_trails. account log for all regions: none seen; protected against changes: none seen; owned by another account: none seen. Check how long the bucket keeps it
+PR.PS-04.4	by_hand	NOT READ, refused: events:list_rules. rules that report when the account log is stopped: none seen. Test one with the customer
+PR.DS-11.1	by_hand	NOT READ, refused: rds:describe_db_instances. databases without automatic copies: none seen; AWS Backup plans: none seen. Compare how often copies are made with how much data the company can lose
+PR.DS-11.2	missing	last recorded restore test: none
+PR.DS-11.3	by_hand	NOT READ, refused: backup:list_backup_plans sts:get_caller_identity. plans that copy to another region or account: none seen. Look at the date of the newest copy there
+PR.DS-11.4	missing	no recorded test to compare with the continuity plan
+PR.DS-11.5	by_hand	ask how the account would be rebuilt: code, templates or notes, and where they are kept
+refused	-	ec2:describe_instances rds:describe_db_instances ssm:describe_instance_information iam:list_users iam:get_account_summary ec2:describe_network_interfaces ec2:describe_security_groups ec2:describe_vpcs cloudtrail:describe_trails sts:get_caller_identity events:list_rules backup:list_backup_plans

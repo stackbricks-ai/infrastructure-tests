@@ -1,0 +1,7 @@
+N                    CPU   MEM
+shop-control-plane   2     8121048Ki
+shop-worker          2     8121048Ki
+shop-worker2         2     8121048Ki
+shop-worker3         2     8121048Ki
+shop-worker4         2     8121048Ki
+shop-worker5         2     8121048Ki

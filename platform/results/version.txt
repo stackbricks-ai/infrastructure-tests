@@ -1,0 +1,6 @@
+Client Version: v1.37.4
+Kustomize Version: v5.8.1
+Server Version: v1.37.0
+Terraform v1.17.3
+on linux_amd64
+

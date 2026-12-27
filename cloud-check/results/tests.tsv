@@ -1,0 +1,6 @@
+before, traffic	requests=6000	failed=0	failing_period_s=0	longest_full_outage_s=0	median_ms=4	p99_ms=9
+before, planned maintenance	requests=1200	failed=41	failing_period_s=66	longest_full_outage_s=4	median_ms=4	p99_ms=21
+before, sudden loss	requests=5400	failed=3522	failing_period_s=352	longest_full_outage_s=352	median_ms=4	p99_ms=14
+after, traffic	requests=6000	failed=0	failing_period_s=0	longest_full_outage_s=0	median_ms=4	p99_ms=9
+after, planned maintenance	requests=1200	failed=0	failing_period_s=0	longest_full_outage_s=0	median_ms=4	p99_ms=16
+after, sudden loss	requests=3000	failed=392	failing_period_s=121	longest_full_outage_s=1	median_ms=4	p99_ms=9

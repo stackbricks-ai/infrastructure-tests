@@ -1,0 +1,8 @@
+customers|20000
+orders|1200000
+order lines|3600000
+documents|23163
+order value|2674273108.33
+line value|2674273108.33
+paid orders|1196680
+latest order|2026-12-22 01:59:24

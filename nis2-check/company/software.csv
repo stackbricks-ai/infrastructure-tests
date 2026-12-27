@@ -1,0 +1,3 @@
+process,use,owner
+nginx,web server,ana
+sshd,remote sign-in,ana

@@ -1,0 +1,116 @@
+
+=== 17:01:12 build
+Installing LXD snap, please be patient.
+To start your first container, try: lxc launch ubuntu:24.04
+Or for a virtual machine: lxc launch ubuntu:24.04 --vm
+
+Network office created
+Launching shop
+Launching desk
+Launching files
+Synchronizing state of unattended-upgrades.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install disable unattended-upgrades
+Removed "/etc/systemd/system/timers.target.wants/apt-daily.timer".
+Removed "/etc/systemd/system/timers.target.wants/apt-daily-upgrade.timer".
+Removed "/etc/systemd/system/multi-user.target.wants/unattended-upgrades.service".
+installed: nginx 1.24.0-2ubuntu7.17, openssh-server 1:9.6p1-3ubuntu13.20, postgresql-16 16.15-0ubuntu0.24.04.1, vsftpd 3.0.5-0ubuntu3.1,
+/usr/bin/nmap
+/usr/bin/oathtool
+/usr/bin/expect
+total 3712
+-rw-r--r-- 1 root root 3232726 Dec 27 17:04 data.dump
+-rw-r--r-- 1 root root  564041 Dec 27 17:04 system.tar.gz
++-------+---------+--------------------+
+| NAME  |  STATE  |        IPV4        |
++-------+---------+--------------------+
+| desk  | RUNNING | 10.10.1.12 (eth0)  |
++-------+---------+--------------------+
+| files | RUNNING | 10.10.1.242 (eth0) |
++-------+---------+--------------------+
+| shop  | RUNNING | 10.10.1.25 (eth0)  |
++-------+---------+--------------------+
+
+=== 17:04:24 check before
+ID.AM-01.1	partly	3 machines answer on the network, not on the list: files
+ID.AM-02.1	partly	programs that accept connections on shop: nginx postgres sshd vsftpd, not on the list: postgres vsftpd
+PR.AA-01.1	partly	shared accounts: files:support shop:support; password sign-in allowed on: files shop
+PR.AA-03.2	missing	one key alone opens: files shop; sign-in rule: any
+PR.AA-05.4	missing	everyday accounts with administrator rights: files:ana files:bogdan files:maria files:support shop:ana shop:bogdan shop:maria shop:support
+PR.AA-05.5	missing	open accounts of people who left: files:maria shop:maria; no automatic closing on: files shop
+PR.PS-02.1	missing	security updates waiting: files=17 shop=46; out of support: files (support ended 2025-05-29); automatic updates off on: files shop
+PR.IR-01.1	missing	no firewall on: files shop; ports open on shop from the office: 21 22 80 5432
+Connection to 10.10.1.25 5432 port [tcp/postgresql] succeeded!
+PR.IR-01.2	missing	office computer and shop server: same network; database from the office: reachable
+PR.PS-04.1	partly	servers whose test message arrived on another machine: 0; kept: rotate 4 weekly on the same machine
+PR.PS-04.4	missing	alert when a server stops sending logs: none
+PR.DS-11.1	partly	copies made: daily (the order asks for almost continuous copies of critical data); data copies on a separate machine: 0; on the shop server itself: 1
+PR.DS-11.2	missing	last recorded restore test: none
+PR.DS-11.3	missing	encrypted copies in a second location: 0
+PR.DS-11.4	missing	no continuity plan and no recorded test
+PR.DS-11.5	in_place	separate copies of the system settings: 1
+before: 1 in_place 10 missing 5 partly
+
+=== 17:04:49 corrections
+Network servers created
+Network safe created
+Network away created
+Launching files
+Launching vault
+Launching remote
+Firewall is active and enabled on system startup
+Firewall is active and enabled on system startup
+Firewall is active and enabled on system startup
+Firewall is active and enabled on system startup
+total 3712
+-rw-r----- 1 root root 3232726 Dec 27 17:08 data-20261227-1708.dump
+-rw-r----- 1 root root  561885 Dec 27 17:08 system-20261227-1708.tar.gz
+total 3712
+-rw-r--r-- 1 copies copies 3233710 Dec 27 17:08 data-20261227-1708.dump.age
+-rw-r--r-- 1 copies copies  562213 Dec 27 17:08 system-20261227-1708.tar.gz.age
+
+=== 17:10:28 tests
+key without code	ana@10.10.2.25: Permission denied (keyboard-interactive).
+key with a wrong code	0 sign-ins
+key with the right code	signed-in-as ana
+account of a person who left	maria@10.10.2.25: Permission denied (keyboard-interactive).
+administrator account with key, code and password	works-as-root
+everyday account asks for administrator rights	sudo: a password is required
+ana
+the shop still works	web page 200, orders 200000
+from the shop server to the backups	vault closed remote closed
+from the office to the servers	shop: 22 80 files: 22
+alerts while the logs arrive	0
+alert after the logs stopped	93 seconds
+total 1364
+-rw-r--r-- 1 syslog syslog 537581 Dec 27 17:14 files.log
+-rw-r--r-- 1 syslog syslog 854842 Dec 27 17:12 shop.log
+1798391322 no logs from shop
+1798391322 no logs from files
+1798391643 no logs from shop
+Launching restore
+restore from the second location, backup server switched off, database program already installed	1 seconds, shop 200000|50509996.36, restored 200000|50509996.36, identical
+
+=== 17:16:16 check after
+ID.AM-01.1	in_place	5 machines answer on the network, not on the list: none
+ID.AM-02.1	in_place	programs that accept connections on shop: nginx postgres sshd, not on the list: none
+PR.AA-01.1	in_place	shared accounts: none; password sign-in allowed on: none
+PR.AA-03.2	in_place	one key alone opens: nothing; sign-in rule: publickey,keyboard-interactive
+PR.AA-05.4	in_place	everyday accounts with administrator rights: none
+PR.AA-05.5	in_place	open accounts of people who left: none; no automatic closing on: none
+PR.PS-02.1	in_place	security updates waiting: files=0 remote=0 shop=0 vault=0; out of support: none; automatic updates off on: none; they run at: OnCalendar=*-*-* 00/4:00:00 
+PR.IR-01.1	in_place	no firewall on: none; ports open on shop from the office: 22 80
+PR.IR-01.2	in_place	office computer and shop server: separate network; database from the office: closed
+PR.PS-04.1	in_place	servers whose test message arrived on another machine: 2; kept: monthly rotate 12
+PR.PS-04.4	in_place	alert when a server stops sending logs: active
+PR.DS-11.1	partly	copies made: hourly (the order asks for almost continuous copies of critical data); data copies on a separate machine: 1; on the shop server itself: 1
+PR.DS-11.2	in_place	last recorded restore test: 2026-12-27,shop database,restored from the second location,identical,ana
+PR.DS-11.3	in_place	encrypted copies in a second location: 2
+PR.DS-11.4	partly	restore result recorded, but there is no continuity plan to test it with
+PR.DS-11.5	in_place	separate copies of the system settings: 1
+after: 14 in_place 2 partly
+
+=== 17:17:10 end
+before: 1 in_place 10 missing 5 partly
+after: 14 in_place 2 partly
+Client version: 6.10.3 LTS
+Server version: 6.10.3 LTS

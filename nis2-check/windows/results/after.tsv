@@ -1,0 +1,16 @@
+ID.AM-01.1	in_place	this server is on the equipment list: True; Microsoft Windows Server 2025 Datacenter 10.0.26100
+ID.AM-02.1	in_place	programs that accept connections, besides Windows itself: dockerd mqsvc vmms; not on the list: none
+PR.AA-01.1	in_place	enabled accounts that belong to no person on the list: none; accounts marked as needing no password: none; joined to a domain: False
+PR.AA-03.2	in_place	Remote Desktop on: False, network level authentication: True; SSH on: False; PowerShell remoting on: False; second-step program installed: none
+PR.AA-05.4	missing	everyday accounts with administrator rights: runneradmin; Windows LAPS sets a different administrator password on each machine: False
+PR.AA-05.5	by_hand	open accounts of people who left: none; ask who closes accounts, and how fast
+PR.PS-02.1	in_place	security updates waiting: 0 none; last update installed: 2026-12-09; automatic updates on: True; support ends: 2034-11-14
+PR.IR-01.1	partly	firewall off, or open by default, for: none; administration, file and database ports open to every address: 135; ports in use: 53 80 135 139 445 1801 2103 2105 2107 2179 49664 49665 49667 49668 49670 49671 49681 65420 65421
+PR.IR-01.2	by_hand	this server: 172.17.48.1/20 10.1.0.15/20. Scan from an office computer and compare the networks
+PR.PS-04.1	partly	security log: 1024 MB, mode Circular, oldest message 14 days old; sent to another machine: Windows forwarding False, programs: none
+PR.PS-04.4	missing	the logs leave this server nowhere, so nothing can notice when they stop
+PR.DS-11.1	partly	Windows Server Backup, last good copy: 2026-12-27 19:38, kept on: X:, on this same server: True; other backup programs: none. The order asks for almost continuous copies of critical data
+PR.DS-11.2	in_place	last recorded restore test: 2026-12-27 shop folder
+PR.DS-11.3	by_hand	ask to see the copy in the second location, with its date
+PR.DS-11.4	by_hand	compare the test with the continuity plan
+PR.DS-11.5	missing	Windows settings (system state) in the last Windows Server Backup copy: False

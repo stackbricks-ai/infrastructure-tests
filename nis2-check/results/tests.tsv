@@ -1,0 +1,13 @@
+key without code	ana@10.10.2.25: Permission denied (keyboard-interactive).
+key with a wrong code	0 sign-ins
+key with the right code	signed-in-as ana
+account of a person who left	maria@10.10.2.25: Permission denied (keyboard-interactive).
+administrator account with key, code and password	works-as-root
+everyday account asks for administrator rights	sudo: a password is required
+ana
+the shop still works	web page 200, orders 200000
+from the shop server to the backups	vault closed remote closed
+from the office to the servers	shop: 22 80 files: 22
+alerts while the logs arrive	0
+alert after the logs stopped	93 seconds
+restore from the second location, backup server switched off, database program already installed	1 seconds, shop 200000|50509996.36, restored 200000|50509996.36, identical

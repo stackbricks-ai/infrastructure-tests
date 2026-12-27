@@ -1,0 +1,151 @@
+
+=== 13:10:19 machine: 2 processors
+Terraform v1.17.3
+- Installed tehcyx/kind v0.13.0 (self-signed, key ID A8CCEA05E06A4307)
+- Installed hashicorp/random v3.9.1 (signed by HashiCorp)
+- Installed hashicorp/kubernetes v3.6.0 (signed by HashiCorp)
+sha256:41e531aee56a15776a179c2517ffb2f502c5cbf77595a5c6cfd2b4fd62d36763
+sha256:12be5ae0eca751600fc267d1d0e54e83d95a6d4d83c6ed06e065575a67ec7eec
+sha256:e84eb94e957d7b6f1b011936b2cd4ad6e7858df222b5db7bb5bbd9488d05acaa
+
+=== 13:10:30 1 build from an empty machine
+
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+Image: "shop:v3" with ID "sha256:e84eb94e957d7b6f1b011936b2cd4ad6e7858df222b5db7bb5bbd9488d05acaa" not yet present on node "staging-worker2", loading...
+kubernetes_deployment_v1.receiver: Creation complete after 1s [id=shop/receiver]
+kubernetes_deployment_v1.monitoring: Creation complete after 7s [id=shop/monitoring]
+kubernetes_stateful_set_v1.db: Creation complete after 15s [id=shop/db]
+kubernetes_deployment_v1.shop: Creating...
+kubernetes_deployment_v1.shop: Creation complete after 4s [id=shop/shop]
+Apply complete! Resources: 13 added, 0 changed, 0 destroyed.
+first build, from nothing to a working sign of life	75	v1
+NAME                         READY   STATUS    RESTARTS   AGE   IP           NODE              NOMINATED NODE   READINESS GATES
+db-0                         1/1     Running   0          21s   10.244.1.3   staging-worker2   <none>           <none>
+monitoring-5c877dcd5-tgnkj   2/2     Running   0          21s   10.244.2.3   staging-worker    <none>           <none>
+receiver-5b9bb5b45f-4gjvr    1/1     Running   0          21s   10.244.2.2   staging-worker    <none>           <none>
+shop-7bf46c75dd-8wrxw        1/1     Running   0          5s    10.244.1.4   staging-worker2   <none>           <none>
+shop-7bf46c75dd-pkbd2        1/1     Running   0          5s    10.244.2.4   staging-worker    <none>           <none>
+shop-7bf46c75dd-v44nz        1/1     Running   0          5s    10.244.1.5   staging-worker2   <none>           <none>
+CREATE TABLE
+
+INSERT 0 500000
+ANALYZE
+{"version": "v1", "orders": 500000, "total": "126269876.03"}
+
+=== 13:11:50 2 a release under traffic
+Plan: 0 to add, 1 to change, 0 to destroy.
+kubernetes_deployment_v1.shop: Modifying... [id=shop/shop]
+kubernetes_deployment_v1.shop: Modifications complete after 8s [id=shop/shop]
+Apply complete! Resources: 0 added, 1 changed, 0 destroyed.
+release v1 to v2	9	exit 0, now v2
+release of a new version	requests=1000	failed=0	failing_period_s=0	longest_full_outage_s=0	median_ms=14	p99_ms=33
+
+=== 13:13:33 3 a broken release
+                # (1 unchanged block hidden)
+            }
+            # (2 unchanged blocks hidden)
+        }
+        # (2 unchanged blocks hidden)
+    }
+Plan: 0 to add, 1 to change, 0 to destroy.
+kubernetes_deployment_v1.shop: Modifying... [id=shop/shop]
+Error: Deployment exceeded its progress deadline
+  with kubernetes_deployment_v1.shop,
+  on main.tf line 139, in resource "kubernetes_deployment_v1" "shop":
+ 139: resource "kubernetes_deployment_v1" "shop" {
+broken release stopped	67	exit 1, still v2
+NAME                         READY   STATUS    RESTARTS   AGE
+db-0                         1/1     Running   0          3m24s
+monitoring-5c877dcd5-tgnkj   2/2     Running   0          3m24s
+receiver-5b9bb5b45f-4gjvr    1/1     Running   0          3m24s
+shop-5594c767fd-qrs2t        0/1     Running   0          66s
+shop-5cbf6879cc-6d27t        1/1     Running   0          2m46s
+shop-5cbf6879cc-nsfwc        1/1     Running   0          2m43s
+shop-5cbf6879cc-vp8k5        1/1     Running   0          2m49s
+Plan: 0 to add, 1 to change, 0 to destroy.
+kubernetes_deployment_v1.shop: Modifying... [id=shop/shop]
+kubernetes_deployment_v1.shop: Modifications complete after 0s [id=shop/shop]
+Apply complete! Resources: 0 added, 1 changed, 0 destroyed.
+back to the working version	2	exit 0, now v2
+broken release, stopped and removed	requests=2000	failed=0	failing_period_s=0	longest_full_outage_s=0	median_ms=13	p99_ms=24
+
+=== 13:16:56 4 return to the previous version
+Plan: 0 to add, 1 to change, 0 to destroy.
+kubernetes_deployment_v1.shop: Modifying... [id=shop/shop]
+kubernetes_deployment_v1.shop: Modifications complete after 7s [id=shop/shop]
+Apply complete! Resources: 0 added, 1 changed, 0 destroyed.
+return v2 to v1	9	exit 0, now v1
+return to the previous version	requests=1000	failed=0	failing_period_s=0	longest_full_outage_s=0	median_ms=14	p99_ms=31
+
+=== 13:18:39 5 a change made by hand
+deployment.apps/shop scaled
+manual change found by the code	1	exit 2
+          ~ replicas                  = "1" -> "3"
+Plan: 0 to add, 1 to change, 0 to destroy.
+Plan: 0 to add, 1 to change, 0 to destroy.
+kubernetes_deployment_v1.shop: Modifying... [id=shop/shop]
+kubernetes_deployment_v1.shop: Modifications complete after 1s [id=shop/shop]
+Apply complete! Resources: 0 added, 1 changed, 0 destroyed.
+check after the correction	0	exit 0
+
+=== 13:18:49 6 an alert when the shop stops
+deployment.apps/shop scaled
+alert received after the shop stopped	77	1798377605.8 firing ShopDown
+Plan: 0 to add, 1 to change, 0 to destroy.
+kubernetes_deployment_v1.shop: Modifying... [id=shop/shop]
+kubernetes_deployment_v1.shop: Modifications complete after 4s [id=shop/shop]
+Apply complete! Resources: 0 added, 1 changed, 0 destroyed.
+
+=== 13:20:10 7 backup, then restore into a second database
+job.batch/backup-now created
+job.batch/backup-now condition met
+backup	5	7.8M
+shop.dump: OK
+CREATE DATABASE
+database restore and comparison	2	identical
+500000|126269876.03|500000|83841d60042c80bf58dc8c9ba6f5b91e
+500000|126269876.03|500000|83841d60042c80bf58dc8c9ba6f5b91e
+
+=== 13:20:17 8 delete everything and rebuild from the code
+Destroy complete! Resources: 13 destroyed.
+Destroy complete! Resources: 1 destroyed.
+delete staging	57	clusters left: 0
+
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+Image: "shop:v3" with ID "sha256:e84eb94e957d7b6f1b011936b2cd4ad6e7858df222b5db7bb5bbd9488d05acaa" not yet present on node "staging-worker2", loading...
+kubernetes_stateful_set_v1.db: Creation complete after 16s [id=shop/db]
+kubernetes_deployment_v1.shop: Creating...
+kubernetes_deployment_v1.shop: Creation complete after 3s [id=shop/shop]
+Apply complete! Resources: 13 added, 0 changed, 0 destroyed.
+rebuild from the code	65	v1
+data restored into the rebuilt staging	1	{"version": "v1", "orders": 500000, "total": "126269876.03"}
+rebuild with data, total	66	-
+same data as before the deletion
+code and staging match at the end	0	exit 0
+
+=== 13:22:22 result
+first build, from nothing to a working sign of life	75	v1
+release v1 to v2	9	exit 0, now v2
+broken release stopped	67	exit 1, still v2
+back to the working version	2	exit 0, now v2
+return v2 to v1	9	exit 0, now v1
+manual change found by the code	1	exit 2
+check after the correction	0	exit 0
+alert received after the shop stopped	77	1798377605.8 firing ShopDown
+backup	5	7.8M
+database restore and comparison	2	identical
+delete staging	57	clusters left: 0
+rebuild from the code	65	v1
+data restored into the rebuilt staging	1	{"version": "v1", "orders": 500000, "total": "126269876.03"}
+rebuild with data, total	66	-
+code and staging match at the end	0	exit 0
+release of a new version	requests=1000	failed=0	failing_period_s=0	longest_full_outage_s=0	median_ms=14	p99_ms=33
+broken release, stopped and removed	requests=2000	failed=0	failing_period_s=0	longest_full_outage_s=0	median_ms=13	p99_ms=24
+return to the previous version	requests=1000	failed=0	failing_period_s=0	longest_full_outage_s=0	median_ms=14	p99_ms=31
+Client Version: v1.37.4
+Kustomize Version: v5.8.1
+Server Version: v1.37.0
+Terraform v1.17.3
+on linux_amd64
+
+  375 total

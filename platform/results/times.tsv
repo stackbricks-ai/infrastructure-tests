@@ -1,0 +1,15 @@
+first build, from nothing to a working sign of life	75	v1
+release v1 to v2	9	exit 0, now v2
+broken release stopped	67	exit 1, still v2
+back to the working version	2	exit 0, now v2
+return v2 to v1	9	exit 0, now v1
+manual change found by the code	1	exit 2
+check after the correction	0	exit 0
+alert received after the shop stopped	77	1798377605.8 firing ShopDown
+backup	5	7.8M
+database restore and comparison	2	identical
+delete staging	57	clusters left: 0
+rebuild from the code	65	v1
+data restored into the rebuilt staging	1	{"version": "v1", "orders": 500000, "total": "126269876.03"}
+rebuild with data, total	66	-
+code and staging match at the end	0	exit 0

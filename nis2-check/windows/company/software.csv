@@ -1,0 +1,4 @@
+process,use,owner
+dockerd,containers,ana
+mqsvc,message queue,ana
+vmms,virtual machines,ana
