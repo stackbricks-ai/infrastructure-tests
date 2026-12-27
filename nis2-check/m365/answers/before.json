@@ -1,0 +1,175 @@
+{
+ "users": [
+  {
+   "accountEnabled": true,
+   "userPrincipalName": "ana@shop.example",
+   "userType": "Member",
+   "signInActivity": {
+    "lastSignInDateTime": "2026-12-27T19:58:10.556514+00:00"
+   }
+  },
+  {
+   "accountEnabled": true,
+   "userPrincipalName": "bogdan@shop.example",
+   "userType": "Member",
+   "signInActivity": {
+    "lastSignInDateTime": "2026-12-27T19:58:10.556514+00:00"
+   }
+  },
+  {
+   "accountEnabled": true,
+   "userPrincipalName": "maria@shop.example",
+   "userType": "Member",
+   "signInActivity": {
+    "lastSignInDateTime": "2026-06-10T19:58:10.556514+00:00"
+   }
+  },
+  {
+   "accountEnabled": true,
+   "userPrincipalName": "office@shop.example",
+   "userType": "Member",
+   "signInActivity": {
+    "lastSignInDateTime": "2026-12-27T19:58:10.556514+00:00"
+   }
+  },
+  {
+   "accountEnabled": true,
+   "userPrincipalName": "guest_partner@shop.example",
+   "userType": "Guest",
+   "signInActivity": {
+    "lastSignInDateTime": "2026-12-27T19:58:10.556514+00:00"
+   }
+  }
+ ],
+ "devices": [
+  {
+   "accountEnabled": true,
+   "approximateLastSignInDateTime": "2026-12-27T19:58:10.556514+00:00",
+   "displayName": "LAPTOP-ANA",
+   "operatingSystem": "Windows"
+  },
+  {
+   "accountEnabled": true,
+   "approximateLastSignInDateTime": "2026-06-10T19:58:10.556514+00:00",
+   "displayName": "OLD-PC",
+   "operatingSystem": "Windows"
+  }
+ ],
+ "servicePrincipals": [
+  {
+   "accountEnabled": true,
+   "displayName": "Office 365 Exchange Online",
+   "tags": [
+    "WindowsAzureActiveDirectoryIntegratedApp"
+   ],
+   "appOwnerOrganizationId": "f8cdef31-a31e-4b4a-93e4-5f571e91255a"
+  },
+  {
+   "accountEnabled": true,
+   "displayName": "Free PDF Tool",
+   "tags": [
+    "WindowsAzureActiveDirectoryIntegratedApp"
+   ],
+   "appOwnerOrganizationId": "11111111-1111-1111-1111-111111111111"
+  }
+ ],
+ "subscribedSkus": [
+  {
+   "capabilityStatus": "Enabled",
+   "consumedUnits": 4,
+   "skuPartNumber": "O365_BUSINESS_PREMIUM"
+  }
+ ],
+ "policies/identitySecurityDefaultsEnforcementPolicy": {
+  "isEnabled": false
+ },
+ "identity/conditionalAccess/policies": [
+  {
+   "conditions": {
+    "applications": {
+     "includeApplications": [
+      "All"
+     ]
+    },
+    "users": {
+     "includeUsers": [
+      "All"
+     ]
+    }
+   },
+   "displayName": "trial-only",
+   "grantControls": {
+    "builtInControls": [
+     "mfa"
+    ],
+    "operator": "OR"
+   },
+   "state": "enabledForReportingButNotEnforced"
+  }
+ ],
+ "policies/authenticationMethodsPolicy": {
+  "authenticationMethodConfigurations": [
+   {
+    "id": "Sms",
+    "@odata.type": "#microsoft.graph.smsAuthenticationMethodConfiguration",
+    "state": "enabled"
+   }
+  ]
+ },
+ "reports/authenticationMethods/userRegistrationDetails": [
+  {
+   "isAdmin": false,
+   "isMfaRegistered": true,
+   "userPrincipalName": "ana@shop.example",
+   "userType": "member"
+  },
+  {
+   "isAdmin": false,
+   "isMfaRegistered": false,
+   "userPrincipalName": "bogdan@shop.example",
+   "userType": "member"
+  },
+  {
+   "isAdmin": false,
+   "isMfaRegistered": false,
+   "userPrincipalName": "maria@shop.example",
+   "userType": "member"
+  },
+  {
+   "isAdmin": false,
+   "isMfaRegistered": false,
+   "userPrincipalName": "office@shop.example",
+   "userType": "member"
+  }
+ ],
+ "roleManagement/directory/roleAssignments": [
+  {
+   "roleDefinitionId": "62e90394-69f5-4237-9190-012177145e10",
+   "principal": {
+    "@odata.type": "#microsoft.graph.user",
+    "userPrincipalName": "ana@shop.example"
+   }
+  },
+  {
+   "roleDefinitionId": "62e90394-69f5-4237-9190-012177145e10",
+   "principal": {
+    "@odata.type": "#microsoft.graph.user",
+    "userPrincipalName": "maria@shop.example"
+   }
+  }
+ ],
+ "deviceManagement/managedDevices": [
+  {
+   "complianceState": "noncompliant",
+   "deviceName": "LAPTOP-ANA",
+   "operatingSystem": "Windows",
+   "osVersion": "10.0.26100.1"
+  }
+ ],
+ "auditLogs/directoryAudits": [],
+ "solutions/backupRestore": {
+  "serviceStatus": {
+   "status": "disabled"
+  }
+ }
+}

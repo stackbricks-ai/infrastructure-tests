@@ -1,0 +1,29 @@
+ID.AM-01.1	by_hand	NOT READ: devices. What we did see: 0 devices in Entra ID; not on the equipment list: none seen; not used for 90 days: none seen
+ID.AM-02.1	by_hand	NOT READ: connected programs, licences. What we did see: licences in use: none seen; programs of other companies with access: none seen; not on the software list: none seen
+PR.AA-01.1	by_hand	NOT READ: accounts. What we did see: open accounts that belong to no person on the list: none seen; guests: 0. Shared mailboxes also show here, and their sign-in should be off
+PR.AA-03.2	by_hand	NOT READ: accounts, security defaults, conditional access, sign-in methods, second-step report. What we did see: second step for everyone: not required; exceptions in that policy: 0; people without a second step set up: none seen; weak methods allowed: none seen
+PR.AA-05.4	by_hand	NOT READ: administrators. What we did see: everyday accounts with an administrator role: none seen; global administrators: 0; roles given to groups or programs: 0, look at their members
+PR.AA-05.5	by_hand	NOT READ: accounts. What we did see: open accounts of people who left: none seen; not used for 90 days: could not be read, it may need an Entra ID P1 licence. Ask who closes accounts, and how fast
+PR.PS-02.1	by_hand	NOT READ: managed computers. What we did see: Microsoft updates its own service. Computers managed by Intune: 0; against the company's own rules: none seen. Check the versions of the others by hand
+PR.IR-01.1	by_hand	Microsoft runs this network. Check the office firewall and the servers with their own scripts
+PR.IR-01.2	by_hand	Microsoft runs this network. Check the office network
+PR.PS-04.1	by_hand	NOT READ: account log. What we did see: account log still has entries older than 28 days: False. Microsoft keeps it for 7 days without a paid Entra ID licence and 30 days with one, so ask where it is exported. In Exchange Online PowerShell, run Get-AdminAuditLogConfig and check that UnifiedAuditLogIngestionEnabled is True
+PR.PS-04.4	by_hand	ask who gets an alert when the export stops, and test it with the customer
+PR.DS-11.1	by_hand	NOT READ: Microsoft 365 Backup, connected programs. What we did see: Microsoft 365 Backup: no answer; other backup programs with access: none seen. Ask what is copied and how often. The recycle bin and old versions are not a separate copy
+PR.DS-11.2	missing	last recorded restore test: none
+PR.DS-11.3	by_hand	ask to see the copy outside Microsoft 365, with its date
+PR.DS-11.4	missing	no recorded test to compare with the continuity plan
+PR.DS-11.5	by_hand	ask whether the settings, policies and roles are written down or exported anywhere
+failed call	-	second-step report: Forbidden (403)
+failed call	-	account log: Forbidden (403)
+failed call	-	devices: Forbidden (403)
+failed call	-	administrators: Forbidden (403)
+failed call	-	licences: Forbidden (403)
+failed call	-	managed computers: Forbidden (403)
+failed call	-	security defaults: Forbidden (403)
+failed call	-	connected programs: Forbidden (403)
+failed call	-	accounts: Forbidden (403)
+failed call	-	Microsoft 365 Backup: Forbidden (403)
+failed call	-	last sign-ins: Forbidden (403)
+failed call	-	sign-in methods: Forbidden (403)
+failed call	-	conditional access: Forbidden (403)

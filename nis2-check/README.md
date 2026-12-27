@@ -23,10 +23,12 @@ Use a throwaway Ubuntu machine with internet access. `run.sh` installs LXD, stop
 ./run.sh
 ```
 
-## Windows servers and AWS accounts
+## Windows, AWS, Azure and Microsoft 365
 
 `windows/check-windows.ps1` checks one Windows server. We ran it on a temporary Windows Server 2025 machine, before and after fixes, and compared 1,326 settings to show that the check changes none of them. `windows/trial.ps1` builds the gaps, so never run it on a machine that you need.
 
 `aws/check-aws.py` checks one AWS account with read-only calls. We ran it against [moto](https://github.com/getmoto/moto), a simulated account. The two Systems Manager calls are not supported there, so those answers are untested.
+
+`azure/check-azure.py` checks one Azure subscription and `m365/check-m365.ps1` one Microsoft 365 organisation, both with read-only calls. We ran them on simulated answers built with Microsoft's own Python libraries, which also hold every address and field that the scripts use. Neither has run on a real account yet.
 
 A reading that fails is named in the result and its control becomes `by_hand`. It never looks clean.

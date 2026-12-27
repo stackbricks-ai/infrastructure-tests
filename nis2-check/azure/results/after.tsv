@@ -1,0 +1,17 @@
+ID.AM-01.1	in_place	1 servers, 2 database servers and 1 storage accounts; without an owner tag: none seen
+ID.AM-02.1	by_hand	check the software on each server with the server scripts: shop-vm
+PR.AA-01.1	by_hand	Linux servers that accept a password: none seen; storage accounts that accept a shared key: none seen. The accounts of people are in Entra ID
+PR.AA-03.2	by_hand	the second step is set in Entra ID, so take the answer from the Microsoft 365 check
+PR.AA-05.4	by_hand	people with a permanent administrator role on the whole subscription: none seen; groups and programs: Owner:Group. Look up the names in Entra ID and compare them with the everyday accounts
+PR.AA-05.5	by_hand	compare the names above with the list of people who left. Closing the account in Entra ID also closes this access
+PR.PS-02.1	in_place	critical and security updates waiting: none seen; built from a system near or past its end of support: none seen; no update report from: none seen. A server may have been upgraded since it was built, so check it
+PR.IR-01.1	in_place	ports open to the whole internet, besides 80 and 443: none seen; databases open too widely: none seen; storage open to every network: none seen
+PR.IR-01.2	by_hand	databases with a public address: none seen; servers with a public address: none seen. Compare the networks with the drawing
+PR.PS-04.1	by_hand	activity log with administrative and security events exported to: workspaceId; kept in: logs:365 days. Azure itself keeps it for 90 days. Send a test message from each server too
+PR.PS-04.4	by_hand	alerts when the log export is deleted: export-deleted. Test one with the customer
+PR.DS-11.1	by_hand	servers without a backup: none seen; last backup failed or older than 26 hours: none seen; database copies kept: shop-pg:14 days. Compare how often copies are made with how much data the company can lose
+PR.DS-11.2	missing	last recorded restore test: none
+PR.DS-11.3	by_hand	copies also kept in a second region: copies shop-pg; vaults that refuse early deletion: copies. All of this is still with one provider and one account, so ask about a separate copy
+PR.DS-11.4	missing	no recorded test to compare with the continuity plan
+PR.DS-11.5	by_hand	ask how the subscription would be rebuilt: code, templates or notes, and where they are kept
+failed	-	none seen

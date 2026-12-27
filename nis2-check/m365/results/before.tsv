@@ -1,0 +1,16 @@
+ID.AM-01.1	partly	2 devices in Entra ID; not on the equipment list: OLD-PC; not used for 90 days: OLD-PC
+ID.AM-02.1	partly	licences in use: O365_BUSINESS_PREMIUM; programs of other companies with access: Free PDF Tool; not on the software list: Free PDF Tool
+PR.AA-01.1	partly	open accounts that belong to no person on the list: office@shop.example; guests: 1. Shared mailboxes also show here, and their sign-in should be off
+PR.AA-03.2	missing	second step for everyone: not required; exceptions in that policy: 0; people without a second step set up: bogdan@shop.example maria@shop.example office@shop.example; weak methods allowed: Sms
+PR.AA-05.4	missing	everyday accounts with an administrator role: ana@shop.example:Global maria@shop.example:Global; global administrators: 2; roles given to groups or programs: 0, look at their members
+PR.AA-05.5	missing	open accounts of people who left: maria@shop.example; not used for 90 days: maria@shop.example. Ask who closes accounts, and how fast
+PR.PS-02.1	partly	Microsoft updates its own service. Computers managed by Intune: 1; against the company's own rules: LAPTOP-ANA(10.0.26100.1). Check the versions of the others by hand
+PR.IR-01.1	by_hand	Microsoft runs this network. Check the office firewall and the servers with their own scripts
+PR.IR-01.2	by_hand	Microsoft runs this network. Check the office network
+PR.PS-04.1	by_hand	account log still has entries older than 28 days: False. Microsoft keeps it for 7 days without a paid Entra ID licence and 30 days with one, so ask where it is exported. In Exchange Online PowerShell, run Get-AdminAuditLogConfig and check that UnifiedAuditLogIngestionEnabled is True
+PR.PS-04.4	by_hand	ask who gets an alert when the export stops, and test it with the customer
+PR.DS-11.1	missing	Microsoft 365 Backup: disabled; other backup programs with access: none seen. Ask what is copied and how often. The recycle bin and old versions are not a separate copy
+PR.DS-11.2	missing	last recorded restore test: none
+PR.DS-11.3	by_hand	ask to see the copy outside Microsoft 365, with its date
+PR.DS-11.4	missing	no recorded test to compare with the continuity plan
+PR.DS-11.5	by_hand	ask whether the settings, policies and roles are written down or exported anywhere

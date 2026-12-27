@@ -1,0 +1,169 @@
+{
+ "users": [
+  {
+   "accountEnabled": true,
+   "userPrincipalName": "ana@shop.example",
+   "userType": "Member",
+   "signInActivity": {
+    "lastSignInDateTime": "2026-12-27T19:58:10.556514+00:00"
+   }
+  },
+  {
+   "accountEnabled": true,
+   "userPrincipalName": "bogdan@shop.example",
+   "userType": "Member",
+   "signInActivity": {
+    "lastSignInDateTime": "2026-12-27T19:58:10.556514+00:00"
+   }
+  },
+  {
+   "accountEnabled": false,
+   "userPrincipalName": "maria@shop.example",
+   "userType": "Member",
+   "signInActivity": {
+    "lastSignInDateTime": "2026-06-10T19:58:10.556514+00:00"
+   }
+  },
+  {
+   "accountEnabled": false,
+   "userPrincipalName": "office@shop.example",
+   "userType": "Member",
+   "signInActivity": {
+    "lastSignInDateTime": "2026-12-27T19:58:10.556514+00:00"
+   }
+  },
+  {
+   "accountEnabled": true,
+   "userPrincipalName": "ana-admin@shop.example",
+   "userType": "Member",
+   "signInActivity": {
+    "lastSignInDateTime": "2026-12-27T19:58:10.556514+00:00"
+   }
+  },
+  {
+   "accountEnabled": true,
+   "userPrincipalName": "guest_partner@shop.example",
+   "userType": "Guest",
+   "signInActivity": {
+    "lastSignInDateTime": "2026-12-27T19:58:10.556514+00:00"
+   }
+  }
+ ],
+ "devices": [
+  {
+   "accountEnabled": true,
+   "approximateLastSignInDateTime": "2026-12-27T19:58:10.556514+00:00",
+   "displayName": "LAPTOP-ANA",
+   "operatingSystem": "Windows"
+  }
+ ],
+ "servicePrincipals": [
+  {
+   "accountEnabled": true,
+   "displayName": "Office 365 Exchange Online",
+   "tags": [
+    "WindowsAzureActiveDirectoryIntegratedApp"
+   ],
+   "appOwnerOrganizationId": "f8cdef31-a31e-4b4a-93e4-5f571e91255a"
+  },
+  {
+   "accountEnabled": true,
+   "displayName": "Keepit Backup",
+   "tags": [
+    "WindowsAzureActiveDirectoryIntegratedApp"
+   ],
+   "appOwnerOrganizationId": "11111111-1111-1111-1111-111111111111"
+  }
+ ],
+ "subscribedSkus": [
+  {
+   "capabilityStatus": "Enabled",
+   "consumedUnits": 4,
+   "skuPartNumber": "O365_BUSINESS_PREMIUM"
+  }
+ ],
+ "policies/identitySecurityDefaultsEnforcementPolicy": {
+  "isEnabled": false
+ },
+ "identity/conditionalAccess/policies": [
+  {
+   "conditions": {
+    "applications": {
+     "includeApplications": [
+      "All"
+     ]
+    },
+    "users": {
+     "includeUsers": [
+      "All"
+     ]
+    }
+   },
+   "displayName": "second-step-everyone",
+   "grantControls": {
+    "builtInControls": [
+     "mfa"
+    ],
+    "operator": "OR"
+   },
+   "state": "enabled"
+  }
+ ],
+ "policies/authenticationMethodsPolicy": {
+  "authenticationMethodConfigurations": [
+   {
+    "id": "Sms",
+    "@odata.type": "#microsoft.graph.smsAuthenticationMethodConfiguration",
+    "state": "disabled"
+   }
+  ]
+ },
+ "reports/authenticationMethods/userRegistrationDetails": [
+  {
+   "isAdmin": false,
+   "isMfaRegistered": true,
+   "userPrincipalName": "ana@shop.example",
+   "userType": "member"
+  },
+  {
+   "isAdmin": false,
+   "isMfaRegistered": true,
+   "userPrincipalName": "bogdan@shop.example",
+   "userType": "member"
+  },
+  {
+   "isAdmin": false,
+   "isMfaRegistered": true,
+   "userPrincipalName": "ana-admin@shop.example",
+   "userType": "member"
+  }
+ ],
+ "roleManagement/directory/roleAssignments": [
+  {
+   "roleDefinitionId": "62e90394-69f5-4237-9190-012177145e10",
+   "principal": {
+    "@odata.type": "#microsoft.graph.user",
+    "userPrincipalName": "ana-admin@shop.example"
+   }
+  }
+ ],
+ "deviceManagement/managedDevices": [
+  {
+   "complianceState": "compliant",
+   "deviceName": "LAPTOP-ANA",
+   "operatingSystem": "Windows",
+   "osVersion": "10.0.26100.1"
+  }
+ ],
+ "auditLogs/directoryAudits": [
+  {
+   "activityDateTime": "2026-11-28T19:58:10.556514+00:00",
+   "activityDisplayName": "Add user"
+  }
+ ],
+ "solutions/backupRestore": {
+  "serviceStatus": {
+   "status": "disabled"
+  }
+ }
+}
