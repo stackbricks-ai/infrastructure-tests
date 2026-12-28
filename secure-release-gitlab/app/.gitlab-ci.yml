@@ -1,0 +1,43 @@
+# A release leaves this project only with a component list, a scan and a signature.
+stages: [build, check, sign, publish]
+
+default:
+  image: demo-tools:1
+
+build:
+  stage: build
+  script:
+    - mkdir -p out
+    - docker build -q -t "demo:$CI_COMMIT_SHORT_SHA" .
+    - docker save "demo:$CI_COMMIT_SHORT_SHA" -o out/export.tar
+    - syft -q docker-archive:out/export.tar -o cyclonedx-json=out/export.cdx.json -o spdx-json=out/export.spdx.json
+  artifacts: { paths: [out/], expire_in: 1 day }
+
+check:
+  stage: check
+  script:
+    - grype -q sbom:out/export.cdx.json -c scan-rules.yaml -o json --file scan.json
+  artifacts: { when: always, paths: [scan.json], expire_in: 1 day }
+
+# Waits for a person. The key is a protected variable, so only protected tags can read it.
+sign:
+  stage: sign
+  rules:
+    - if: $CI_COMMIT_TAG
+      when: manual
+      allow_failure: false
+  script:
+    - cd out && sha256sum export.tar export.cdx.json export.spdx.json > SHA256SUMS
+    - cosign sign-blob --yes --key "$SIGNING_KEY" --tlog-upload=false --bundle SHA256SUMS.bundle SHA256SUMS
+  artifacts: { paths: [out/], expire_in: 1 day }
+
+publish:
+  stage: publish
+  rules:
+    - if: $CI_COMMIT_TAG
+  script:
+    - |
+      for f in export.tar export.cdx.json export.spdx.json SHA256SUMS SHA256SUMS.bundle; do
+        curl -sS --fail -H "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file "out/$f" \
+          "$CI_API_V4_URL/projects/$CI_PROJECT_ID/packages/generic/export/${CI_COMMIT_TAG#v}/$f"
+      done

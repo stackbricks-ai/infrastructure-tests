@@ -1,0 +1,5 @@
+# Stop a release on high or critical weaknesses that already have a fix.
+# Each exception needs a reason, an owner and an end date in the comment above it.
+only-fixed: true
+fail-on-severity: high
+ignore: []

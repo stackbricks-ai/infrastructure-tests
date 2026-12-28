@@ -1,6 +1,6 @@
 # Infrastructure tests by StackBricks
 
-Seven tests that we ran on our own demonstration systems on 27 and 28 December 2026. You can read the scripts, check the measurements and run them yourself.
+Eight tests that we ran on our own demonstration systems on 27 and 28 December 2026. You can read the scripts, check the measurements and run them yourself.
 No client systems and no client data. We built the gaps in on purpose, and the passwords in the scripts exist only here.
 
 | Test | What it shows | Report |
@@ -10,6 +10,7 @@ No client systems and no client data. We built the gaps in on purpose, and the p
 | [platform](platform) | A platform is deleted and rebuilt from code in 66 seconds, with the same data. A broken release stops by itself. | [stackbricks.com/platform](https://stackbricks.com/platform/) |
 | [nis2-check](nis2-check) | Sixteen controls from the Romanian NIS2 rules, checked on two servers before and after the fixes: one in place, then 14. | [stackbricks.com/nis2-example](https://stackbricks.com/nis2-example/) |
 | [secure-release](secure-release) | A software release gets a component list, a scan and a signature. Known weaknesses with a fix go from 65 to none. | [stackbricks.com/secure-releases](https://stackbricks.com/secure-releases/) |
+| [secure-release-gitlab](secure-release-gitlab) | The same setup on a GitLab server. A developer cannot approve a release or read the signing key, but can replace a published file until one more rule is set. | [in its folder](secure-release-gitlab#readme) |
 | [ingress-nginx](ingress-nginx) | A shop moves from Ingress NGINX to a new gateway, goes back and moves again. None of 9,792 requests fails, but 19 of 30 customers lose their cart. | [in its folder](ingress-nginx#readme) |
 | [kubernetes-upgrade](kubernetes-upgrade) | A cluster goes from Kubernetes 1.35 to 1.36 and back in three ways. 34 of 9,202 requests fail during the main upgrade, and none with another setting. | [in its folder](kubernetes-upgrade#readme) |
 

@@ -1,0 +1,47 @@
+== start GitLab
+GitLab 19.7.0, Community Edition
+syft 1.58.0
+grype 0.124.0
+cosign v2.5.2
+GitLab ready	530 seconds	-
+== project, people, rules
+{"username":"developer","access_level":30}
+{"name":"v*","create_access_levels":["Maintainers"]}
+{"key":"SIGNING_KEY","variable_type":"file","protected":true}
+{"key":"COSIGN_PASSWORD","masked":true,"protected":true}
+== 1 outdated components
+build success, check failed, publish skipped, sign skipped
+1 outdated components	check failed, 70 findings, 0 packages published	pass, release stopped
+== 2 updated components
+build success, check success, publish created, sign manual
+2 updated components, before approval	pipeline manual, 0 findings, 0 packages published	pass, waits for a person
+3 developer presses the sign button	HTTP 403	pass, refused
+build success, check success, publish success, sign success
+4 maintainer approves	HTTP 200, pipeline success, 1 package published	pass
+== attempts to get around the rules
+{"message":"You are not allowed to create this tag as it is protected."}
+5 developer creates a release tag	HTTP 400	pass, refused
+6 developer reads the key from a branch	commit HTTP 201, job success, key visible: 0 of 2	pass, not visible
+== what a customer does
+7 customer checks the genuine files	signature 0, checksums 0	pass
+7 the program runs	order,total 1000,25 1001,50 	pass
+8 developer replaces the published file	HTTP 201	possible, so the check matters
+8 customer checks again	file is altered, signature 0, checksums 1	pass
+== a rule that only maintainers may publish
+{"id":1,"project_id":1,"package_name_pattern":"export","package_type":"generic","minimum_access_level_for_delete":null,"minimum_access_level_for_push":"maintainer"}
+10 same attempt with a package rule	rule HTTP 201, upload HTTP 403	pass, refused
+build success, check success, publish success, sign success
+11 next release with the package rule	pipeline success, 2 packages published	pass
+9 file and checksum list both changed	signature 1	pass, change detected
+v1.0.0 build 14s, check 50s
+v1.0.1 build 12s, check 52s, publish 7s, sign 6s
+v1.0.2 build 12s, check 60s, publish 7s, sign 12s
+time after GitLab was ready	539 seconds	-
+demo 247MB
+demo 249MB
+demo-tools 5.59GB
+gitlab/gitlab-ce 5.22GB
+gitlab/gitlab-runner 547MB
+registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper 154MB
+gitlab 3.372GiB / 7.746GiB
+runner 25.14MiB / 7.746GiB
