@@ -1,0 +1,35 @@
+not compiled	CVE-2026-142988	Unknown	usb: xhci: disable the correct slot on alloc_dev failure	files: drivers/usb/host/xhci.c	in this kernel: none
+not compiled	CVE-2026-143035	Unknown	smb: client: validate descriptor headers before query result allocation	files: fs/smb/client/cifsacl.h, fs/smb/client/smb2pdu.c	in this kernel: none
+not compiled	CVE-2026-64038	Medium	hwmon: (lm90) Stop work before releasing hwmon device	files: drivers/hwmon/lm90.c	in this kernel: none
+not compiled	CVE-2026-98376	High	bpf: Use array_map_meta_equal for percpu array inner map replacement	files: kernel/bpf/arraymap.c, tools/testing/selftests/bpf/prog_tests/percpu_array_inner_map.c	in this kernel: none
+not compiled	CVE-2026-143198	High	net: ena: Keep the RX buffer mapped if skb allocation fails	files: drivers/net/ethernet/amazon/ena/ena_netdev.c	in this kernel: none
+not compiled	CVE-2026-143354	Unknown	bpf: Require BPF_LWT_REROUTE when an lwt_in prog changes the protocol	files: net/core/lwt_bpf.c	in this kernel: none
+not compiled	CVE-2026-143041	High	smb: client: hold the inode across cifs_oplock_break()	files: fs/smb/client/file.c	in this kernel: none
+not compiled	CVE-2026-23265	Medium	f2fs: fix to do sanity check on node footer in {read,write}_end_io	files: fs/f2fs/data.c, fs/f2fs/f2fs.h, fs/f2fs/node.c, fs/f2fs/node.h	in this kernel: none
+not compiled	CVE-2026-146114	Unknown	net/mlx5: fix a stack over-read in the QP debugfs	files: drivers/net/ethernet/mellanox/mlx5/core/debugfs.c	in this kernel: none
+not compiled	CVE-2026-143312	Unknown	Bluetooth: SMP: Protect link keys during LTK derivation	files: net/bluetooth/smp.c	in this kernel: none
+not compiled	CVE-2026-143317	Unknown	Bluetooth: hci_event: Clear explicit connect state on LE connection	files: net/bluetooth/hci_conn.c, net/bluetooth/hci_event.c	in this kernel: none
+not compiled	CVE-2026-143068	High	wifi: mac80211: drain link readers before stopping removed links	files: net/mac80211/link.c	in this kernel: none
+not compiled	CVE-2026-146020	Unknown	x86/CPU: Fix FPDSS on Hygon	files: arch/x86/kernel/cpu/hygon.c	in this kernel: none
+not compiled	CVE-2026-143135	Unknown	netfilter: nf_dup: preserve guard across NFQUEUE reinjection	files: include/net/netfilter/nf_queue.h, net/netfilter/nf_queue.c, net/netfilter/nfnetlink_queue.c	in this kernel: none
+not compiled	CVE-2026-143036	Unknown	smb: client: skip NULL channel in __cifs_put_smb_ses()	files: fs/smb/client/connect.c	in this kernel: none
+not compiled	CVE-2026-98813	Unknown	bpf: Hold map BTF for the memory allocator destructor record	files: kernel/bpf/hashtab.c	in this kernel: none
+not compiled	CVE-2026-143239	Unknown	NFS: update ctime for atime-only UTIME_NOW requests	files: fs/nfs/inode.c	in this kernel: none
+not compiled	CVE-2026-143283	Unknown	nvmet-rdma: take a device off the list last	files: drivers/nvme/target/rdma.c	in this kernel: none
+not compiled	CVE-2025-38636	High	rv: Use strings in da monitors tracepoints	files: kernel/trace/rv/rv_trace.h	in this kernel: none
+not compiled	CVE-2026-146084	Unknown	pfcp: drop packets until the device is initialised	files: drivers/net/pfcp.c	in this kernel: none
+open	CVE-2026-143483	High	ALSA: timer: Protect the slave instance flags with the timer lock	files: sound/core/timer.c	in this kernel: sound/core/timer.c
+open	CVE-2026-139606	Unknown	bpf: Leave out the hidden exit edge of a subprogram without an exit	files: include/linux/bpf_verifier.h, kernel/bpf/cfg.c, kernel/bpf/verifier.c	in this kernel: include/linux/bpf_verifier.h
+open	CVE-2026-143107	Unknown	fs/proc: fix the write length returned by proc_sys_call_handler()	files: fs/proc/proc_sysctl.c	in this kernel: fs/proc/proc_sysctl.c
+open	CVE-2026-23371	Medium	sched/deadline: Fix missing ENQUEUE_REPLENISH during PI de-boosting	files: kernel/sched/syscalls.c	in this kernel: kernel/sched/syscalls.c
+open	CVE-2026-145941	Unknown	sched/core: Do not touch SMT siblings that have not joined the core yet	files: kernel/sched/core.c, kernel/sched/core_sched.c, kernel/sched/sched.h	in this kernel: kernel/sched/core.c, kernel/sched/sched.h
+open	CVE-2026-143172	Unknown	mm/mmzone: read the zoneref slot once in zonelist_zone()	files: include/linux/mmzone.h	in this kernel: include/linux/mmzone.h
+open	CVE-2026-143240	High	tcp: rate limit receive queue collapsing	files: Documentation/networking/net_cachelines/tcp_sock.rst, include/linux/tcp.h, net/ipv4/tcp.c, net/ipv4/tcp_input.c	in this kernel: include/linux/tcp.h, net/ipv4/tcp.c, net/ipv4/tcp_input.c
+open	CVE-2026-98284	Unknown	netlink: do not free nlk->groups while lockless readers can use it	files: net/netlink/af_netlink.c, net/netlink/diag.c	in this kernel: net/netlink/af_netlink.c
+open	CVE-2026-98598	Unknown	ipv6: Prevent rt6_insert_exception() for dying fib6_info.	files: net/ipv6/ip6_fib.c, net/ipv6/route.c	in this kernel: net/ipv6/ip6_fib.c, net/ipv6/route.c
+open	CVE-2026-143664	Unknown	sched/core: Rank DL server picks as deadline in the core-wide pick	files: kernel/sched/core.c	in this kernel: kernel/sched/core.c
+open, no file named	CVE-2022-1247	High	no record	files: 	in this kernel: none
+open, no file named	CVE-2023-39179	High	no record	files: 	in this kernel: none
+open, no file named	CVE-2020-10742	Medium	no record	files: 	in this kernel: none
+open, no file named	CVE-2021-3864	High	no record	files: 	in this kernel: none
+open, no file named	CVE-2016-3695	Medium	no record	files: 	in this kernel: none

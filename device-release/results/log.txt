@@ -1,0 +1,149 @@
+Application:   syft
+Version:       1.58.0
+Application:         grype
+Version:             0.124.0
+GitVersion:    v2.5.2
+QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)
+kernel records: 21901
+{
+ "components_on_device": 14,
+ "build_tools_in_list": 19,
+ "findings": 10431,
+ "findings_in_build_tools": 14,
+ "apps": 72,
+ "apps_patched": 0,
+ "apps_open": 72,
+ "apps_open_high": [
+  "libcurl CVE-2026-10536 Critical",
+  "libcurl CVE-2026-11856 Critical",
+  "libcurl CVE-2026-12064 High",
+  "libcurl CVE-2026-8286 High",
+  "libcurl CVE-2026-8924 Critical",
+  "libcurl CVE-2026-8926 Critical",
+  "libcurl CVE-2026-8927 Critical",
+  "libcurl CVE-2026-8932 High",
+  "libcurl CVE-2026-9079 Critical",
+  "libcurl CVE-2026-9545 High",
+  "libcurl CVE-2026-9547 High",
+  "libopenssl CVE-2025-15467 Critical",
+  "libopenssl CVE-2025-69419 High",
+  "libopenssl CVE-2025-69420 High",
+  "libopenssl CVE-2025-69421 High",
+  "libopenssl CVE-2025-9230 Critical",
+  "libopenssl CVE-2026-14457 High",
+  "libopenssl CVE-2026-28387 High",
+  "libopenssl CVE-2026-28388 High",
+  "libopenssl CVE-2026-28389 High",
+  "libopenssl CVE-2026-28390 High",
+  "libopenssl CVE-2026-31789 Critical",
+  "libopenssl CVE-2026-31790 High",
+  "libopenssl CVE-2026-34180 High",
+  "libopenssl CVE-2026-34181 High",
+  "libopenssl CVE-2026-34182 Critical",
+  "libopenssl CVE-2026-34183 High",
+  "libopenssl CVE-2026-45445 High",
+  "libopenssl CVE-2026-45447 High",
+  "libopenssl CVE-2026-54873 High",
+  "libopenssl CVE-2026-54874 High",
+  "libopenssl CVE-2026-63072 High",
+  "libopenssl CVE-2026-63073 Critical",
+  "libopenssl CVE-2026-63075 High",
+  "libopenssl CVE-2026-63076 High",
+  "libopenssl CVE-2026-72897 High",
+  "libopenssl CVE-2026-7383 High",
+  "libopenssl CVE-2026-75803 Critical",
+  "libopenssl CVE-2026-84782 High",
+  "libopenssl CVE-2026-84784 High",
+  "libopenssl CVE-2026-9076 High",
+  "libzlib CVE-2026-85091 High"
+ ],
+ "kernel": 10345,
+ "kernel_labels": {
+  "not compiled": 9068,
+  "open": 1209,
+  "open, no file named": 68
+ },
+ "kernel_open_high": 454,
+ "kernel_source_files_compiled": 3374,
+ "per_component": {
+  "linux": 10345,
+  "libopenssl": 54,
+  "libcurl": 12,
+  "util-linux": 8,
+  "tar": 3,
+  "busybox": 3,
+  "libzlib": 2,
+  "bison": 2,
+  "flex": 1,
+  "dropbear": 1
+ }
+}
+2025.02 component list	14 components on the device, 19 build tools	built in 950 seconds
+2025.02 applications	72 findings, 0 already patched, 72 open	42 open are high or critical
+2025.02 kernel	10345 findings, 9068 in code that is not on the device	1277 left, 454 high or critical
+DEVICE kernel 6.12.19
+DEVICE busybox v1.37.0
+DEVICE openssl 3.4.1
+DEVICE curl 8.12.1
+DEVICE dropbear Dropbear v2024.86
+DEVICE libc /lib/libc.so.6 GNU C Library (Buildroot) stable release version 2.39.
+DEVICE ready
+2025.02 starts	7 lines from the device	pass
+linux: list 6.12.19, device 6.12.19, same
+busybox: list 1.37.0, device v1.37.0, same
+libopenssl: list 3.4.1, device 3.4.1, same
+libcurl: list 8.12.1, device 8.12.1, same
+dropbear: list 2024.86, device Dropbear v2024.86, same
+C library in the list: ['toolchain-external-bootlin 2024.05-1'] | on the device: /lib/libc.so.6 GNU C Library (Buildroot) stable release version 2.39.
+2025.02 list matches the running device	5 of 5 versions	pass
+{
+ "components_on_device": 14,
+ "build_tools_in_list": 20,
+ "findings": 1654,
+ "findings_in_build_tools": 14,
+ "apps": 4,
+ "apps_patched": 3,
+ "apps_open": 1,
+ "apps_open_high": [
+  "dropbear CVE-2026-151151 High"
+ ],
+ "kernel": 1636,
+ "kernel_labels": {
+  "open": 284,
+  "open, no file named": 68,
+  "not compiled": 1284
+ },
+ "kernel_open_high": 98,
+ "kernel_source_files_compiled": 3382,
+ "per_component": {
+  "linux": 1636,
+  "util-linux": 8,
+  "tar": 3,
+  "busybox": 3,
+  "bison": 2,
+  "flex": 1,
+  "dropbear": 1
+ }
+}
+2025.02.21 component list	14 components on the device, 20 build tools	built in 1060 seconds
+2025.02.21 applications	4 findings, 3 already patched, 1 open	1 open are high or critical
+2025.02.21 kernel	1636 findings, 1284 in code that is not on the device	352 left, 98 high or critical
+DEVICE kernel 6.12.119
+DEVICE busybox v1.37.0
+DEVICE openssl 3.5.10
+DEVICE curl 8.23.0
+DEVICE dropbear Dropbear v2026.93
+DEVICE libc /lib/libc.so.6 GNU C Library (Buildroot) stable release version 2.39.
+DEVICE ready
+2025.02.21 starts	7 lines from the device	pass
+linux: list 6.12.119, device 6.12.119, same
+busybox: list 1.37.0, device v1.37.0, same
+libopenssl: list 3.5.10, device 3.5.10, same
+libcurl: list 8.23.0, device 8.23.0, same
+dropbear: list 2026.93, device Dropbear v2026.93, same
+C library in the list: ['toolchain-external-bootlin 2024.05-1'] | on the device: /lib/libc.so.6 GNU C Library (Buildroot) stable release version 2.39.
+2025.02.21 list matches the running device	5 of 5 versions	pass
+C library 2.39, missing from the list	46 findings, 19 high or critical	-
+genuine image	signature 0, checksums 0	pass
+image changed by one byte	signature 0, checksums 1	pass, change detected
+image and checksum list changed	signature 1	pass, change detected

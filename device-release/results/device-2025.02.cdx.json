@@ -1,0 +1,2098 @@
+{
+  "bomFormat": "CycloneDX",
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "specVersion": "1.6",
+  "components": [
+    {
+      "bom-ref": "busybox",
+      "type": "library",
+      "name": "busybox",
+      "version": "1.37.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0"
+          }
+        },
+        {
+          "license": {
+            "name": "bzip2-1.0.4"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:busybox:busybox:1.37.0:*:*:*:*:*:*:*",
+      "pedigree": {
+        "patches": [
+          {
+            "type": "unofficial",
+            "diff": {
+              "text": {
+                "content": "From e1690453cd84c798ca88cc4370710f65da86d986 Mon Sep 17 00:00:00 2001\nFrom: Thomas Petazzoni <thomas.petazzoni@free-electrons.com>\nDate: Sat, 5 Oct 2013 15:55:06 +0200\nSubject: [PATCH] networking/libiproute: use <linux/if_packet.h> instead of\n <net/if_packet.h>\n\nThe musl C library doesn't provide the <net/if_packet.h> since the\ncorresponding kernel headers <linux/if_packet.h> already provides the\nnecessary definitions. Replacing <net/if_packet.h> by\n<linux/if_packet.h> also removes the need to include\n<netpacket/packet.h>\n\nThis commit fixes the build of iplink with the musl C library.\n\nSigned-off-by: Thomas Petazzoni <thomas.petazzoni@free-electrons.com>\n[Gustavo: update for busybox 1.22.0]\nSigned-off-by: Petr Vorel <petr.vorel@gmail.com>\n---\n networking/libiproute/iplink.c | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\n\ndiff --git a/networking/libiproute/iplink.c b/networking/libiproute/iplink.c\nindex 37ed114bc..bc526d89c 100644\n--- a/networking/libiproute/iplink.c\n+++ b/networking/libiproute/iplink.c\n@@ -7,7 +7,7 @@\n  */\n #include <net/if.h>\n /*#include <net/if_packet.h> - not needed? */\n-#include <netpacket/packet.h>\n+#include <linux/if_packet.h>\n #include <netinet/if_ether.h>\n \n #include <linux/if_vlan.h>\n-- \n2.48.1\n\n"
+              }
+            }
+          },
+          {
+            "type": "unofficial",
+            "diff": {
+              "text": {
+                "content": "From df20ae1280a2601a4c233ec12372d1e17db21e96 Mon Sep 17 00:00:00 2001\nFrom: Thomas Petazzoni <thomas.petazzoni@free-electrons.com>\nDate: Mon, 25 Nov 2013 22:51:53 +0100\nSubject: [PATCH] Makefile.flags: strip non -l arguments returned by pkg-config\n\nSigned-off-by: Thomas Petazzoni <thomas.petazzoni@free-electrons.com>\n[yann.morin.1998@free.fr: refresh for 1.29.0]\n[petr.vorel@gmail.com: refresh for 1.32.0]\nSigned-off-by: \"Yann E. MORIN\" <yann.morin.1998@free.fr>\nSigned-off-by: Petr Vorel <petr.vorel@gmail.com>\n---\n Makefile.flags | 4 +++-\n 1 file changed, 3 insertions(+), 1 deletion(-)\n\ndiff --git a/Makefile.flags b/Makefile.flags\nindex 97cb4dca2..92a9063d9 100644\n--- a/Makefile.flags\n+++ b/Makefile.flags\n@@ -181,7 +181,9 @@ ifeq ($(CONFIG_SELINUX),y)\n SELINUX_PC_MODULES = libselinux libsepol\n $(eval $(call pkg_check_modules,SELINUX,$(SELINUX_PC_MODULES)))\n CPPFLAGS += $(SELINUX_CFLAGS)\n-LDLIBS += $(if $(SELINUX_LIBS),$(SELINUX_LIBS:-l%=%),$(SELINUX_PC_MODULES:lib%=%))\n+LDLIBS += $(if $(SELINUX_LIBS),\\\n+       $(patsubst -l%,%,$(filter -l%,$(SELINUX_LIBS))),\\\n+       $(SELINUX_PC_MODULES:lib%=%))\n endif\n \n ifeq ($(CONFIG_FEATURE_NSLOOKUP_BIG),y)\n-- \n2.48.1\n\n"
+              }
+            }
+          },
+          {
+            "type": "unofficial",
+            "diff": {
+              "text": {
+                "content": "From 68eaf20d86d4fe0f16a914817217f386155157cc Mon Sep 17 00:00:00 2001\nFrom: Ariadne Conill <ariadne@dereferenced.org>\nDate: Mon, 19 Sep 2022 14:15:12 +0200\nSubject: [PATCH] libbb: sockaddr2str: ensure only printable characters are\n returned for the hostname part\n\nCVE: CVE-2022-28391\nSigned-off-by: Ariadne Conill <ariadne@dereferenced.org>\nTested-by: Radoslav Kolev <radoslav.kolev@suse.com>\nBackport from ML: http://lists.busybox.net/pipermail/busybox/2022-July/089796.html\nSigned-off-by: Quentin Schulz <quentin.schulz@theobroma-systems.com>\n---\n libbb/xconnect.c | 5 +++--\n 1 file changed, 3 insertions(+), 2 deletions(-)\n\ndiff --git a/libbb/xconnect.c b/libbb/xconnect.c\nindex 0e0b247b8..02c061e67 100644\n--- a/libbb/xconnect.c\n+++ b/libbb/xconnect.c\n@@ -497,8 +497,9 @@ static char* FAST_FUNC sockaddr2str(const struct sockaddr *sa, int flags)\n \t);\n \tif (rc)\n \t\treturn NULL;\n+\t/* ensure host contains only printable characters */\n \tif (flags & IGNORE_PORT)\n-\t\treturn xstrdup(host);\n+\t\treturn xstrdup(printable_string(host));\n #if ENABLE_FEATURE_IPV6\n \tif (sa->sa_family == AF_INET6) {\n \t\tif (strchr(host, ':')) /* heh, it's not a resolved hostname */\n@@ -509,7 +510,7 @@ static char* FAST_FUNC sockaddr2str(const struct sockaddr *sa, int flags)\n #endif\n \t/* For now we don't support anything else, so it has to be INET */\n \t/*if (sa->sa_family == AF_INET)*/\n-\t\treturn xasprintf(\"%s:%s\", host, serv);\n+\t\treturn xasprintf(\"%s:%s\", printable_string(host), serv);\n \t/*return xstrdup(host);*/\n }\n \n-- \n2.48.1\n\n"
+              }
+            }
+          },
+          {
+            "type": "unofficial",
+            "diff": {
+              "text": {
+                "content": "From 56b84c6efb9a06ae294eb92cf9634f70af443b0a Mon Sep 17 00:00:00 2001\nFrom: Ariadne Conill <ariadne@dereferenced.org>\nDate: Mon, 19 Sep 2022 14:15:12 +0200\nSubject: [PATCH] nslookup: sanitize all printed strings with printable_string\n\nOtherwise, terminal sequences can be injected, which enables various terminal injection\nattacks from DNS results.\n\nCVE: CVE-2022-28391\nSigned-off-by: Ariadne Conill <ariadne@dereferenced.org>\nTested-by: Radoslav Kolev <radoslav.kolev@suse.com>\nBackport from ML: http://lists.busybox.net/pipermail/busybox/2022-July/089795.html\nSigned-off-by: Quentin Schulz <quentin.schulz@theobroma-systems.com>\n---\n networking/nslookup.c | 10 +++++-----\n 1 file changed, 5 insertions(+), 5 deletions(-)\n\ndiff --git a/networking/nslookup.c b/networking/nslookup.c\nindex b67d354f7..79412477c 100644\n--- a/networking/nslookup.c\n+++ b/networking/nslookup.c\n@@ -784,7 +784,7 @@ static NOINLINE int parse_reply(const unsigned char *msg, size_t len)\n \t\t\t\t//printf(\"Unable to uncompress domain: %s\\n\", strerror(errno));\n \t\t\t\treturn -1;\n \t\t\t}\n-\t\t\tprintf(format, ns_rr_name(rr), dname);\n+\t\t\tprintf(format, ns_rr_name(rr), printable_string(dname));\n \t\t\tbreak;\n \n \t\tcase ns_t_mx:\n@@ -799,7 +799,7 @@ static NOINLINE int parse_reply(const unsigned char *msg, size_t len)\n \t\t\t\t//printf(\"Cannot uncompress MX domain: %s\\n\", strerror(errno));\n \t\t\t\treturn -1;\n \t\t\t}\n-\t\t\tprintf(\"%s\\tmail exchanger = %d %s\\n\", ns_rr_name(rr), n, dname);\n+\t\t\tprintf(\"%s\\tmail exchanger = %d %s\\n\", ns_rr_name(rr), n, printable_string(dname));\n \t\t\tbreak;\n \n \t\tcase ns_t_txt:\n@@ -811,7 +811,7 @@ static NOINLINE int parse_reply(const unsigned char *msg, size_t len)\n \t\t\tif (n > 0) {\n \t\t\t\tmemset(dname, 0, sizeof(dname));\n \t\t\t\tmemcpy(dname, ns_rr_rdata(rr) + 1, n);\n-\t\t\t\tprintf(\"%s\\ttext = \\\"%s\\\"\\n\", ns_rr_name(rr), dname);\n+\t\t\t\tprintf(\"%s\\ttext = \\\"%s\\\"\\n\", ns_rr_name(rr), printable_string(dname));\n \t\t\t}\n \t\t\tbreak;\n \n@@ -831,7 +831,7 @@ static NOINLINE int parse_reply(const unsigned char *msg, size_t len)\n \t\t\t}\n \n \t\t\tprintf(\"%s\\tservice = %u %u %u %s\\n\", ns_rr_name(rr),\n-\t\t\t\tns_get16(cp), ns_get16(cp + 2), ns_get16(cp + 4), dname);\n+\t\t\t\tns_get16(cp), ns_get16(cp + 2), ns_get16(cp + 4), printable_string(dname));\n \t\t\tbreak;\n \n \t\tcase ns_t_soa:\n@@ -860,7 +860,7 @@ static NOINLINE int parse_reply(const unsigned char *msg, size_t len)\n \t\t\t\treturn -1;\n \t\t\t}\n \n-\t\t\tprintf(\"\\tmail addr = %s\\n\", dname);\n+\t\t\tprintf(\"\\tmail addr = %s\\n\", printable_string(dname));\n \t\t\tcp += n;\n \n \t\t\tprintf(\"\\tserial = %lu\\n\", ns_get32(cp));\n-- \n2.48.1\n\n"
+              }
+            }
+          },
+          {
+            "type": "unofficial",
+            "diff": {
+              "text": {
+                "content": "From 9fed109be1f811069cb2f727e04c6996cd44b017 Mon Sep 17 00:00:00 2001\nFrom: =?UTF-8?q?Rapha=C3=ABl=20M=C3=A9lotte?= <raphael.melotte@mind.be>\nDate: Tue, 18 Apr 2023 15:54:43 +0200\nSubject: [PATCH] seedrng: fix getrandom() detection for non-glibc libc\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n\nglibc <= 2.24 does not provide getrandom(). A check for it has been\nadded in 200a9669fbf6f06894e4243cccc9fc11a1a6073a and fixed in\ncb57abb46f06f4ede8d9ccbdaac67377fdf416cf.\n\nHowever, building with a libc other than glibc can lead to the same\nproblem as not every other libc has getrandom() either:\n\n- uClibc provides it from v1.0.2 onwards, but requires to define\n_GNU_SOURCE (all versions - we already define it by default), and\nstddef to be included first (when using uClibc < 1.0.35 - we already\ninclude it through libbb.h).\n\n- musl libc has getrandom(), but only from version 1.1.20 onwards. As\nmusl does not provide __MUSL__ or version information, it's not\npossible to check for it like we did for glibc.\n\nAll of this makes it difficult (or impossible in case of musl) to\ncheck what we need to do to have getrandom() based on each libc\nversions.\n\nOn top of that, getrandom() is also not available on older kernels. As\nan example, when using a 3.10 kernel with uClibc 1.0.26, getrandom()\nis declared so compiling works, but it fails at link time because\ngetrandom() is not defined.\n\nTo make it easier, take a similar approach to what was done for the\ncrypt library: try to build a sample program to see if we have\ngetrandom(). To keep it compatible with different versions of\nmake (for reference see [1]), a variable for '#' is also introduced.\n\nBased on the new Makefile variable, we now either use the\nlibc-provided getrandom() when it's available, or use our own\nimplementation when it's not (like it was the case already for glibc <\n2.25).\n\nThis should fix compiling with many libc/kernel combinations.\n\n[1]: https://git.savannah.gnu.org/cgit/make.git/commit/?id=c6966b323811c37acedff05b576b907b06aea5f4\n\nSigned-off-by: Rapha\u00ebl M\u00e9lotte <raphael.melotte@mind.be>\nUpstream: http://lists.busybox.net/pipermail/busybox/2023-May/090317.html\n---\n Makefile.flags      | 12 ++++++++++++\n miscutils/seedrng.c |  8 ++++----\n 2 files changed, 16 insertions(+), 4 deletions(-)\n\ndiff --git a/Makefile.flags b/Makefile.flags\nindex 92a9063d9..c8f601308 100644\n--- a/Makefile.flags\n+++ b/Makefile.flags\n@@ -162,6 +162,18 @@ ifeq ($(RT_AVAILABLE),y)\n LDLIBS += rt\n endif\n \n+# GNU Make version 4.2.1 and earlier require number signs ('#')\n+# inside function invocations to be escaped, while versions 4.3+\n+# require them to be unescaped. Use a variable for it so that it works\n+# for both versions:\n+C := \\#\n+# Not all libc versions have getrandom, so check for it:\n+HAVE_GETRANDOM := $(shell printf '$Cdefine _GNU_SOURCE\\n$Cinclude <stddef.h>\\n$Cinclude <sys/random.h>\\nint main(void){char buf[256];\\ngetrandom(buf,sizeof(buf),0);}' >bb_libtest.c; $(CC) $(CFLAGS) $(CFLAGS_busybox) -o /dev/null bb_libtest.c >/dev/null 2>&1 && echo \"y\"; rm bb_libtest.c)\n+\n+ifeq ($(HAVE_GETRANDOM),y)\n+CFLAGS += -DHAVE_GETRANDOM\n+endif\n+\n # libpam may use libpthread, libdl and/or libaudit.\n # On some platforms that requires an explicit -lpthread, -ldl, -laudit.\n # However, on *other platforms* it fails when some of those flags\ndiff --git a/miscutils/seedrng.c b/miscutils/seedrng.c\nindex 7a2331cb1..ba98f4d19 100644\n--- a/miscutils/seedrng.c\n+++ b/miscutils/seedrng.c\n@@ -44,8 +44,10 @@\n #include <linux/random.h>\n #include <sys/file.h>\n \n-/* Fix up glibc <= 2.24 not having getrandom() */\n-#if defined(__GLIBC__) && __GLIBC__ == 2 && __GLIBC_MINOR__ <= 24\n+/* Fix up some libc (e.g. glibc <= 2.24) not having getrandom() */\n+#if defined HAVE_GETRANDOM\n+#include <sys/random.h>\n+#else /* No getrandom */\n #include <sys/syscall.h>\n static ssize_t getrandom(void *buffer, size_t length, unsigned flags)\n {\n@@ -56,8 +58,6 @@ static ssize_t getrandom(void *buffer, size_t length, unsigned flags)\n \treturn -1;\n # endif\n }\n-#else\n-#include <sys/random.h>\n #endif\n \n /* Apparently some headers don't ship with this yet. */\n-- \n2.48.1\n\n"
+              }
+            }
+          },
+          {
+            "type": "unofficial",
+            "diff": {
+              "text": {
+                "content": "From 7f0bb7f69f38298971aa8153d3fbe9b1fdda8ae7 Mon Sep 17 00:00:00 2001\nFrom: ctxnop <ctxnop@gmail.com>\nDate: Sun, 26 Jan 2025 20:59:20 +0100\nSubject: [PATCH] menuconfig: GCC failing saying ncurses is not found\n\nNewer GCC increased diagnostics levels resulting in considering the\ntest code to be invalid. The resulting message was misleading, saying\nthat ncurses was not found, while the check failed for an unrelated\nreason which was hidden because GCC stderr was redirected to\n/dev/null.\n\nSigned-off-by: ctxnop <ctxnop@gmail.com>\nUpstream: http://lists.busybox.net/pipermail/busybox/2024-July/090840.html\n[Fiona: rephrased commit message for clarity]\nSigned-off-by: Fiona Klute (WIWA) <fiona.klute@gmx.de>\n---\n scripts/kconfig/lxdialog/check-lxdialog.sh | 4 ++--\n 1 file changed, 2 insertions(+), 2 deletions(-)\n\ndiff --git a/scripts/kconfig/lxdialog/check-lxdialog.sh b/scripts/kconfig/lxdialog/check-lxdialog.sh\nindex 5075ebf2d..08e4da3de 100755\n--- a/scripts/kconfig/lxdialog/check-lxdialog.sh\n+++ b/scripts/kconfig/lxdialog/check-lxdialog.sh\n@@ -45,9 +45,9 @@ trap \"rm -f $tmp\" 0 1 2 3 15\n \n # Check if we can link to ncurses\n check() {\n-        $cc -x c - -o $tmp 2>/dev/null <<'EOF'\n+\t$cc -x c - -o $tmp <<'EOF'\n #include CURSES_LOC\n-main() {}\n+int main() { return 0; }\n EOF\n \tif [ $? != 0 ]; then\n \t    echo \" *** Unable to find the ncurses libraries or the\"       1>&2\n-- \n2.48.1\n\n"
+              }
+            }
+          },
+          {
+            "type": "unofficial",
+            "diff": {
+              "text": {
+                "content": "From 1dbb3073a3a8856b9446b882f797be1bb2e21a26 Mon Sep 17 00:00:00 2001\nFrom: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@pengutronix.de>\nDate: Mon, 23 Sep 2024 18:56:00 +0200\nSubject: [PATCH] tc: Fix compilation with Linux v6.8-rc1\n\nLinux v6.8-rc1 removed the definitions related to CBQ:\nhttps://github.com/torvalds/linux/commit/33241dca486264193ed68167c8eeae1fb197f3df\nmaking tc fail to build.\nAdd some #ifdefs to handle this missing support.\n\nUpstream: http://lists.busybox.net/pipermail/busybox/2024-March/090678.html\nBug report: https://bugs.busybox.net/show_bug.cgi?id=15931\n\nSigned-off-by: Bernd Kuhls <bernd@kuhls.net>\n---\n networking/tc.c | 12 ++++++++++++\n 1 file changed, 12 insertions(+)\n\ndiff --git a/networking/tc.c b/networking/tc.c\nindex 3a79fd2d9..d08fd1359 100644\n--- a/networking/tc.c\n+++ b/networking/tc.c\n@@ -231,6 +231,13 @@ static int cbq_parse_opt(int argc, char **argv, struct nlmsghdr *n)\n \treturn 0;\n }\n #endif\n+\n+#ifndef TCA_CBQ_MAX\n+/*\n+ * Linux v6.8-rc1~131^2~60^2^2 removed the uapi definitions for CBQ.\n+ * See https://git.kernel.org/linus/33241dca48626\n+ */\n+#else\n static int cbq_print_opt(struct rtattr *opt)\n {\n \tstruct rtattr *tb[TCA_CBQ_MAX+1];\n@@ -322,6 +329,7 @@ static int cbq_print_opt(struct rtattr *opt)\n  done:\n \treturn 0;\n }\n+#endif\n \n static FAST_FUNC int print_qdisc(\n \t\tconst struct sockaddr_nl *who UNUSED_PARAM,\n@@ -372,8 +380,10 @@ static FAST_FUNC int print_qdisc(\n \t\tint qqq = index_in_strings(_q_, name);\n \t\tif (qqq == 0) { /* pfifo_fast aka prio */\n \t\t\tprio_print_opt(tb[TCA_OPTIONS]);\n+#ifdef TCA_CBQ_MAX\n \t\t} else if (qqq == 1) { /* class based queuing */\n \t\t\tcbq_print_opt(tb[TCA_OPTIONS]);\n+#endif\n \t\t} else {\n \t\t\t/* don't know how to print options for this qdisc */\n \t\t\tprintf(\"(options for %s)\", name);\n@@ -442,9 +452,11 @@ static FAST_FUNC int print_class(\n \t\tint qqq = index_in_strings(_q_, name);\n \t\tif (qqq == 0) { /* pfifo_fast aka prio */\n \t\t\t/* nothing. */ /*prio_print_opt(tb[TCA_OPTIONS]);*/\n+#ifdef TCA_CBQ_MAX\n \t\t} else if (qqq == 1) { /* class based queuing */\n \t\t\t/* cbq_print_copt() is identical to cbq_print_opt(). */\n \t\t\tcbq_print_opt(tb[TCA_OPTIONS]);\n+#endif\n \t\t} else {\n \t\t\t/* don't know how to print options for this class */\n \t\t\tprintf(\"(options for %s)\", name);\n-- \n2.48.1\n\n"
+              }
+            }
+          },
+          {
+            "type": "unofficial",
+            "diff": {
+              "text": {
+                "content": "From 88f8a046f27cb81ccc30d038465e963b8300cf1b Mon Sep 17 00:00:00 2001\nFrom: Valery Ushakov <uwe@stderr.spb.ru>\nDate: Wed, 24 Jan 2024 22:24:41 +0300\nSubject: [PATCH] awk.c: fix CVE-2023-42366 (bug #15874)\n\nMake sure we don't read past the end of the string in next_token()\nwhen backslash is the last character in an (invalid) regexp.\na fix and issue reported in bugzilla\n\nhttps://bugs.busybox.net/show_bug.cgi?id=15874\n\nUpstream-Status: Submitted [http://lists.busybox.net/pipermail/busybox/2024-May/090766.html]\n\nCVE: CVE-2023-42366\nSigned-off-by: Khem Raj <raj.khem@gmail.com>\n[Thomas: https://git.openembedded.org/openembedded-core/tree/meta/recipes-core/busybox/busybox/0001-awk.c-fix-CVE-2023-42366-bug-15874.patch?id=e0ff4813b1cf4df0d851c857d57fb88d7db51bdd]\nUpstream: http://lists.busybox.net/pipermail/busybox/2024-May/090766.html\nSigned-off-by: Thomas Petazzoni <thomas.petazzoni@bootlin.com>\n---\n editors/awk.c | 6 ++++--\n 1 file changed, 4 insertions(+), 2 deletions(-)\n\ndiff --git a/editors/awk.c b/editors/awk.c\nindex 64e752f4b..222e6298d 100644\n--- a/editors/awk.c\n+++ b/editors/awk.c\n@@ -1234,9 +1234,11 @@ static uint32_t next_token(uint32_t expected)\n \t\t\t\t\ts[-1] = bb_process_escape_sequence((const char **)&pp);\n \t\t\t\t\tif (*p == '\\\\')\n \t\t\t\t\t\t*s++ = '\\\\';\n-\t\t\t\t\tif (pp == p)\n+\t\t\t\t\tif (pp == p) {\n+\t\t\t\t\t\tif (*p == '\\0')\n+\t\t\t\t\t\t\tsyntax_error(EMSG_UNEXP_EOS);\n \t\t\t\t\t\t*s++ = *p++;\n-\t\t\t\t\telse\n+\t\t\t\t\t} else\n \t\t\t\t\t\tp = pp;\n \t\t\t\t}\n \t\t\t}\n-- \n2.48.1\n\n"
+              }
+            }
+          },
+          {
+            "type": "unofficial",
+            "diff": {
+              "text": {
+                "content": "From 0583f8eda94f97e15e371e12458877b738439e8c Mon Sep 17 00:00:00 2001\nFrom: Khem Raj <raj.khem@gmail.com>\nDate: Sun, 7 Mar 2021 17:30:24 -0800\nSubject: [PATCH] hwclock: Check for SYS_settimeofday before calling syscall\n\nSome newer architectures e.g. RISCV32 have 64bit time_t from get go and\nthusly do not have gettimeofday_time64/settimeofday_time64 implemented\ntherefore check for SYS_settimeofday definition before making the\nsyscall. Fixes build for riscv32 and it will bail out at runtime.\n\nUpstream-Status: Submitted [http://lists.busybox.net/pipermail/busybox/2021-March/088583.html]\nSigned-off-by: Khem Raj <raj.khem@gmail.com>\nUpstream: http://lists.busybox.net/pipermail/busybox/2021-March/088583.html\n[Thomas: this issue has been discussed on the musl mailing list, and\nthe musl developers' opinion is that Busybox is wrong:\nhttps://www.openwall.com/lists/musl/2024/03/03/2\nhttps://www.openwall.com/lists/musl/2024/04/07/2. The correct fix\nisn't clear, and in the mean time, the patch from Khem turns the build\nissue into a runtime error only on the problematic architecture, which\nseems like a reasonable trade-off]\nSigned-off-by: Thomas Petazzoni <thomas.petazzoni@bootlin.com>\n---\n util-linux/hwclock.c | 7 +++++--\n 1 file changed, 5 insertions(+), 2 deletions(-)\n\ndiff --git a/util-linux/hwclock.c b/util-linux/hwclock.c\nindex c3fd0eb57..dea9c9a55 100644\n--- a/util-linux/hwclock.c\n+++ b/util-linux/hwclock.c\n@@ -132,6 +132,7 @@ static void show_clock(const char **pp_rtcname, int utc)\n \n static void set_kernel_tz(const struct timezone *tz)\n {\n+\tint ret = 1;\n #if LIBC_IS_MUSL\n \t/* musl libc does not pass tz argument to syscall\n \t * because \"it's deprecated by POSIX, therefore it's fine\n@@ -140,9 +141,11 @@ static void set_kernel_tz(const struct timezone *tz)\n #if !defined(SYS_settimeofday) && defined(SYS_settimeofday_time32)\n # define SYS_settimeofday SYS_settimeofday_time32\n #endif\n-\tint ret = syscall(SYS_settimeofday, NULL, tz);\n+#if defined(SYS_settimeofday)\n+\tret = syscall(SYS_settimeofday, NULL, tz);\n+#endif\n #else\n-\tint ret = settimeofday(NULL, tz);\n+\tret = settimeofday(NULL, tz);\n #endif\n \tif (ret)\n \t\tbb_simple_perror_msg_and_die(\"settimeofday\");\n-- \n2.48.1\n\n"
+              }
+            }
+          },
+          {
+            "type": "unofficial",
+            "diff": {
+              "text": {
+                "content": "From bba9e99026a3dafe75f608459533e0b6d8cf3874 Mon Sep 17 00:00:00 2001\nFrom: Andre Przywara <andre.przywara@arm.com>\nDate: Tue, 10 Sep 2024 14:32:46 +0100\nSubject: [PATCH] libbb/sha: add missing sha-NI guard\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n\nThe ENABLE_SHA1_HWACCEL Kconfig symbol is meant to be archicture\nagnostic, so can be enabled regardless of whether your build\narchitecture provides hardware acceleration or not. At the moment only\nx86 implements this, so every piece of optimised code should be guarded\nby both ENABLE_SHA1_HWACCEL and (__x86_64__ || __i386__). This is missing\nat one place, so compiling for arm64 breaks when ENABLE_SHA1_HWACCEL is\nenabled:\n================================\nlibbb/hash_md5_sha.c: In function \u2018sha1_end\u2019:\nlibbb/hash_md5_sha.c:1316:28: error: \u2018sha1_process_block64_shaNI\u2019 undeclared (first use in this function); did you mean \u2018sha1_process_block64\u2019?\n 1316 |   || ctx->process_block == sha1_process_block64_shaNI\n      |                            ^~~~~~~~~~~~~~~~~~~~~~~~~~\n      |                            sha1_process_block64\nlibbb/hash_md5_sha.c:1316:28: note: each undeclared identifier is reported only once for each function it appears in\nmake[1]: *** [scripts/Makefile.build:197: libbb/hash_md5_sha.o] Error 1\nmake: *** [Makefile:744: libbb] Error 2\n================================\n\nAdd the missing guards around the call to sha1_process_block64_shaNI to\nfix the build on other architectures with ENABLE_SHA1_HWACCEL enabled.\n\nChange-Id: I40bba388422625f4230abf15a5de23e1fdc654fc\nSigned-off-by: Andre Przywara <andre.przywara@arm.com>\nUpstream: https://lists.busybox.net/pipermail/busybox/2024-September/090899.html\nSigned-off-by: Thomas Petazzoni <thomas.petazzoni@bootlin.com>\n---\n libbb/hash_md5_sha.c | 2 ++\n 1 file changed, 2 insertions(+)\n\ndiff --git a/libbb/hash_md5_sha.c b/libbb/hash_md5_sha.c\nindex 57a801459..75a61c32c 100644\n--- a/libbb/hash_md5_sha.c\n+++ b/libbb/hash_md5_sha.c\n@@ -1313,7 +1313,9 @@ unsigned FAST_FUNC sha1_end(sha1_ctx_t *ctx, void *resbuf)\n \thash_size = 8;\n \tif (ctx->process_block == sha1_process_block64\n #if ENABLE_SHA1_HWACCEL\n+# if defined(__GNUC__) && (defined(__i386__) || defined(__x86_64__))\n \t || ctx->process_block == sha1_process_block64_shaNI\n+# endif\n #endif\n \t) {\n \t\thash_size = 5;\n-- \n2.48.1\n\n"
+              }
+            }
+          },
+          {
+            "type": "unofficial",
+            "diff": {
+              "text": {
+                "content": "From 34d331d642c3312e1c04e4650f547f1a67abee24 Mon Sep 17 00:00:00 2001\nFrom: Andrej Valek <andrej.v@skyrain.eu>\nDate: Wed, 16 Oct 2024 10:15:08 +0200\nSubject: [PATCH] syslogd: fix wrong OPT_locallog flag detection\n\nThe OPT_locallog was set on \"option_mask32\" but checked on local\n\"opts\" variable. While this flag it's used on multiple places can't be\nhas to be used with \"option_mask32\". Without this change syslogd\nis more-less unusable while no messages are logged locally.\n\nSigned-off-by: Andrej Valek <andrej.v@skyrain.eu>\nUpstream: https://lists.busybox.net/pipermail/busybox/2024-October/090969.html\n[Thomas: this was reported as beeing needed by Bernd Kuhls at\nhttps://lore.kernel.org/buildroot/pan$de0bb$35c5a64$ca9b6f21$2408ff40@ID-313208.user.individual.net/,\nbut also on the Busybox mailing list at\nhttps://lists.busybox.net/pipermail/busybox/2023-September/090499.html]\nSigned-off-by: Thomas Petazzoni <thomas.petazzoni@bootlin.com>\n---\n sysklogd/syslogd.c | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\n\ndiff --git a/sysklogd/syslogd.c b/sysklogd/syslogd.c\nindex 7558051f0..fa03aa280 100644\n--- a/sysklogd/syslogd.c\n+++ b/sysklogd/syslogd.c\n@@ -1179,7 +1179,7 @@ int syslogd_main(int argc UNUSED_PARAM, char **argv)\n \t\t\t}\n \t\t}\n #endif\n-\t\tif (!ENABLE_FEATURE_REMOTE_LOG || (opts & OPT_locallog)) {\n+\t\tif (!ENABLE_FEATURE_REMOTE_LOG || (option_mask32 & OPT_locallog)) {\n \t\t\trecvbuf[sz] = '\\0'; /* ensure it *is* NUL terminated */\n \t\t\tsplit_escape_and_log(recvbuf, sz);\n \t\t}\n-- \n2.48.1\n\n"
+              }
+            }
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "BR_TYPE",
+          "value": "target"
+        }
+      ]
+    },
+    {
+      "bom-ref": "dropbear",
+      "type": "library",
+      "name": "dropbear",
+      "version": "2024.86",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        },
+        {
+          "license": {
+            "id": "BSD-2-Clause"
+          }
+        },
+        {
+          "license": {
+            "name": "Public domain"
+          }
+        },
+        {
+          "license": {
+            "id": "Unlicense"
+          }
+        },
+        {
+          "license": {
+            "id": "WTFPL"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:dropbear_ssh_project:dropbear_ssh:2024.86:*:*:*:*:*:*:*",
+      "properties": [
+        {
+          "name": "BR_TYPE",
+          "value": "target"
+        }
+      ]
+    },
+    {
+      "bom-ref": "host-acl",
+      "type": "library",
+      "name": "acl",
+      "version": "2.3.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "GPL-2.0+ (programs)"
+          }
+        },
+        {
+          "license": {
+            "name": "LGPL-2.1+ (libraries)"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:acl_project:acl:2.3.2:*:*:*:*:*:*:*",
+      "pedigree": {
+        "patches": [
+          {
+            "type": "unofficial",
+            "diff": {
+              "text": {
+                "content": "From a42519dceef0493ece45538375ae1791313f16d3 Mon Sep 17 00:00:00 2001\nFrom: Hollis Blanchard <hollis_blanchard@mentor.com>\nDate: Mon, 30 Jul 2018 14:29:46 -0700\nSubject: [PATCH] Remove pragmas inside functions\n\nGCC 4.4.7, as found in RHEL6, reports:\n    libacl/acl_from_text.c:307: error: #pragma GCC diagnostic not allowed inside functions\n\nSigned-off-by: Hollis Blanchard <hollis_blanchard@mentor.com>\n---\n libacl/acl_from_text.c | 3 ---\n 1 file changed, 3 deletions(-)\n\ndiff --git a/libacl/acl_from_text.c b/libacl/acl_from_text.c\nindex 09790c9..fb6bc07 100644\n--- a/libacl/acl_from_text.c\n+++ b/libacl/acl_from_text.c\n@@ -304,11 +304,8 @@ parse_acl_entry(const char **text_p, acl_t *acl_p)\n create_entry:\n \tif (acl_create_entry(acl_p, &entry_d) != 0)\n \t\treturn -1;\n-#pragma GCC diagnostic push\n-#pragma GCC diagnostic ignored \"-Waddress\"\n \tif (acl_copy_entry(entry_d, int2ext(&entry_obj)) != 0)\n \t\treturn -1;\n-#pragma GCC diagnostic pop\n \treturn 0;\n \n fail:\n-- \n2.13.0\n\n"
+              }
+            }
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "BR_TYPE",
+          "value": "host"
+        }
+      ]
+    },
+    {
+      "bom-ref": "host-attr",
+      "type": "library",
+      "name": "attr",
+      "version": "2.5.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "GPL-2.0+ (programs)"
+          }
+        },
+        {
+          "license": {
+            "name": "LGPL-2.1+ (libraries)"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:attr_project:attr:2.5.2:*:*:*:*:*:*:*",
+      "pedigree": {
+        "patches": [
+          {
+            "type": "unofficial",
+            "diff": {
+              "text": {
+                "content": "From 3ac428794ea0f95c854166c9c0cffb0267c5e98b Mon Sep 17 00:00:00 2001\nFrom: Hollis Blanchard <hollis_blanchard@mentor.com>\nDate: Mon, 30 Jul 2018 14:17:21 -0700\nSubject: [PATCH] Remove messages in \"deprecated\" gcc attributes\n\nGCC versions up through 4.4.7 (which is used in RHEL 6) do not accept\nany argument for the deprecated attribute. GCC 4.5 and later say the\n\"msg\" argument is optional. We don't need the messages during\nBuildroot builds anyways.\n\nSigned-off-by: Hollis Blanchard <hollis_blanchard@mentor.com>\n---\n include/attributes.h | 20 ++++++++++----------\n 1 file changed, 10 insertions(+), 10 deletions(-)\n\ndiff --git a/include/attributes.h b/include/attributes.h\nindex 14beb8f..23c39c8 100644\n--- a/include/attributes.h\n+++ b/include/attributes.h\n@@ -127,10 +127,10 @@ typedef struct attr_multiop {\n  */\n EXPORT int attr_get (const char *__path, const char *__attrname,\n \t\t\tchar *__attrvalue, int *__valuelength, int __flags)\n-\t__attribute__ ((deprecated (\"Use getxattr or lgetxattr instead\")));\n+\t__attribute__ ((deprecated));\n EXPORT int attr_getf (int __fd, const char *__attrname, char *__attrvalue,\n \t\t\tint *__valuelength, int __flags)\n-\t__attribute__ ((deprecated (\"Use fgetxattr instead\")));\n+\t__attribute__ ((deprecated));\n \n /*\n  * Set the value of an attribute, creating the attribute if necessary.\n@@ -139,11 +139,11 @@ EXPORT int attr_getf (int __fd, const char *__attrname, char *__attrvalue,\n EXPORT int attr_set (const char *__path, const char *__attrname,\n \t\t\tconst char *__attrvalue, const int __valuelength,\n \t\t\tint __flags)\n-\t__attribute__ ((deprecated (\"Use setxattr or lsetxattr instead\")));\n+\t__attribute__ ((deprecated));\n EXPORT int attr_setf (int __fd, const char *__attrname,\n \t\t\tconst char *__attrvalue, const int __valuelength,\n \t\t\tint __flags)\n-\t__attribute__ ((deprecated (\"Use fsetxattr instead\")));\n+\t__attribute__ ((deprecated));\n \n /*\n  * Remove an attribute.\n@@ -151,9 +151,9 @@ EXPORT int attr_setf (int __fd, const char *__attrname,\n  */\n EXPORT int attr_remove (const char *__path, const char *__attrname,\n \t\t\tint __flags)\n-\t__attribute__ ((deprecated (\"Use removexattr or lremovexattr instead\")));\n+\t__attribute__ ((deprecated));\n EXPORT int attr_removef (int __fd, const char *__attrname, int __flags)\n-\t__attribute__ ((deprecated (\"Use fremovexattr instead\")));\n+\t__attribute__ ((deprecated));\n \n /*\n  * List the names and sizes of the values of all the attributes of an object.\n@@ -164,10 +164,10 @@ EXPORT int attr_removef (int __fd, const char *__attrname, int __flags)\n  */\n EXPORT int attr_list(const char *__path, char *__buffer, const int __buffersize,\n \t\tint __flags, attrlist_cursor_t *__cursor)\n-\t__attribute__ ((deprecated (\"Use listxattr or llistxattr instead\")));\n+\t__attribute__ ((deprecated));\n EXPORT int attr_listf(int __fd, char *__buffer, const int __buffersize,\n \t\tint __flags, attrlist_cursor_t *__cursor)\n-\t__attribute__ ((deprecated (\"Use flistxattr instead\")));\n+\t__attribute__ ((deprecated));\n \n /*\n  * Operate on multiple attributes of the same object simultaneously.\n@@ -188,10 +188,10 @@ EXPORT int attr_listf(int __fd, char *__buffer, const int __buffersize,\n  */\n EXPORT int attr_multi (const char *__path, attr_multiop_t *__oplist,\n \t\t\tint __count, int __flags)\n-\t__attribute__ ((deprecated (\"Use getxattr, setxattr, listxattr, removexattr instead\")));\n+\t__attribute__ ((deprecated));\n EXPORT int attr_multif (int __fd, attr_multiop_t *__oplist,\n \t\t\tint __count, int __flags)\n-\t__attribute__ ((deprecated (\"Use getxattr, setxattr, listxattr, removexattr instead\")));\n+\t__attribute__ ((deprecated));\n \n #ifdef __cplusplus\n }\n-- \n2.13.0\n\n"
+              }
+            }
+          },
+          {
+            "type": "unofficial",
+            "diff": {
+              "text": {
+                "content": "From 365426c28f8bf73d34d77cc06b7d5ffeae17f13a Mon Sep 17 00:00:00 2001\nFrom: Thomas Petazzoni <thomas.petazzoni@bootlin.com>\nDate: Tue, 6 Feb 2024 15:33:15 +0100\nSubject: [PATCH] configure.ac: add detection of symver gcc attribute\n\nOn non-ELF platforms, such as microblaze, builds will fail when trying\nto add symver information because  __attribute__((symver ..)) is not\nsupported even though __has_attribute(__symver__) returns true.\n\nSupport for symver needs to be detected via a compile test since\n__has_attribute can report false positives [0].\n\nAdd a configure compile check for __attribute__((symver ..)) to ensure\nit is supported and define a variable to advertise support.\n\n[0] https://gcc.gnu.org/bugzilla/show_bug.cgi?id=101766#c1\n\nUpstream: https://git.savannah.nongnu.org/cgit/attr.git/commit/?id=943c776089dbb24ebbfb7432ba9841f1845bf95a\n\nSigned-off-by: Thomas Petazzoni <thomas.petazzoni@bootlin.com>\n[Giulio: rework local patch for #if nesting]\nSigned-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>\n---\n configure.ac       | 15 +++++++++++++++\n libattr/syscalls.c |  8 ++++----\n 2 files changed, 19 insertions(+), 4 deletions(-)\n\ndiff --git a/configure.ac b/configure.ac\nindex 7e362e9..98477b5 100644\n--- a/configure.ac\n+++ b/configure.ac\n@@ -57,6 +57,21 @@ AS_CASE([$host_os],\n \t[linux*], [os_linux=yes])\n AM_CONDITIONAL([OS_LINUX], [test \"x$os_linux\" = \"xyes\"])\n \n+AC_CACHE_CHECK(whether __attribute__((__symver__())) is supported,\n+\tgcc_cv_symver_attribute,\n+\t[cat > conftest.c <<EOF\n+void foo (void) {}\n+__typeof(foo) foo __attribute__ ((__symver__(\"foo@foo\")));\n+EOF\n+\tgcc_cv_symver_attribute=no\n+\tif ${CC-cc} -Werror -S conftest.c -o conftest.s >/dev/null 2>&1; then \\\n+\t    gcc_cv_symver_attribute=yes\n+\tfi\n+\trm -f conftest.[cs]\n+])\n+AS_IF([test $gcc_cv_symver_attribute = yes],\n+      [AC_DEFINE(HAVE_SYMVER_ATTRIBUTE, [], [GCC supports symver attribute])])\n+\n AC_CONFIG_COMMANDS([include/attr],\n \t[dnl\n \trm -rf include/attr\ndiff --git a/libattr/syscalls.c b/libattr/syscalls.c\nindex 907560a..7ee6d39 100644\n--- a/libattr/syscalls.c\n+++ b/libattr/syscalls.c\n@@ -31,10 +31,10 @@\n  * prefer symver attribute if available (since gcc 10),\n  * fall back to traditional .symver asm directive otherwise.\n  */\n-#ifdef __has_attribute\n-# if __has_attribute(__symver__)\n-#  define SYMVER(cn, vn) __typeof(cn) cn __attribute__((__symver__(vn)))\n-# elif __has_attribute(__no_reorder__)\n+#if defined(HAVE_SYMVER_ATTRIBUTE)\n+# define SYMVER(cn, vn) __typeof(cn) cn __attribute__((__symver__(vn)))\n+#elif defined(__has_attribute)\n+# if __has_attribute(__no_reorder__)\n    /*\n     * Avoid wrong partitioning with older gcc and LTO. May not work reliably\n     * with all versions; use -flto-partition=none if you encounter problems.\n-- \n2.34.1\n\n"
+              }
+            }
+          },
+          {
+            "type": "unofficial",
+            "diff": {
+              "text": {
+                "content": "From 8a80d895dfd779373363c3a4b62ecce5a549efb2 Mon Sep 17 00:00:00 2001\nFrom: \"Haelwenn (lanodan) Monnier\" <contact@hacktivis.me>\nDate: Sat, 30 Mar 2024 10:17:10 +0100\nSubject: [PATCH] tools/attr.c: Add missing libgen.h include for basename(3)\n\nFixes compilation issue with musl and modern C99 compilers.\n\nSee: https://bugs.gentoo.org/926294\n\nUpstream: https://git.savannah.nongnu.org/cgit/attr.git/commit/?id=8a80d895dfd779373363c3a4b62ecce5a549efb2\n\nSigned-off-by: Yegor Yefremov <yegorslists@googlemail.com>\nSigned-off-by: Romain Naour <romain.naour@smile.fr>\n---\n tools/attr.c | 1 +\n 1 file changed, 1 insertion(+)\n\ndiff --git a/tools/attr.c b/tools/attr.c\nindex f12e4af..6a3c1e9 100644\n--- a/tools/attr.c\n+++ b/tools/attr.c\n@@ -28,6 +28,7 @@\n #include <errno.h>\n #include <string.h>\n #include <locale.h>\n+#include <libgen.h>\n \n #include <attr/attributes.h>\n \n-- \n2.45.0\n\n"
+              }
+            }
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "BR_TYPE",
+          "value": "host"
+        }
+      ]
+    },
+    {
+      "bom-ref": "host-autoconf",
+      "type": "library",
+      "name": "autoconf",
+      "version": "2.72",
+      "licenses": [
+        {
+          "license": {
+            "name": "GPL-3.0+ with exceptions"
+          }
+        }
+      ],
+      "pedigree": {
+        "patches": [
+          {
+            "type": "unofficial",
+            "diff": {
+              "text": {
+                "content": "autoconf: don't append -dirty to version\n\nDon't append -dirty to autoconf version number if the buildroot git tree\nhas uncommitted changes.\n\nThis script is meant for the autoconf developers, but it also activates\nif you build autoconf in a subdirectory of a git tree (E.G. like how it's\ncommonly done in buildroot).\n\nThe affect is that autoconf gets built as being version 2.65-dirty, which\nbreaks programs (like Python) which explicitly checks for autoconf-2.65.\n\n[Gustavo: update for autoconf 2.69]\nSigned-off-by: Peter Korsgaard <jacmet@sunsite.dk>\nSigned-off-by: Gustavo Zacarias <gustavo@zacarias.com.ar>\n\ndiff -Nura autoconf-2.69.orig/build-aux/git-version-gen autoconf-2.69/build-aux/git-version-gen\n--- autoconf-2.69.orig/build-aux/git-version-gen\t2013-06-27 11:31:02.340200154 -0300\n+++ autoconf-2.69/build-aux/git-version-gen\t2013-06-27 11:31:13.734577033 -0300\n@@ -210,7 +210,7 @@\n       *) # Append the suffix only if there isn't one already.\n           case $v in\n             *-dirty) ;;\n-            *) v=\"$v-dirty\" ;;\n+            #*) v=\"$v-dirty\" ;;\n           esac ;;\n   esac\n fi\n"
+              }
+            }
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "BR_TYPE",
+          "value": "host"
+        }
+      ]
+    },
+    {
+      "bom-ref": "host-automake",
+      "type": "library",
+      "name": "automake",
+      "version": "1.16.5",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0+"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:gnu:automake:1.16.5:*:*:*:*:*:*:*",
+      "pedigree": {
+        "patches": [
+          {
+            "type": "unofficial",
+            "diff": {
+              "text": {
+                "content": "Disable manpages build and installation, seems the bundled version of\nhelp2man is somewhat old and breaks on modern distributions such as\nFedora 20, as reported by Kanibal on IRC.\n\nSigned-off-by: Gustavo Zacarias <gustavo@zacarias.com.ar>\n\ndiff -Nura automake-1.14.1.orig/Makefile.in automake-1.14.1/Makefile.in\n--- automake-1.14.1.orig/Makefile.in\t2014-09-10 18:40:57.554164448 -0300\n+++ automake-1.14.1/Makefile.in\t2014-09-10 18:42:01.050348068 -0300\n@@ -3387,7 +3387,7 @@\n check-am: all-am\n \t$(MAKE) $(AM_MAKEFLAGS) check-TESTS check-local\n check: check-am\n-all-am: Makefile $(INFO_DEPS) $(SCRIPTS) $(MANS) $(DATA)\n+all-am: Makefile $(INFO_DEPS) $(SCRIPTS) $(DATA)\n installdirs:\n \tfor dir in \"$(DESTDIR)$(bindir)\" \"$(DESTDIR)$(infodir)\" \"$(DESTDIR)$(man1dir)\" \"$(DESTDIR)$(amdir)\" \"$(DESTDIR)$(automake_acdir)\" \"$(DESTDIR)$(automake_internal_acdir)\" \"$(DESTDIR)$(docdir)\" \"$(DESTDIR)$(perllibdir)\" \"$(DESTDIR)$(pkgvdatadir)\" \"$(DESTDIR)$(scriptdir)\" \"$(DESTDIR)$(system_acdir)\" \"$(DESTDIR)$(perllibdir)\"; do \\\n \t  test -z \"$$dir\" || $(MKDIR_P) \"$$dir\"; \\\n@@ -3454,7 +3454,7 @@\n \tinstall-dist_automake_internal_acDATA install-dist_docDATA \\\n \tinstall-dist_perllibDATA install-dist_pkgvdataDATA \\\n \tinstall-dist_scriptDATA install-dist_system_acDATA \\\n-\tinstall-info-am install-man install-nodist_perllibDATA\n+\tinstall-info-am install-nodist_perllibDATA\n \t@$(NORMAL_INSTALL)\n \t$(MAKE) $(AM_MAKEFLAGS) install-data-hook\n install-dvi: install-dvi-am\n"
+              }
+            }
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "BR_TYPE",
+          "value": "host"
+        }
+      ]
+    },
+    {
+      "bom-ref": "host-bison",
+      "type": "library",
+      "name": "bison",
+      "version": "3.8.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0+"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:gnu:bison:3.8.2:*:*:*:*:*:*:*",
+      "properties": [
+        {
+          "name": "BR_TYPE",
+          "value": "host"
+        }
+      ]
+    },
+    {
+      "bom-ref": "host-e2fsprogs",
+      "type": "library",
+      "name": "e2fsprogs",
+      "version": "1.47.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0"
+          }
+        },
+        {
+          "license": {
+            "name": "MIT-like with advertising clause (libss and libet)"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:e2fsprogs_project:e2fsprogs:1.47.2:*:*:*:*:*:*:*",
+      "properties": [
+        {
+          "name": "BR_TYPE",
+          "value": "host"
+        }
+      ]
+    },
+    {
+      "bom-ref": "host-fakeroot",
+      "type": "library",
+      "name": "fakeroot",
+      "version": "1.36",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0+"
+          }
+        }
+      ],
+      "pedigree": {
+        "patches": [
+          {
+            "type": "unofficial",
+            "diff": {
+              "text": {
+                "content": "From 29e9322e6a8238205780107e731a51b48845f9c7 Mon Sep 17 00:00:00 2001\nFrom: Julien Olivain <ju.o@free.fr>\nDate: Mon, 10 Feb 2025 22:59:04 +0100\nSubject: [PATCH] Makefile.am: fix parallel build\n\nWhen building fakeroot on host with large number of CPUs, compilation\ncan randomly fail. Failures were observed on hosts with 24 CPUs.\n\nBuild logs show errors such as:\n\n    make -j$(nproc)\n    ...\n    awk -f ./wrapawk < ./wrapfunc.inp\n    awk -f ./wrapawk < ./wrapfunc.inp\n    ...\n    In file included from libfakeroot.c:265:\n    wraptmpf.h:607: error: unterminated #ifdef\n      607 | #ifdef __APPLE__\n          |\n    wraptmpf.h:601: error: unterminated #ifdef\n      601 | #ifdef HAVE_FTS_CHILDREN\n          |\n    wraptmpf.h:2: error: unterminated #ifndef\n        2 | #ifndef WRAPTMPF_H\n          |\n    ...\n\nThe issue was observed in the builders of Buildroot Linux [1], which\nis using fakeroot. Examples of build failures are [2], [3], [4].\n\nIt is important to note that in all failing cases, there is\nmore that one parallel invocation of the \"wrapawk\" script [5].\n\nThis script is meant to generate many output files (wrapped.h,\nwrapdef.h, wrapstruct.h, wraptmpf.h) from a single invocation.\n\nThe Makefile.am file is using multiple targets in an attempt to\nreflect that generation of multiple outputs at once. See [6].\n\nThis use of multiple targets in this rule is incorrect here. See\nthe Make manual [7]. This construct, used in Makefile.am, incorrectly\nassumes all those targets are independant (so they can be executed in\nparallel). They are not. In the current failing case, parallel\ninvocations will generates all their respective output files,\noverwriting each other. This could lead to incomplete generated\nfiles, resulting to the observed compilation failures.\n\nNote that GNU Make 4.3 introduced \"Grouped Targets\" for that purpose.\nSee \"Rules with Grouped Targets\" section in [7]. But this would add a\nrequirement on Make >= 4.3.\n\nFor that reason, this commit fixes the issue by using a simpler\nconstruct, working with all Make versions: the first output file\n\"wrapped.h\" is kept as a target, and it is devlared as a\ndependency of the three other generated files. This change makes sure\nthat only one invocation of \"wrapawk\" will happen at a time,\ndisregarding the number of parallel jobs requiring those generated\nfiles. This has the effect of completely solving the parallel build\nfor all GNU Make versions.\n\n[1] https://buildroot.org/\n[2] https://gitlab.com/buildroot.org/buildroot/-/jobs/9085451831\n[3] https://gitlab.com/buildroot.org/buildroot/-/jobs/9085451244\n[4] https://gitlab.com/buildroot.org/buildroot/-/jobs/9085451198\n[5] https://salsa.debian.org/clint/fakeroot/-/blob/master/wrapawk\n[6] https://salsa.debian.org/clint/fakeroot/-/blob/upstream/1.37/Makefile.am#L54\n[7] https://www.gnu.org/software/make/manual/html_node/Multiple-Targets.html\n\nUpstream: Proposed: https://salsa.debian.org/clint/fakeroot/-/merge_requests/33\nSigned-off-by: Julien Olivain <ju.o@free.fr>\n---\n Makefile.am | 5 +++--\n 1 file changed, 3 insertions(+), 2 deletions(-)\n\ndiff --git a/Makefile.am b/Makefile.am\nindex 46f01eb..ff71a8d 100644\n--- a/Makefile.am\n+++ b/Makefile.am\n@@ -48,12 +48,13 @@ EXTRA_DIST=wrapawk wrapawk_macosx wrapfunc.inp           \\\n CLEAN_FILES=fakerootconfig.h\n \n if MACOSX\n-wrapped.h wrapdef.h wrapstruct.h wraptmpf.h:wrapawk_macosx wrapfunc.inp\n+wrapped.h: wrapawk_macosx wrapfunc.inp\n \tawk -f $(srcdir)/wrapawk_macosx < $(srcdir)/wrapfunc.inp\n else !MACOSX\n-wrapped.h wrapdef.h wrapstruct.h wraptmpf.h:wrapawk wrapfunc.inp\n+wrapped.h: wrapawk wrapfunc.inp\n \tawk -f $(srcdir)/wrapawk < $(srcdir)/wrapfunc.inp\n endif !MACOSX\n+wrapdef.h wrapstruct.h wraptmpf.h: wrapped.h\n \n libfakeroot.lo:libfakeroot.c wrapdef.h wrapstruct.h wraptmpf.h\n \n-- \n2.48.1\n\n"
+              }
+            }
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "BR_TYPE",
+          "value": "host"
+        }
+      ]
+    },
+    {
+      "bom-ref": "host-flex",
+      "type": "library",
+      "name": "flex",
+      "version": "2.6.4",
+      "licenses": [
+        {
+          "license": {
+            "name": "FLEX"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:westes:flex:2.6.4:*:*:*:*:*:*:*",
+      "pedigree": {
+        "patches": [
+          {
+            "type": "unofficial",
+            "diff": {
+              "text": {
+                "content": "From ffa886a580929f26fd5e5a40c9c5334955c48553 Mon Sep 17 00:00:00 2001\nFrom: Explorer09 <explorer09@gmail.com>\nDate: Mon, 4 Sep 2017 10:47:33 +0800\nSubject: [PATCH] build: AC_USE_SYSTEM_EXTENSIONS in configure.ac.\n\nThis would, e.g. define _GNU_SOURCE in config.h, enabling the\nreallocarray() prototype in glibc 2.26+ on Linux systems with that\nversion of glibc.\n\nFixes #241.\n\nBackported from: 24fd0551333e7eded87b64dd36062da3df2f6380\nSigned-off-by: Adrian Perez de Castro <aperez@igalia.com>\n---\n configure.ac | 2 ++\n 1 file changed, 2 insertions(+)\n\ndiff --git a/configure.ac b/configure.ac\nindex 55e774b..c879fe1 100644\n--- a/configure.ac\n+++ b/configure.ac\n@@ -25,8 +25,10 @@\n # autoconf requirements and initialization\n \n AC_INIT([the fast lexical analyser generator],[2.6.4],[flex-help@lists.sourceforge.net],[flex])\n+AC_PREREQ([2.60])\n AC_CONFIG_SRCDIR([src/scan.l])\n AC_CONFIG_AUX_DIR([build-aux])\n+AC_USE_SYSTEM_EXTENSIONS\n LT_INIT\n AM_INIT_AUTOMAKE([1.11.3 -Wno-portability foreign check-news std-options dist-lzip parallel-tests subdir-objects])\n AC_CONFIG_HEADER([src/config.h])\n-- \n2.14.1\n\n"
+              }
+            }
+          },
+          {
+            "type": "unofficial",
+            "diff": {
+              "text": {
+                "content": "From da21733178b34eea303964db5a05e8a3ee4095b4 Mon Sep 17 00:00:00 2001\nFrom: Thomas Petazzoni <thomas.petazzoni@free-electrons.com>\nDate: Sat, 26 Aug 2017 15:17:06 +0200\nSubject: [PATCH] build: make it possible to disable the build of the flex\n program\n\nThe flex program uses fork(), which isn't available on noMMU\nsystems. However, the libfl library does not use fork(), and be used\nby other programs/libraries.\n\nTherefore, it makes sense to provide an option to disable the build of\nthe flex program.\n\nSigned-off-by: Thomas Petazzoni <thomas.petazzoni@free-electrons.com>\nSigned-off-by: \"Yann E. MORIN\" <yann.morin.1998@free.fr>\n\n---\nSubmitted-upstream: https://github.com/westes/flex/pull/256\nRefused. We'll have to adapt when they do a new release...\n---\n Makefile.am     | 2 ++\n configure.ac    | 6 ++++++\n doc/Makefile.am | 4 ++++\n src/Makefile.am | 3 +++\n 4 files changed, 15 insertions(+)\n\ndiff --git a/Makefile.am b/Makefile.am\nindex e790e9d..8b57bc9 100644\n--- a/Makefile.am\n+++ b/Makefile.am\n@@ -62,8 +62,10 @@ ChangeLog: $(srcdir)/tools/git2cl\n indent:\n \tcd src && $(MAKE) $(AM_MAKEFLAGS) indent\n \n+if ENABLE_PROGRAM\n install-exec-hook:\n \tcd $(DESTDIR)$(bindir) && \\\n \t\t$(LN_S) -f flex$(EXEEXT) flex++$(EXEEXT)\n+endif\n \n .PHONY: ChangeLog indent\ndiff --git a/configure.ac b/configure.ac\nindex 8882016..f49872b 100644\n--- a/configure.ac\n+++ b/configure.ac\n@@ -75,6 +75,12 @@ AC_ARG_ENABLE([libfl],\n   [], [enable_libfl=yes])\n AM_CONDITIONAL([ENABLE_LIBFL], [test \"x$enable_libfl\" = xyes])\n \n+AC_ARG_ENABLE([program],\n+  [AS_HELP_STRING([--disable-program],\n+                  [do not build the flex program, only the libfl library])],\n+  [], [enable_program=yes])\n+AM_CONDITIONAL([ENABLE_PROGRAM], [test \"x$enable_program\" = xyes])\n+\n # --disable-bootstrap is intended only to workaround problems with bootstrap\n # (e.g. when cross-compiling flex or when bootstrapping has bugs).\n # Ideally we should be able to bootstrap even when cross-compiling.\ndiff --git a/src/Makefile.am b/src/Makefile.am\nindex 0d13a5a..c73bc17 100644\n--- a/src/Makefile.am\n+++ b/src/Makefile.am\n@@ -4,7 +4,10 @@ LIBS = @LIBS@\n \n m4 = @M4@\n \n+if ENABLE_PROGRAM\n bin_PROGRAMS = flex\n+endif\n+\n if ENABLE_BOOTSTRAP\n noinst_PROGRAMS = stage1flex\n endif\n-- \n2.9.4\n\n"
+              }
+            }
+          },
+          {
+            "type": "unofficial",
+            "diff": {
+              "text": {
+                "content": "From b89b8475a5b2f9444c32f7d254b35968da3c8a23 Mon Sep 17 00:00:00 2001\nFrom: \"Yann E. MORIN\" <yann.morin.1998@free.fr>\nDate: Fri, 29 Sep 2017 18:03:51 +0200\nSubject: [PATCH] build: make it possible to disable the build of the\n documentation\n\nWhen targeting embedded devices, the documentation is not needed.\n\nBuilding the documentation default to whether the program is built.\n\nSigned-off-by: \"Yann E. MORIN\" <yann.morin.1998@free.fr>\nCc: Thomas Petazzoni <thomas.petazzoni@free-electrons.com>\n---\n Makefile.am  | 8 +++++++-\n configure.ac | 6 ++++++\n 2 files changed, 13 insertions(+), 1 deletion(-)\n\ndiff --git a/Makefile.am b/Makefile.am\nindex fce30b2..ee75b64 100644\n--- a/Makefile.am\n+++ b/Makefile.am\n@@ -41,9 +41,15 @@ EXTRA_DIST = \\\n \t.indent.pro \\\n \tautogen.sh\n \n+MAYBE_SUBDIRS =\n+\n+if ENABLE_DOC\n+MAYBE_SUBDIRS += doc\n+endif\n+\n SUBDIRS = \\\n \tsrc \\\n-\tdoc \\\n+\t$(MAYBE_SUBDIRS) \\\n \texamples \\\n \tpo \\\n \ttests \\\ndiff --git a/configure.ac b/configure.ac\nindex c54e98f..b3ae450 100644\n--- a/configure.ac\n+++ b/configure.ac\n@@ -80,6 +80,12 @@ AC_ARG_ENABLE([program],\n   [], [enable_program=yes])\n AM_CONDITIONAL([ENABLE_PROGRAM], [test \"x$enable_program\" = xyes])\n \n+AC_ARG_ENABLE([doc],\n+  [AS_HELP_STRING([--disable-doc],\n+                  [do not build the documentation])],\n+  [], [enable_doc=${enable_program}])\n+AM_CONDITIONAL([ENABLE_DOC], [test \"x$enable_doc\" = xyes -a \"x$enable_program\" = xyes])\n+\n # --disable-bootstrap is intended only to workaround problems with bootstrap\n # (e.g. when cross-compiling flex or when bootstrapping has bugs).\n # Ideally we should be able to bootstrap even when cross-compiling.\n-- \n2.11.0\n\n"
+              }
+            }
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "BR_TYPE",
+          "value": "host"
+        }
+      ]
+    },
+    {
+      "bom-ref": "host-gettext-tiny",
+      "type": "library",
+      "name": "gettext-tiny",
+      "version": "0.3.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        },
+        {
+          "license": {
+            "name": "GPL-3.0+ (extra gettext)"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "BR_TYPE",
+          "value": "host"
+        }
+      ]
+    },
+    {
+      "bom-ref": "host-kmod",
+      "type": "library",
+      "name": "kmod",
+      "version": "33",
+      "licenses": [
+        {
+          "license": {
+            "name": "LGPL-2.1+ (library)"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:kernel:kmod:33:*:*:*:*:*:*:*",
+      "pedigree": {
+        "patches": [
+          {
+            "type": "unofficial",
+            "diff": {
+              "text": {
+                "content": "From b39a62f6682463bcd47480348fac3dcd209a19a5 Mon Sep 17 00:00:00 2001\nFrom: Robert Yang <liezhi.yang@windriver.com>\nDate: Wed, 22 Jan 2014 01:06:40 -0500\nSubject: [PATCH] Add dummy definition of O_CLOEXEC\n\nO_CLOEXEC is introduced from Linux 2.6.23, so old kernel doesn't have\nit, we need check before use.\n\nThis patch is much more like a workaround, since it may need fcntl() use\nFD_CLOEXEC to replace.\n\nThis problem was reported by \"Ting Liu <b28495@freescale.com>\"\n\n[Thomas De Schampheleire <thomas.de.schampheleire@gmail.com:\n - move dummy definition from libkmod-internal.h to missing.h\n - update commit title]\n\n[Vicente: Adapt this patch to version 19.]\n\nSigned-off-by: Thomas De Schampheleire <thomas.de.schampheleire@gmail.com>\nSigned-off-by: Vicente Olivert Riera <Vincent.Riera@imgtec.com>\n\nUpstream-status: rejected, suggests to add in buildroot instead [1]\n\n[1] http://news.gmane.org/find-root.php?message_id=1412062906%2d27378%2d1%2dgit%2dsend%2demail%2dpatrickdepinguin%40gmail.com\n\n---\n shared/missing.h |    4 ++++\n 1 files changed, 4 insertions(+), 0 deletions(-)\n\ndiff --git a/shared/missing.h b/shared/missing.h\nindex 4c0d136..e123e98 100644\n--- a/shared/missing.h\n+++ b/shared/missing.h\n@@ -19,6 +19,10 @@\n # define __NR_finit_module -1\n #endif\n \n+#ifndef O_CLOEXEC\n+#define O_CLOEXEC 0\n+#endif\n+\n #ifndef HAVE_FINIT_MODULE\n #include <errno.h>\n \n-- \n1.7.1\n\n"
+              }
+            }
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "BR_TYPE",
+          "value": "host"
+        }
+      ]
+    },
+    {
+      "bom-ref": "host-libtool",
+      "type": "library",
+      "name": "libtool",
+      "version": "2.4.6",
+      "licenses": [
+        {
+          "license": {
+            "name": "GPL-2.0+ (libtool)"
+          }
+        },
+        {
+          "license": {
+            "name": "LGPL-2.1+ (libltdl)"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:gnu:libtool:2.4.6:*:*:*:*:*:*:*",
+      "properties": [
+        {
+          "name": "BR_TYPE",
+          "value": "host"
+        }
+      ]
+    },
+    {
+      "bom-ref": "host-libzlib",
+      "type": "library",
+      "name": "libzlib",
+      "version": "1.3.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "Zlib"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:zlib:zlib:1.3.1:*:*:*:*:*:*:*",
+      "properties": [
+        {
+          "name": "BR_TYPE",
+          "value": "host"
+        }
+      ]
+    },
+    {
+      "bom-ref": "host-m4",
+      "type": "library",
+      "name": "m4",
+      "version": "1.4.19",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0+"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "BR_TYPE",
+          "value": "host"
+        }
+      ]
+    },
+    {
+      "bom-ref": "host-makedevs",
+      "type": "library",
+      "name": "makedevs",
+      "version": "",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "BR_TYPE",
+          "value": "host"
+        }
+      ]
+    },
+    {
+      "bom-ref": "host-mkpasswd",
+      "type": "library",
+      "name": "mkpasswd",
+      "version": "",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0+"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "BR_TYPE",
+          "value": "host"
+        }
+      ]
+    },
+    {
+      "bom-ref": "host-patchelf",
+      "type": "library",
+      "name": "patchelf",
+      "version": "0.13",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0+"
+          }
+        }
+      ],
+      "pedigree": {
+        "patches": [
+          {
+            "type": "unofficial",
+            "diff": {
+              "text": {
+                "content": "From 6e8915572db65cf63b7a82f9b24af6f9cad92ba7 Mon Sep 17 00:00:00 2001\nFrom: Wolfgang Grandegger <wg@grandegger.com>\nDate: Mon, 20 Feb 2017 16:29:24 +0100\nSubject: [PATCH] Add option to make the rpath relative under a specified root\n directory\n\nRunning \"patchelf\" with the option \"--make-rpath-relative ROOTDIR\" will\nmodify or delete the RPATHDIRs according the following rules\nsimilar to Martin's patches [1] making the Buildroot toolchaing/SDK\nrelocatable.\n\nRPATHDIR starts with \"$ORIGIN\":\n    The original build-system already took care of setting a relative\n    RPATH, resolve it and test if it's valid (does exist)\n\nRPATHDIR starts with ROOTDIR:\n    The original build-system added some absolute RPATH (absolute on\n    the build machine). Test if it's valid (does exist).\n\nROOTDIR/RPATHDIR exists:\n    The original build-system already took care of setting an absolute\n    RPATH (absolute in the final rootfs), resolve it and test if it's\n    valid (does exist).\n\nRPATHDIR points somewhere else:\n    (can be anywhere: build trees, staging tree, host location,\n    non-existing location, etc.). Just discard such a path.\n\nThe option \"--no-standard-libs\" will discard RPATHDIRs ROOTDIR/lib and\nROOTDIR/usr/lib. Like \"--shrink-rpath\", RPATHDIRs are also discarded\nif the directories do not contain a library referenced by the\nDT_NEEDED fields.\nIf the option \"--relative-to-file\" is given, the rpath will start\nwith \"$ORIGIN\" making it relative to the ELF file, otherwise an\nabsolute path relative to ROOTDIR will be used.\n\nA pull request for a similar patch [2] for mainline inclusion is\npending.\n\n[1] http://lists.busybox.net/pipermail/buildroot/2016-April/159422.html\n[2] https://github.com/NixOS/patchelf/pull/118\n\nSigned-off-by: Wolfgang Grandegger <wg@grandegger.com>\n[Fabrice: update for 0.13]\nSigned-off-by: Fabrice Fontaine <fontaine.fabrice@gmail.com>\n[Dario: make the patch to be applied with fuzz factor 0]\nSigned-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>\n---\n src/patchelf.cc | 199 +++++++++++++++++++++++++++++++++++++++++-------\n 1 file changed, 171 insertions(+), 28 deletions(-)\n\ndiff --git a/src/patchelf.cc b/src/patchelf.cc\nindex fd1e7b7b61c3..f3b7ba8867bf 100644\n--- a/src/patchelf.cc\n+++ b/src/patchelf.cc\n@@ -45,6 +45,10 @@ static bool debugMode = false;\n \n static bool forceRPath = false;\n \n+static bool noStandardLibDirs = false;\n+\n+static bool relativeToFile = false;\n+\n static std::vector<std::string> fileNames;\n static std::string outputFileName;\n static bool alwaysWrite = false;\n@@ -81,6 +85,49 @@ static bool hasAllowedPrefix(const std::string & s, const std::vector<std::strin\n     return std::any_of(allowedPrefixes.begin(), allowedPrefixes.end(), [&](const std::string & i) { return !s.compare(0, i.size(), i); });\n }\n \n+static bool absolutePathExists(const std::string & path, std::string & canonicalPath)\n+{\n+    char *cpath = realpath(path.c_str(), NULL);\n+    if (cpath) {\n+        canonicalPath = cpath;\n+        free(cpath);\n+        return true;\n+    } else {\n+        return false;\n+    }\n+}\n+\n+static std::string makePathRelative(const std::string & path,\n+    const std::string & refPath)\n+{\n+    std::string relPath = \"$ORIGIN\";\n+    std::string p = path, refP = refPath;\n+    size_t pos;\n+\n+    /* Strip the common part of path and refPath */\n+    while (true) {\n+        pos = p.find_first_of('/', 1);\n+        if (refP.find_first_of('/', 1) != pos)\n+            break;\n+        if (p.substr(0, pos) != refP.substr(0, pos))\n+            break;\n+        if (pos == std::string::npos)\n+            break;\n+        p = p.substr(pos);\n+        refP = refP.substr(pos);\n+    }\n+    /* Check if both pathes are equal */\n+    if (p != refP) {\n+        pos = 0;\n+        while (pos != std::string::npos) {\n+            pos =refP.find_first_of('/', pos + 1);\n+            relPath.append(\"/..\");\n+        }\n+        relPath.append(p);\n+    }\n+\n+    return relPath;\n+}\n \n template<ElfFileParams>\n class ElfFile\n@@ -197,9 +244,13 @@ public:\n \n     void setInterpreter(const std::string & newInterpreter);\n \n-    typedef enum { rpPrint, rpShrink, rpSet, rpAdd, rpRemove } RPathOp;\n+    typedef enum { rpPrint, rpShrink, rpMakeRelative, rpSet, rpAdd, rpRemove} RPathOp;\n \n-    void modifyRPath(RPathOp op, const std::vector<std::string> & allowedRpathPrefixes, std::string newRPath);\n+    bool libFoundInRPath(const std::string & dirName,\n+                         const std::vector<std::string> neededLibs,\n+                         std::vector<bool> & neededLibFound);\n+\n+    void modifyRPath(RPathOp op, std::string rootDir, const std::vector<std::string> & allowedRpathPrefixes, std::string newRPath, const std::string & fileName);\n \n     void addNeeded(const std::set<std::string> & libs);\n \n@@ -1267,8 +1318,28 @@ static void concatToRPath(std::string & rpath, const std::string & path)\n \n \n template<ElfFileParams>\n-void ElfFile<ElfFileParamNames>::modifyRPath(RPathOp op,\n-    const std::vector<std::string> & allowedRpathPrefixes, std::string newRPath)\n+bool ElfFile<ElfFileParamNames>::libFoundInRPath(const std::string & dirName,\n+    const std::vector<std::string> neededLibs, std::vector<bool> & neededLibFound)\n+{\n+    /* For each library that we haven't found yet, see if it\n+       exists in this directory. */\n+    bool libFound = false;\n+    for (unsigned int j = 0; j < neededLibs.size(); ++j)\n+        if (!neededLibFound[j]) {\n+            std::string libName = dirName + \"/\" + neededLibs[j];\n+            struct stat st;\n+            if (stat(libName.c_str(), &st) == 0) {\n+                neededLibFound[j] = true;\n+                libFound = true;\n+            }\n+        }\n+    return libFound;\n+}\n+\n+\n+template<ElfFileParams>\n+void ElfFile<ElfFileParamNames>::modifyRPath(RPathOp op, std::string rootDir,\n+    const std::vector<std::string> & allowedRpathPrefixes, std::string newRPath, const std::string & fileName)\n {\n     auto shdrDynamic = findSection(\".dynamic\");\n \n@@ -1314,6 +1385,11 @@ void ElfFile<ElfFileParamNames>::modifyRPath(RPathOp op,\n         return;\n     }\n \n+    if (op == rpMakeRelative && !rpath) {\n+        debug(\"no RPATH to make relative\\n\");\n+        return;\n+    }\n+\n     if (op == rpShrink && !rpath) {\n         debug(\"no RPATH to shrink\\n\");\n         return;\n@@ -1343,31 +1419,80 @@ void ElfFile<ElfFileParamNames>::modifyRPath(RPathOp op,\n                 continue;\n             }\n \n-            /* For each library that we haven't found yet, see if it\n-               exists in this directory. */\n-            bool libFound = false;\n-            for (unsigned int j = 0; j < neededLibs.size(); ++j)\n-                if (!neededLibFound[j]) {\n-                    std::string libName = dirName + \"/\" + neededLibs[j];\n-                    try {\n-                        Elf32_Half library_e_machine = getElfType(readFile(libName, sizeof(Elf32_Ehdr))).machine;\n-                        if (rdi(library_e_machine) == rdi(hdr->e_machine)) {\n-                            neededLibFound[j] = true;\n-                            libFound = true;\n-                        } else\n-                            debug(\"ignoring library '%s' because its machine type differs\\n\", libName.c_str());\n-                    } catch (SysError & e) {\n-                        if (e.errNo != ENOENT) throw;\n-                    }\n-                }\n-\n-            if (!libFound)\n+            if (!libFoundInRPath(dirName, neededLibs, neededLibFound))\n                 debug(\"removing directory '%s' from RPATH\\n\", dirName.c_str());\n             else\n                 concatToRPath(newRPath, dirName);\n         }\n     }\n \n+    /* Make the the RPATH relative to the specified path */\n+    if (op == rpMakeRelative) {\n+        std::vector<bool> neededLibFound(neededLibs.size(), false);\n+        std::string fileDir = fileName.substr(0, fileName.find_last_of(\"/\"));\n+\n+        newRPath = \"\";\n+\n+        std::vector<std::string> rpathDirs = splitColonDelimitedString(rpath);\n+        for (std::vector<std::string>::iterator it = rpathDirs.begin(); it != rpathDirs.end(); ++it) {\n+            const std::string & dirName = *it;\n+\n+            std::string canonicalPath;\n+\n+            /* Figure out if we should keep or discard the path. There are several\n+               cases to be handled:\n+               \"dirName\" starts with \"$ORIGIN\":\n+                   The original build-system already took care of setting a relative\n+                   RPATH. Resolve it and test if it's valid (does exist).\n+               \"dirName\" start with \"rootDir\":\n+                   The original build-system added some absolute RPATH (absolute on\n+                   the build machine). Test if it's valid (does exist).\n+               \"rootDir\"/\"dirName\" exists:\n+                    The original build-system already took care of setting an absolute\n+                    RPATH (absolute in the final rootfs). Resolve it and test if it's\n+                    valid (does exist).\n+               \"dirName\" points somewhere else:\n+                    (can be anywhere: build trees, staging tree, host location,\n+                    non-existing location, etc.). Just discard such a path. */\n+            if (!dirName.compare(0, 7, \"$ORIGIN\")) {\n+                std::string path = fileDir + dirName.substr(7);\n+                if (!absolutePathExists(path, canonicalPath)) {\n+                    debug(\"removing directory '%s' from RPATH because '%s' doesn't exist\\n\",\n+                          dirName.c_str(), path.c_str());\n+                    continue;\n+                }\n+            } else if (!dirName.compare(0, rootDir.length(), rootDir)) {\n+                if (!absolutePathExists(dirName, canonicalPath)) {\n+                    debug(\"removing directory '%s' from RPATH because it doesn't exist\\n\", dirName.c_str());\n+                    continue;\n+                }\n+            } else {\n+                std::string path = rootDir + dirName;\n+                if (!absolutePathExists(path, canonicalPath)) {\n+                    debug(\"removing directory '%s' from RPATH because it's not in rootdir\\n\",\n+                          dirName.c_str());\n+                    continue;\n+                }\n+            }\n+\n+            if (noStandardLibDirs) {\n+                if (!canonicalPath.compare(rootDir + \"/lib\") ||\n+                    !canonicalPath.compare(rootDir + \"/usr/lib\")) {\n+                    debug(\"removing directory '%s' from RPATH because it's a standard library directory\\n\",\n+                         dirName.c_str());\n+                    continue;\n+                }\n+            }\n+\n+            /* Finally make \"canonicalPath\" relative to \"filedir\" in \"rootDir\" */\n+            if (relativeToFile)\n+                concatToRPath(newRPath, makePathRelative(canonicalPath, fileDir));\n+            else\n+                concatToRPath(newRPath, canonicalPath.substr(rootDir.length()));\n+            debug(\"keeping relative path of %s\\n\", canonicalPath.c_str());\n+        }\n+    }\n+\n     if (op == rpRemove) {\n         if (!rpath) {\n             debug(\"no RPATH to delete\\n\");\n@@ -1736,7 +1861,9 @@ static bool removeRPath = false;\n static bool setRPath = false;\n static bool addRPath = false;\n static bool printRPath = false;\n+static bool makeRPathRelative = false;\n static std::string newRPath;\n+static std::string rootDir;\n static std::set<std::string> neededLibsToRemove;\n static std::map<std::string, std::string> neededLibsToReplace;\n static std::set<std::string> neededLibsToAdd;\n@@ -1760,16 +1887,18 @@ static void patchElf2(ElfFile && elfFile, const FileContents & fileContents, con\n         elfFile.setInterpreter(newInterpreter);\n \n     if (printRPath)\n-        elfFile.modifyRPath(elfFile.rpPrint, {}, \"\");\n+        elfFile.modifyRPath(elfFile.rpPrint, \"\", {}, \"\", fileName);\n \n     if (shrinkRPath)\n-        elfFile.modifyRPath(elfFile.rpShrink, allowedRpathPrefixes, \"\");\n+        elfFile.modifyRPath(elfFile.rpShrink, \"\", allowedRpathPrefixes, \"\", fileName);\n     else if (removeRPath)\n-        elfFile.modifyRPath(elfFile.rpRemove, {}, \"\");\n+        elfFile.modifyRPath(elfFile.rpRemove, \"\", {}, \"\", fileName);\n     else if (setRPath)\n-        elfFile.modifyRPath(elfFile.rpSet, {}, newRPath);\n+        elfFile.modifyRPath(elfFile.rpSet, \"\", {}, newRPath, fileName);\n     else if (addRPath)\n-        elfFile.modifyRPath(elfFile.rpAdd, {}, newRPath);\n+        elfFile.modifyRPath(elfFile.rpAdd, \"\", {}, newRPath, fileName);\n+    else if (makeRPathRelative)\n+        elfFile.modifyRPath(elfFile.rpMakeRelative, rootDir, {}, \"\", fileName);\n \n     if (printNeeded) elfFile.printNeededLibs();\n \n@@ -1821,6 +1950,9 @@ void showHelp(const std::string & progName)\n   [--remove-rpath]\\n\\\n   [--shrink-rpath]\\n\\\n   [--allowed-rpath-prefixes PREFIXES]\\t\\tWith '--shrink-rpath', reject rpath entries not starting with the allowed prefix\\n\\\n+  [--make-rpath-relative ROOTDIR]\\n\\\n+  [--no-standard-lib-dirs]\\n\\\n+  [--relative-to-file]\\n\\\n   [--print-rpath]\\n\\\n   [--force-rpath]\\n\\\n   [--add-needed LIBRARY]\\n\\\n@@ -1889,6 +2021,17 @@ int mainWrapped(int argc, char * * argv)\n             addRPath = true;\n             newRPath = argv[i];\n         }\n+        else if (arg == \"--make-rpath-relative\") {\n+            if (++i == argc) error(\"missing argument to --make-rpath-relative\");\n+            makeRPathRelative = true;\n+            rootDir = argv[i];\n+        }\n+        else if (arg == \"--no-standard-lib-dirs\") {\n+            noStandardLibDirs = true;\n+        }\n+        else if (arg == \"--relative-to-file\") {\n+            relativeToFile = true;\n+        }\n         else if (arg == \"--print-rpath\") {\n             printRPath = true;\n         }\n-- \n2.43.0\n\n"
+              }
+            }
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "BR_TYPE",
+          "value": "host"
+        }
+      ]
+    },
+    {
+      "bom-ref": "host-pkgconf",
+      "type": "library",
+      "name": "pkgconf",
+      "version": "2.3.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "pkgconf license"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:pkgconf:pkgconf:2.3.0:*:*:*:*:*:*:*",
+      "pedigree": {
+        "patches": [
+          {
+            "type": "unofficial",
+            "diff": {
+              "text": {
+                "content": "From c912e9bb8d5be414fda74b2019deb2a6d2d041a0 Mon Sep 17 00:00:00 2001\nFrom: Thomas Petazzoni <thomas.petazzoni@bootlin.com>\nDate: Sun, 16 Dec 2018 11:52:18 +0100\nSubject: [PATCH] Only prefix with the sysroot a subset of variables\n\nThe standard logic of pkg-config is to prefix all absolute paths by\nthe sysroot defined in PKG_CONFIG_SYSROOT_DIR. However, while some\npaths (like includedir, libdir, and paths used in -L and -I options)\nindeed need to be prefixed by the sysroot, it is not necessarily the\ncase for paths that are used on the target. If they get prefixed by\nthe sysroot, the runtime path on the target is incorrect.\n\nUnfortunately, pkg-config doesn't have a sense of which path needs to\nbe prefixed by the sysroot, and which path should not be prefixed by\nthe sysroot.\n\nSo, let's simply have a whitelist of paths that should be prefixed:\ng_ir_scanner, g_ir_compiler, g_ir_generate, includedir, libdir, mapdir,\npkgdatadir and sdkdir. This list of variables was collected over years of\nBuildroot development. All other paths are not prefixed by the sysroot.\n\nSigned-off-by: Thomas Petazzoni <thomas.petazzoni@bootlin.com>\n[Updated to include gobject-introspection paths]\nSigned-off-by: Adam Duskett <aduskett@gmail.com>\n[Dropped the pkgdatadir path]\nSigned-off-by: Thomas Devoogdt <thomas@devoogdt.com>\n---\n libpkgconf/tuple.c | 64 ++++++++++++++++++++++++++++++++--------------\n 1 file changed, 45 insertions(+), 19 deletions(-)\n\ndiff --git a/libpkgconf/tuple.c b/libpkgconf/tuple.c\nindex 83f6a47..d56fcec 100644\n--- a/libpkgconf/tuple.c\n+++ b/libpkgconf/tuple.c\n@@ -178,6 +178,20 @@ dequote(const char *value)\n \treturn buf;\n }\n \n+static char *\n+pkgconf_tuple_parse_sysroot(const pkgconf_client_t *client, pkgconf_list_t *vars, const char *value, unsigned int flags, bool add_sysroot);\n+\n+const char *sysrooted_keys[] = {\n+\t\"g_ir_scanner\",\n+\t\"g_ir_compiler\",\n+\t\"g_ir_generate\",\n+\t\"includedir\",\n+\t\"libdir\",\n+\t\"mapdir\",\n+\t\"sdkdir\",\n+\tNULL,\n+};\n+\n static const char *\n find_sysroot(const pkgconf_client_t *client, pkgconf_list_t *vars)\n {\n@@ -237,14 +251,20 @@ pkgconf_tuple_add(const pkgconf_client_t *client, pkgconf_list_t *list, const ch\n {\n \tchar *dequote_value;\n \tpkgconf_tuple_t *tuple = calloc(1, sizeof(pkgconf_tuple_t));\n+\tbool add_sysroot = false;\n+\tint i;\n \n \tpkgconf_tuple_find_delete(list, key);\n \n \tdequote_value = dequote(value);\n \n+\tfor (i = 0; sysrooted_keys[i] != NULL; i++)\n+\t\tif (!strcmp(key, sysrooted_keys[i]))\n+\t\t\tadd_sysroot = true;\n+\n \ttuple->key = strdup(key);\n \tif (parse)\n-\t\ttuple->value = pkgconf_tuple_parse(client, list, dequote_value, flags);\n+\t\ttuple->value = pkgconf_tuple_parse_sysroot(client, list, dequote_value, flags, add_sysroot);\n \telse\n \t\ttuple->value = strdup(dequote_value);\n \n@@ -294,22 +314,8 @@ pkgconf_tuple_find(const pkgconf_client_t *client, pkgconf_list_t *list, const c\n \treturn NULL;\n }\n \n-/*\n- * !doc\n- *\n- * .. c:function:: char *pkgconf_tuple_parse(const pkgconf_client_t *client, pkgconf_list_t *vars, const char *value, unsigned int flags)\n- *\n- *    Parse an expression for variable substitution.\n- *\n- *    :param pkgconf_client_t* client: The pkgconf client object to access.\n- *    :param pkgconf_list_t* list: The variable list to search for variables (along side the global variable list).\n- *    :param char* value: The ``key=value`` string to parse.\n- *    :param uint flags: Any flags to consider while parsing.\n- *    :return: the variable data with any variables substituted\n- *    :rtype: char *\n- */\n-char *\n-pkgconf_tuple_parse(const pkgconf_client_t *client, pkgconf_list_t *vars, const char *value, unsigned int flags)\n+static char *\n+pkgconf_tuple_parse_sysroot(const pkgconf_client_t *client, pkgconf_list_t *vars, const char *value, unsigned int flags, bool add_sysroot)\n {\n \tchar buf[PKGCONF_BUFSIZE];\n \tconst char *ptr;\n@@ -318,7 +324,7 @@ pkgconf_tuple_parse(const pkgconf_client_t *client, pkgconf_list_t *vars, const\n \tif (!(client->flags & PKGCONF_PKG_PKGF_FDO_SYSROOT_RULES) &&\n \t\t(!(flags & PKGCONF_PKG_PROPF_UNINSTALLED) || (client->flags & PKGCONF_PKG_PKGF_PKGCONF1_SYSROOT_RULES)))\n \t{\n-\t\tif (*value == '/' && client->sysroot_dir != NULL && strncmp(value, client->sysroot_dir, strlen(client->sysroot_dir)))\n+\t\tif (add_sysroot && *value == '/' && client->sysroot_dir != NULL && strncmp(value, client->sysroot_dir, strlen(client->sysroot_dir)))\n \t\t\tbptr += pkgconf_strlcpy(buf, client->sysroot_dir, sizeof buf);\n \t}\n \n@@ -381,7 +387,7 @@ pkgconf_tuple_parse(const pkgconf_client_t *client, pkgconf_list_t *vars, const\n \t\t\t\t{\n \t\t\t\t\tsize_t nlen;\n \n-\t\t\t\t\tparsekv = pkgconf_tuple_parse(client, vars, kv, flags);\n+\t\t\t\t\tparsekv = pkgconf_tuple_parse_sysroot(client, vars, kv, flags, add_sysroot);\n \t\t\t\t\tnlen = pkgconf_strlcpy(bptr, parsekv, remain);\n \t\t\t\t\tfree(parsekv);\n \n@@ -432,6 +438,26 @@ pkgconf_tuple_parse(const pkgconf_client_t *client, pkgconf_list_t *vars, const\n \treturn strdup(buf);\n }\n \n+/*\n+ * !doc\n+ *\n+ * .. c:function:: char *pkgconf_tuple_parse(const pkgconf_client_t *client, pkgconf_list_t *vars, const char *value, unsigned int flags)\n+ *\n+ *    Parse an expression for variable substitution.\n+ *\n+ *    :param pkgconf_client_t* client: The pkgconf client object to access.\n+ *    :param pkgconf_list_t* list: The variable list to search for variables (along side the global variable list).\n+ *    :param char* value: The ``key=value`` string to parse.\n+ *    :param uint flags: Any flags to consider while parsing.\n+ *    :return: the variable data with any variables substituted\n+ *    :rtype: char *\n+ */\n+char *\n+pkgconf_tuple_parse(const pkgconf_client_t *client, pkgconf_list_t *vars, const char *value, unsigned int flags)\n+{\n+\treturn pkgconf_tuple_parse_sysroot(client, vars, value, flags, true);\n+}\n+\n /*\n  * !doc\n  *\n-- \n2.43.0\n\n"
+              }
+            }
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "BR_TYPE",
+          "value": "host"
+        }
+      ]
+    },
+    {
+      "bom-ref": "host-skeleton",
+      "type": "library",
+      "name": "skeleton",
+      "version": "",
+      "licenses": [
+        {
+          "license": {
+            "name": "unknown"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "BR_TYPE",
+          "value": "host"
+        }
+      ]
+    },
+    {
+      "bom-ref": "host-tar",
+      "type": "library",
+      "name": "tar",
+      "version": "1.35",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0+"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:gnu:tar:1.35:*:*:*:*:*:*:*",
+      "pedigree": {
+        "patches": [
+          {
+            "type": "unofficial",
+            "diff": {
+              "text": {
+                "content": "From a0594387565e1e6b4a8a8ba04ad13b135cc1f0b5 Mon Sep 17 00:00:00 2001\nFrom: Fabrice Fontaine <fontaine.fabrice@gmail.com>\nDate: Thu, 1 Apr 2021 07:49:46 +0200\nSubject: [PATCH] lib/getrandom.c: fix build with uclibc < 1.0.35\n\nFix the following build failure with uclibc < 1.0.35 which is raised\nsince the addition of getrandom module in\nhttps://git.savannah.gnu.org/cgit/gnulib.git/commit/?id=682cc4e678aceff32dea2a84b6e5147bdf5a20a7:\n\nIn file included from ./sys/random.h:40,\n                 from getrandom.c:22:\n/tmp/instance-0/output-1/per-package/tar/host/x86_64-buildroot-linux-uclibc/sysroot/usr/include/sys/random.h:27:35: error: unknown type name 'size_t'\n   27 | extern int getrandom(void *__buf, size_t count, unsigned int flags)\n      |                                   ^~~~~~\n/tmp/instance-0/output-1/per-package/tar/host/x86_64-buildroot-linux-uclibc/sysroot/usr/include/sys/random.h:8:1: note: 'size_t' is defined in header '<stddef.h>'; did you forget to '#include <stddef.h>'?\n    7 | #include <features.h>\n  +++ |+#include <stddef.h>\n    8 | \n\nThis patch is not upstreamable as it is only a workaround for\nuclibc < 1.0.35, upstream uclibc has been patched with\nhttps://github.com/wbx-github/uclibc-ng/commit/00972c02c2b6e0a95d5def4a71bdfb188e091782\n\nFixes:\n - http://autobuild.buildroot.org/results/f40e09d621ab5ba66dd97138dec174acfb7fda2a\n\nSigned-off-by: Fabrice Fontaine <fontaine.fabrice@gmail.com>\n---\n gnu/getrandom.c | 1 +\n 1 file changed, 1 insertion(+)\n\ndiff --git a/gnu/getrandom.c b/gnu/getrandom.c\nindex 41212fb32..0ad3f9648 100644\n--- a/gnu/getrandom.c\n+++ b/gnu/getrandom.c\n@@ -19,6 +19,7 @@\n \n #include <config.h>\n \n+#include <stddef.h>\n #include <sys/random.h>\n \n #include <errno.h>\n-- \n2.30.2\n\n"
+              }
+            }
+          },
+          {
+            "type": "unofficial",
+            "diff": {
+              "text": {
+                "content": "From 8632df398b2f548465ebe68b8f494c0d6f8d913d Mon Sep 17 00:00:00 2001\nFrom: Sergey Poznyakoff <gray@gnu.org>\nDate: Tue, 18 Jul 2023 17:02:23 +0300\nSubject: Fix savannah bug #64441\n\n* src/Makefile.am (tar_LDADD): Add libiconv libraries.\n\n[yann.morin.1998@free.fr: backport from upstream]\nUpstream: https://git.savannah.gnu.org/cgit/tar.git/commit/?id=8632df398b2f548465ebe68b8f494c0d6f8d913d\nSigned-off-by: Yann E. MORIN <yann.morin.1998@free.fr>\n---\n src/Makefile.am | 3 ++-\n 1 file changed, 2 insertions(+), 1 deletion(-)\n\ndiff --git a/src/Makefile.am b/src/Makefile.am\nindex 36c9543..e2ec58d 100644\n--- a/src/Makefile.am\n+++ b/src/Makefile.am\n@@ -52,4 +52,5 @@ AM_CFLAGS = $(WARN_CFLAGS) $(WERROR_CFLAGS)\n tar_LDADD = $(LIBS) ../lib/libtar.a ../gnu/libgnu.a\\\n  $(LIB_ACL) $(LIB_CLOCK_GETTIME) $(LIB_EACCESS)\\\n  $(LIB_GETRANDOM) $(LIB_HARD_LOCALE) $(FILE_HAS_ACL_LIB) $(LIB_MBRTOWC)\\\n- $(LIB_SELINUX) $(LIB_SETLOCALE_NULL)\n+ $(LIB_SELINUX) $(LIB_SETLOCALE_NULL) \\\n+ $(LIBINTL) $(LIBICONV)\n-- \ncgit v1.1\n\n"
+              }
+            }
+          },
+          {
+            "type": "unofficial",
+            "diff": {
+              "text": {
+                "content": "From 71530f72d21d9af00b5688948111666f62f5ec4b Mon Sep 17 00:00:00 2001\nFrom: Paul Eggert <eggert@cs.ucla.edu>\nDate: Wed, 19 Jul 2023 15:48:25 -0700\nSubject: tests: fix LDADD\n\nProblem reported by Christian Weisgerber <naddy@mips.inka.de> in:\nhttps://lists.gnu.org/r/bug-tar/2023-07/msg00015.html\n* tests/Makefile.am (LDADD): Add $(LIBINTL), $(LIBICONV).\n\n[yann.morin.1998@free.fr: backport from upstream]\nUpstream: https://git.savannah.gnu.org/cgit/tar.git/commit/?id=71530f72d21d9af00b5688948111666f62f5ec4b\nSigned-off-by: Yann E. MORIN <yann.morin.1998@free.fr>\n---\n tests/Makefile.am | 3 ++-\n 1 file changed, 2 insertions(+), 1 deletion(-)\n\ndiff --git a/tests/Makefile.am b/tests/Makefile.am\nindex 1884b72..b696f01 100644\n--- a/tests/Makefile.am\n+++ b/tests/Makefile.am\n@@ -337,4 +337,5 @@ AM_CPPFLAGS = \\\n LDADD = ../gnu/libgnu.a\\\n  $(LIB_ACL) $(LIB_CLOCK_GETTIME) $(LIB_EACCESS)\\\n  $(LIB_GETRANDOM) $(LIB_HARD_LOCALE) $(FILE_HAS_ACL_LIB) $(LIB_MBRTOWC)\\\n- $(LIB_SELINUX) $(LIB_SETLOCALE_NULL)\n+ $(LIB_SELINUX) $(LIB_SETLOCALE_NULL) \\\n+ $(LIBINTL) $(LIBICONV)\n-- \ncgit v1.1\n\n"
+              }
+            }
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "BR_TYPE",
+          "value": "host"
+        }
+      ]
+    },
+    {
+      "bom-ref": "host-util-linux",
+      "type": "library",
+      "name": "util-linux",
+      "version": "2.40.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0+"
+          }
+        },
+        {
+          "license": {
+            "id": "BSD-4-Clause"
+          }
+        },
+        {
+          "license": {
+            "name": "LGPL-2.1+ (libblkid, libfdisk, libmount)"
+          }
+        },
+        {
+          "license": {
+            "name": "BSD-3-Clause (libuuid)"
+          }
+        },
+        {
+          "license": {
+            "name": "BSD-2-Clause (xxhash)"
+          }
+        },
+        {
+          "license": {
+            "name": "ISC (rfkill) MIT (hardlink, flock)"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:kernel:util-linux:2.40.2:*:*:*:*:*:*:*",
+      "pedigree": {
+        "patches": [
+          {
+            "type": "unofficial",
+            "diff": {
+              "text": {
+                "content": "From beef18da4de87ca5aaadf2beb14187f35cc4f50f Mon Sep 17 00:00:00 2001\nFrom: Fabrice Fontaine <fontaine.fabrice@gmail.com>\nDate: Wed, 15 May 2024 18:22:11 +0200\nSubject: [PATCH] sys-utils/setarch.c: fix build with uclibc-ng < 1.0.39\n\nFix the following build failure with uclibc-ng < 1.0.39 (i.e., without\nhttps://github.com/wbx-github/uclibc-ng/commit/85ac4f04d94e98389a8315e720630d0f95bfdfd6)\nraised since version 2.39 and\nhttps://github.com/util-linux/util-linux/commit/03a254f010b08da1175f50a8ae7882e59228f1b4:\n\nsys-utils/setarch.c:106:7: error: 'PER_LINUX32_3GB' undeclared here (not in a function); did you mean 'PER_LINUX32'?\n  106 |     X(PER_LINUX32_3GB) \\\n      |       ^~~~~~~~~~~~~~~\n\nFixes:\n - http://autobuild.buildroot.org/results/fb1feb47f2660882fa53f66bacc63e191fd52175\n\nSigned-off-by: Fabrice Fontaine <fontaine.fabrice@gmail.com>\nUpstream: https://github.com/util-linux/util-linux/commit/4647fc6afbf7e99c49531600425df60f1243fcd2\n---\n sys-utils/setarch.c | 5 +++++\n 1 file changed, 5 insertions(+)\n\ndiff --git a/sys-utils/setarch.c b/sys-utils/setarch.c\nindex 227bc6b5de..4bcb5e69e6 100644\n--- a/sys-utils/setarch.c\n+++ b/sys-utils/setarch.c\n@@ -89,6 +89,11 @@\n # define PER_LINUX_FDPIC\t(PER_LINUX | FDPIC_FUNCPTRS)\n #endif\n \n+/* fallback for old uclibc-headers < 1.0.39 */\n+#ifndef PER_LINUX32_3GB\n+# define PER_LINUX32_3GB\t(PER_LINUX32 | ADDR_LIMIT_3GB)\n+#endif\n+\n #define ALL_PERSONALITIES \\\n     X(PER_LINUX) \\\n     X(PER_LINUX_32BIT) \\\n"
+              }
+            }
+          },
+          {
+            "type": "unofficial",
+            "diff": {
+              "text": {
+                "content": "From 7b3db914fa9073c667ea482c8b6b4e07fe6202cc Mon Sep 17 00:00:00 2001\nFrom: Karel Zak <kzak@redhat.com>\nDate: Mon, 27 Jan 2025 13:40:23 +0100\nSubject: [PATCH] c.h: consolidate THREAD_LOCAL.\n\nLet's define this macro in one place only.\n\nUpstream: https://github.com/util-linux/util-linux/pull/3383\nSigned-off-by: Karel Zak <kzak@redhat.com>\nSigned-off-by: Julien Olivain <ju.o@free.fr>\n---\n include/c.h            | 9 +++++++++\n lib/randutils.c        | 5 -----\n libuuid/src/gen_uuid.c | 1 -\n 3 files changed, 9 insertions(+), 6 deletions(-)\n\ndiff --git a/include/c.h b/include/c.h\nindex 61b95ab2d..848c48536 100644\n--- a/include/c.h\n+++ b/include/c.h\n@@ -595,4 +595,13 @@ static inline void *reallocarray(void *ptr, size_t nmemb, size_t size)\n }\n #endif\n \n+/*\n+ * thread-local storage\n+ */\n+#ifdef HAVE_TLS\n+# define THREAD_LOCAL static __thread\n+#else\n+# define THREAD_LOCAL static\n+#endif\n+\n #endif /* UTIL_LINUX_C_H */\ndiff --git a/lib/randutils.c b/lib/randutils.c\nindex 15c2f7834..4c806e682 100644\n--- a/lib/randutils.c\n+++ b/lib/randutils.c\n@@ -20,11 +20,6 @@\n #include \"randutils.h\"\n #include \"nls.h\"\n \n-#ifdef HAVE_TLS\n-#define THREAD_LOCAL static __thread\n-#else\n-#define THREAD_LOCAL static\n-#endif\n \n #ifdef HAVE_GETRANDOM\n # include <sys/random.h>\ndiff --git a/libuuid/src/gen_uuid.c b/libuuid/src/gen_uuid.c\nindex 3b76ddc9a..69712267f 100644\n--- a/libuuid/src/gen_uuid.c\n+++ b/libuuid/src/gen_uuid.c\n@@ -92,7 +92,6 @@\n #include \"md5.h\"\n #include \"sha1.h\"\n \n-#define THREAD_LOCAL static __thread\n \n #ifdef _WIN32\n static void gettimeofday (struct timeval *tv, void *dummy)\n-- \n2.48.1\n\n"
+              }
+            }
+          },
+          {
+            "type": "unofficial",
+            "diff": {
+              "text": {
+                "content": "From 0735eb8bc0ed4bc9820ea7e4e600fed246457b18 Mon Sep 17 00:00:00 2001\nFrom: Karel Zak <kzak@redhat.com>\nDate: Mon, 27 Jan 2025 14:01:38 +0100\nSubject: [PATCH] autotools: define HAVE_LIBPTHREAD and PTHREAD_LIBS\n\nUpstream: https://github.com/util-linux/util-linux/pull/3383\nSigned-off-by: Karel Zak <kzak@redhat.com>\nSigned-off-by: Julien Olivain <ju.o@free.fr>\n---\n configure.ac              | 7 +++++++\n libuuid/src/Makemodule.am | 2 +-\n 2 files changed, 8 insertions(+), 1 deletion(-)\n\ndiff --git a/configure.ac b/configure.ac\nindex 82d0e4bf9..9a7f260c5 100644\n--- a/configure.ac\n+++ b/configure.ac\n@@ -738,6 +738,13 @@ AS_IF([test x\"$have_timer\" = xno], [\n ])\n \n \n+AC_CHECK_LIB([pthread], [pthread_atfork], [\n+\tPTHREAD_LIBS=\"-lpthread\"\n+\tAC_DEFINE([HAVE_LIBPTHREAD], [1], [Define if libpthred exist])\n+])\n+AC_SUBST([PTHREAD_LIBS])\n+\n+\n AC_CHECK_LIB([rtas], [rtas_get_sysparm], [\n \tRTAS_LIBS=\"-lrtas\"\n \tAC_DEFINE([HAVE_LIBRTAS], [1], [Define if librtas exists])\ndiff --git a/libuuid/src/Makemodule.am b/libuuid/src/Makemodule.am\nindex 867ad7be5..58b64fe9b 100644\n--- a/libuuid/src/Makemodule.am\n+++ b/libuuid/src/Makemodule.am\n@@ -31,7 +31,7 @@ libuuid_la_SOURCES = \\\n EXTRA_libuuid_la_DEPENDENCIES = \\\n \tlibuuid/src/libuuid.sym\n \n-libuuid_la_LIBADD       = $(LDADD) $(SOCKET_LIBS) -lpthread\n+libuuid_la_LIBADD       = $(LDADD) $(SOCKET_LIBS) $(PTHREAD_LIBS)\n \n libuuid_la_CFLAGS = \\\n \t$(AM_CFLAGS) \\\n-- \n2.48.1\n\n"
+              }
+            }
+          },
+          {
+            "type": "unofficial",
+            "diff": {
+              "text": {
+                "content": "From f540cc6fed7224fb9ca162cb2f33c338260ae1d2 Mon Sep 17 00:00:00 2001\nFrom: Karel Zak <kzak@redhat.com>\nDate: Mon, 27 Jan 2025 14:11:35 +0100\nSubject: [PATCH] meson: add HAVE_LIBPTHREAD\n\nUpstream: https://github.com/util-linux/util-linux/pull/3383\nSigned-off-by: Karel Zak <kzak@redhat.com>\nSigned-off-by: Julien Olivain <ju.o@free.fr>\n---\n meson.build | 1 +\n 1 file changed, 1 insertion(+)\n\ndiff --git a/meson.build b/meson.build\nindex 6d1f986af..ac5fdd799 100644\n--- a/meson.build\n+++ b/meson.build\n@@ -748,6 +748,7 @@ endif\n conf.set('HAVE_CLOCK_GETTIME', have ? 1 : false)\n \n thread_libs = dependency('threads')\n+conf.set('HAVE_LIBPTHREAD', thread_libs.found() ? 1 : false)\n \n have = cc.has_function('timer_create')\n if not have\n-- \n2.48.1\n\n"
+              }
+            }
+          },
+          {
+            "type": "unofficial",
+            "diff": {
+              "text": {
+                "content": "From eecaa2c0dda817eba2d493f6ddb42c39cf789fc2 Mon Sep 17 00:00:00 2001\nFrom: Karel Zak <kzak@redhat.com>\nDate: Mon, 27 Jan 2025 14:28:36 +0100\nSubject: [PATCH] libuuid: support non-cached scenarios (when -lpthread is\n unavailable)\n\nThis patch makes the dependence on pthread optional for libuuid. In\ncertain cases, such as Buildroot Linux, uClibc-ng, and very low\nresource systems, libpthread may be unavailable.\n\nIf libuuid is compiled without pthread, it will not use a local cache\nand will instead request a UUID from uuidd for each call. This may\nresult in less efficient performance, but the UUIDs generated will\nstill be unique and reliable.\n\nOn minimalistic systems, it is highly likely that uuidd will not be\ninstalled, making this change important for portability and robust\ncode.\n\nUpstream: https://github.com/util-linux/util-linux/pull/3383\nAddresses: https://github.com/util-linux/util-linux/pull/3375\nSigned-off-by: Karel Zak <kzak@redhat.com>\nSigned-off-by: Julien Olivain <ju.o@free.fr>\n---\n libuuid/src/gen_uuid.c | 18 +++++++++++++++---\n 1 file changed, 15 insertions(+), 3 deletions(-)\n\ndiff --git a/libuuid/src/gen_uuid.c b/libuuid/src/gen_uuid.c\nindex 69712267f..1ed82b46b 100644\n--- a/libuuid/src/gen_uuid.c\n+++ b/libuuid/src/gen_uuid.c\n@@ -80,7 +80,10 @@\n #if defined(__linux__) && defined(HAVE_SYS_SYSCALL_H)\n #include <sys/syscall.h>\n #endif\n-#include <pthread.h>\n+#ifdef HAVE_LIBPTHREAD\n+# include <pthread.h>\n+#endif\n+\n #include <signal.h>\n \n #include \"all-io.h\"\n@@ -580,8 +583,7 @@ int __uuid_generate_time_cont(uuid_t out, int *num, uint32_t cont_offset)\n  * If neither of these is possible (e.g. because of insufficient permissions), it generates\n  * the UUID anyway, but returns -1. Otherwise, returns 0.\n  */\n-\n-/* thread local cache for uuidd based requests */\n+#ifdef HAVE_LIBPTHREAD\n THREAD_LOCAL struct {\n \tint\t\tnum;\n \tint\t\tcache_size;\n@@ -597,8 +599,10 @@ static void reset_uuidd_cache(void)\n \tmemset(&uuidd_cache, 0, sizeof(uuidd_cache));\n \tuuidd_cache.cache_size = CS_MIN;\n }\n+#endif /* HAVE_LIBPTHREAD */\n \n static int uuid_generate_time_generic(uuid_t out) {\n+#ifdef HAVE_LIBPTHREAD\n \tstatic volatile sig_atomic_t atfork_registered;\n \ttime_t\tnow;\n \n@@ -651,6 +655,14 @@ static int uuid_generate_time_generic(uuid_t out) {\n \t\treturn 0;\n \t}\n \n+#else /* !HAVE_LIBPTHREAD */\n+\t{\n+\t\tint num = 1;\n+\t\tif (get_uuid_via_daemon(UUIDD_OP_TIME_UUID, out, &num) == 0)\n+\t\t\treturn 0;\n+\t}\n+#endif /* HAVE_LIBPTHREAD */\n+\n \treturn __uuid_generate_time(out, NULL);\n }\n \n-- \n2.48.1\n\n"
+              }
+            }
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "BR_TYPE",
+          "value": "host"
+        }
+      ]
+    },
+    {
+      "bom-ref": "ifupdown-scripts",
+      "type": "library",
+      "name": "ifupdown-scripts",
+      "version": "",
+      "licenses": [
+        {
+          "license": {
+            "name": "unknown"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "BR_TYPE",
+          "value": "target"
+        }
+      ]
+    },
+    {
+      "bom-ref": "initscripts",
+      "type": "library",
+      "name": "initscripts",
+      "version": "",
+      "licenses": [
+        {
+          "license": {
+            "name": "unknown"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "BR_TYPE",
+          "value": "target"
+        }
+      ]
+    },
+    {
+      "bom-ref": "libcurl",
+      "type": "library",
+      "name": "libcurl",
+      "version": "8.12.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "curl"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:haxx:libcurl:8.12.1:*:*:*:*:*:*:*",
+      "properties": [
+        {
+          "name": "BR_TYPE",
+          "value": "target"
+        }
+      ]
+    },
+    {
+      "bom-ref": "libopenssl",
+      "type": "library",
+      "name": "libopenssl",
+      "version": "3.4.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:openssl:openssl:3.4.1:*:*:*:*:*:*:*",
+      "pedigree": {
+        "patches": [
+          {
+            "type": "unofficial",
+            "diff": {
+              "text": {
+                "content": "From b70be8c65365a8fc564226360d45adbbb29fc0af Mon Sep 17 00:00:00 2001\nFrom: Peter Seiderer <ps.report@gmx.net>\nDate: Tue, 24 Oct 2017 16:58:32 +0200\nSubject: [PATCH] Reproducible build: do not leak compiler path\n\nSigned-off-by: Peter Seiderer <ps.report@gmx.net>\n\n[Rebased on openssl-1.1.1.a]\nSigned-off-by: Peter Seiderer <ps.report@gmx.net>\n---\n crypto/build.info | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\n\ndiff --git a/crypto/build.info b/crypto/build.info\nindex 2c619c6..49ca6ab 100644\n--- a/crypto/build.info\n+++ b/crypto/build.info\n@@ -115,7 +115,7 @@ EXTRA=  ../ms/uplink-x86.pl ../ms/uplink.c ../ms/applink.c \\\n \n DEPEND[info.o]=buildinf.h\n DEPEND[cversion.o]=buildinf.h\n-GENERATE[buildinf.h]=../util/mkbuildinf.pl \"$(CC) $(LIB_CFLAGS) $(CPPFLAGS_Q)\" \"$(PLATFORM)\"\n+GENERATE[buildinf.h]=../util/mkbuildinf.pl \"$$(basename $(CC)) $(LIB_CFLAGS) $(CPPFLAGS_Q)\" \"$(PLATFORM)\"\n \n GENERATE[uplink-x86.S]=../ms/uplink-x86.pl\n GENERATE[uplink-x86_64.s]=../ms/uplink-x86_64.pl\n-- \n2.20.1\n\n"
+              }
+            }
+          },
+          {
+            "type": "unofficial",
+            "diff": {
+              "text": {
+                "content": "From b57cc2e4ee21babacbffc243626de72c248068ea Mon Sep 17 00:00:00 2001\nFrom: Andy Polyakov <appro@openssl.org>\nDate: Sun, 5 May 2019 18:30:55 +0200\nSubject: [PATCH] Configure: use ELFv2 ABI on some ppc64 big endian systems\n\nIf _CALL_ELF is defined to be 2, it's an ELFv2 system.\nConditionally switch to the v2 perlasm scheme.\n\nReviewed-by: Paul Dale <paul.dale@oracle.com>\nReviewed-by: Richard Levitte <levitte@openssl.org>\n(Merged from https://github.com/openssl/openssl/pull/8883)\n[vfazio: fixup for 1.1.1d]\nSigned-off-by: Vincent Fazio <vfazio@xes-inc.com>\n[rebased on openssl-1.1.1i]\nSigned-off-by: Bernd Kuhls <bernd.kuhls@t-online.de>\n---\n Configure | 4 ++++\n 1 file changed, 4 insertions(+)\n\ndiff --git a/Configure b/Configure\nindex 5a699836f3..f9152b1702 100755\n--- a/Configure\n+++ b/Configure\n@@ -1549,6 +1549,10 @@ unless ($disabled{asm}) {\n     }\n }\n \n+if ($target eq \"linux-ppc64\" && !$disabled{asm}) {\n+       $target{perlasm_scheme} = \"linux64v2\" if ($predefined_C{_CALL_ELF} == 2);\n+}\n+\n # Check for makedepend capabilities.\n if (!$disabled{makedepend}) {\n     # If the attribute makedep_scheme is defined, then we assume that the\n-- \n2.25.0\n\n"
+              }
+            }
+          },
+          {
+            "type": "unofficial",
+            "diff": {
+              "text": {
+                "content": "From a048522f64dbbe90cf77aea0c3f47cccdad50742 Mon Sep 17 00:00:00 2001\nFrom: Bernd Kuhls <bernd@kuhls.net>\nDate: Fri, 21 Jul 2023 19:30:40 +0200\nSubject: [PATCH] Revert \"Fix -static builds\"\n\nThis reverts commit cfd7225fbb9507b2e443a494459bdaab5236d29d.\n\nUpstream: https://github.com/openssl/openssl/issues/14574#issuecomment-817209126\n\nSigned-off-by: Bernd Kuhls <bernd@kuhls.net>\n[Dario: make the patch to be applied with fuzz factor 0]\nSigned-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>\n---\n Configure | 8 ++++----\n 1 file changed, 4 insertions(+), 4 deletions(-)\n\ndiff --git a/Configure b/Configure\nindex 2a5e58805c3b..0e8c1ce5cc74 100755\n--- a/Configure\n+++ b/Configure\n@@ -1466,10 +1466,6 @@ if ($config{prefix} && !$config{CROSS_COMPILE}) {\n         unless file_name_is_absolute($config{prefix});\n }\n \n-if (grep { $_ =~ /(?:^|\\s)-static(?:\\s|$)/ } @{$config{LDFLAGS}}) {\n-    disable('static', 'pic', 'threads');\n-}\n-\n # Allow overriding the build file name\n $config{build_file} = env('BUILDFILE') || $target{build_file} || \"Makefile\";\n \n@@ -1764,6 +1760,10 @@ if ($strict_warnings)\n                 }\n         }\n \n+if (grep { $_ =~ /(?:^|\\s)-static(?:\\s|$)/ } @{$config{LDFLAGS}}) {\n+    disable('static', 'pic', 'threads');\n+}\n+\n $config{CFLAGS} = [ map { $_ eq '--ossl-strict-warnings'\n                               ? @strict_warnings_collection\n                               : ( $_ ) }\n-- \n2.43.0\n\n"
+              }
+            }
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "BR_TYPE",
+          "value": "target"
+        }
+      ]
+    },
+    {
+      "bom-ref": "libxcrypt",
+      "type": "library",
+      "name": "libxcrypt",
+      "version": "4.4.38",
+      "licenses": [
+        {
+          "license": {
+            "id": "LGPL-2.1+"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "BR_TYPE",
+          "value": "target"
+        }
+      ]
+    },
+    {
+      "bom-ref": "libzlib",
+      "type": "library",
+      "name": "libzlib",
+      "version": "1.3.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "Zlib"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:zlib:zlib:1.3.1:*:*:*:*:*:*:*",
+      "properties": [
+        {
+          "name": "BR_TYPE",
+          "value": "target"
+        }
+      ]
+    },
+    {
+      "bom-ref": "linux",
+      "type": "library",
+      "name": "linux",
+      "version": "6.12.19",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:o:linux:linux_kernel:6.12.19:*:*:*:*:*:*:*",
+      "properties": [
+        {
+          "name": "BR_TYPE",
+          "value": "target"
+        }
+      ]
+    },
+    {
+      "bom-ref": "mosquitto",
+      "type": "library",
+      "name": "mosquitto",
+      "version": "2.0.20",
+      "licenses": [
+        {
+          "license": {
+            "name": "EPL-2.0 or EDLv1.0"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:eclipse:mosquitto:2.0.20:*:*:*:*:*:*:*",
+      "pedigree": {
+        "patches": [
+          {
+            "type": "unofficial",
+            "diff": {
+              "text": {
+                "content": "From 18d41744338d6e291612e66e8baace4faaad7b2e Mon Sep 17 00:00:00 2001\nFrom: Peter Korsgaard <peter@korsgaard.com>\nDate: Fri, 6 Dec 2024 08:27:53 +0100\nSubject: [PATCH] Revert \"Fix NetBSD build\"\n\nThis reverts commit 88b7bb3521cc51cb1e80630395ae736040cc8ff8.\n\nThis unfortunately broke non-thread builds, so revert it until fixed\nupstream.\n\nUpstream: https://github.com/eclipse-mosquitto/mosquitto/issues/3183\nSigned-off-by: Peter Korsgaard <peter@korsgaard.com>\n---\n lib/dummypthread.h       | 14 ++++++++++++\n lib/handle_pubackcomp.c  |  4 ++--\n lib/mosquitto_internal.h |  6 +++++-\n lib/packet_mosq.c        | 46 ++++++++++++++++++++--------------------\n lib/pthread_compat.h     | 28 ------------------------\n lib/util_mosq.c          | 32 ++++++++++++++--------------\n 6 files changed, 60 insertions(+), 70 deletions(-)\n create mode 100644 lib/dummypthread.h\n delete mode 100644 lib/pthread_compat.h\n\ndiff --git a/lib/dummypthread.h b/lib/dummypthread.h\nnew file mode 100644\nindex 00000000..c0eb2c15\n--- /dev/null\n+++ b/lib/dummypthread.h\n@@ -0,0 +1,14 @@\n+#ifndef DUMMYPTHREAD_H\n+#define DUMMYPTHREAD_H\n+\n+#define pthread_create(A, B, C, D)\n+#define pthread_join(A, B)\n+#define pthread_cancel(A)\n+#define pthread_testcancel()\n+\n+#define pthread_mutex_init(A, B)\n+#define pthread_mutex_destroy(A)\n+#define pthread_mutex_lock(A)\n+#define pthread_mutex_unlock(A)\n+\n+#endif\ndiff --git a/lib/handle_pubackcomp.c b/lib/handle_pubackcomp.c\nindex d70d602d..4568bb40 100644\n--- a/lib/handle_pubackcomp.c\n+++ b/lib/handle_pubackcomp.c\n@@ -57,9 +57,9 @@ int handle__pubackcomp(struct mosquitto *mosq, const char *type)\n \t\t}\n \t}\n \n-\tCOMPAT_pthread_mutex_lock(&mosq->msgs_out.mutex);\n+\tpthread_mutex_lock(&mosq->msgs_out.mutex);\n \tutil__increment_send_quota(mosq);\n-\tCOMPAT_pthread_mutex_unlock(&mosq->msgs_out.mutex);\n+\tpthread_mutex_unlock(&mosq->msgs_out.mutex);\n \n \trc = packet__read_uint16(&mosq->in_packet, &mid);\n \tif(rc) return rc;\ndiff --git a/lib/mosquitto_internal.h b/lib/mosquitto_internal.h\nindex 31120258..ac71ffbf 100644\n--- a/lib/mosquitto_internal.h\n+++ b/lib/mosquitto_internal.h\n@@ -33,7 +33,11 @@ Contributors:\n #endif\n #include <stdlib.h>\n \n-#include <pthread_compat.h>\n+#if defined(WITH_THREADING) && !defined(WITH_BROKER)\n+#  include <pthread.h>\n+#else\n+#  include <dummypthread.h>\n+#endif\n \n #ifdef WITH_SRV\n #  include <ares.h>\ndiff --git a/lib/packet_mosq.c b/lib/packet_mosq.c\nindex b063eb71..fd716baf 100644\n--- a/lib/packet_mosq.c\n+++ b/lib/packet_mosq.c\n@@ -129,13 +129,13 @@ void packet__cleanup_all_no_locks(struct mosquitto *mosq)\n \n void packet__cleanup_all(struct mosquitto *mosq)\n {\n-\tCOMPAT_pthread_mutex_lock(&mosq->current_out_packet_mutex);\n-\tCOMPAT_pthread_mutex_lock(&mosq->out_packet_mutex);\n+\tpthread_mutex_lock(&mosq->current_out_packet_mutex);\n+\tpthread_mutex_lock(&mosq->out_packet_mutex);\n \n \tpacket__cleanup_all_no_locks(mosq);\n \n-\tCOMPAT_pthread_mutex_unlock(&mosq->out_packet_mutex);\n-\tCOMPAT_pthread_mutex_unlock(&mosq->current_out_packet_mutex);\n+\tpthread_mutex_unlock(&mosq->out_packet_mutex);\n+\tpthread_mutex_unlock(&mosq->current_out_packet_mutex);\n }\n \n \n@@ -151,7 +151,7 @@ int packet__queue(struct mosquitto *mosq, struct mosquitto__packet *packet)\n \tpacket->to_process = packet->packet_length;\n \n \tpacket->next = NULL;\n-\tCOMPAT_pthread_mutex_lock(&mosq->out_packet_mutex);\n+\tpthread_mutex_lock(&mosq->out_packet_mutex);\n \n #ifdef WITH_BROKER\n \tif(db.config->max_queued_messages > 0 && mosq->out_packet_count >= db.config->max_queued_messages){\n@@ -174,7 +174,7 @@ int packet__queue(struct mosquitto *mosq, struct mosquitto__packet *packet)\n \t}\n \tmosq->out_packet_last = packet;\n \tmosq->out_packet_count++;\n-\tCOMPAT_pthread_mutex_unlock(&mosq->out_packet_mutex);\n+\tpthread_mutex_unlock(&mosq->out_packet_mutex);\n #ifdef WITH_BROKER\n #  ifdef WITH_WEBSOCKETS\n \tif(mosq->wsi){\n@@ -232,8 +232,8 @@ int packet__write(struct mosquitto *mosq)\n \tif(!mosq) return MOSQ_ERR_INVAL;\n \tif(mosq->sock == INVALID_SOCKET) return MOSQ_ERR_NO_CONN;\n \n-\tCOMPAT_pthread_mutex_lock(&mosq->current_out_packet_mutex);\n-\tCOMPAT_pthread_mutex_lock(&mosq->out_packet_mutex);\n+\tpthread_mutex_lock(&mosq->current_out_packet_mutex);\n+\tpthread_mutex_lock(&mosq->out_packet_mutex);\n \tif(mosq->out_packet && !mosq->current_out_packet){\n \t\tmosq->current_out_packet = mosq->out_packet;\n \t\tmosq->out_packet = mosq->out_packet->next;\n@@ -242,7 +242,7 @@ int packet__write(struct mosquitto *mosq)\n \t\t}\n \t\tmosq->out_packet_count--;\n \t}\n-\tCOMPAT_pthread_mutex_unlock(&mosq->out_packet_mutex);\n+\tpthread_mutex_unlock(&mosq->out_packet_mutex);\n \n #ifdef WITH_BROKER\n \tif(mosq->current_out_packet){\n@@ -252,7 +252,7 @@ int packet__write(struct mosquitto *mosq)\n \n \tstate = mosquitto__get_state(mosq);\n \tif(state == mosq_cs_connect_pending){\n-\t\tCOMPAT_pthread_mutex_unlock(&mosq->current_out_packet_mutex);\n+\t\tpthread_mutex_unlock(&mosq->current_out_packet_mutex);\n \t\treturn MOSQ_ERR_SUCCESS;\n \t}\n \n@@ -274,10 +274,10 @@ int packet__write(struct mosquitto *mosq)\n \t\t\t\t\t\t|| errno == WSAENOTCONN\n #endif\n \t\t\t\t\t\t){\n-\t\t\t\t\tCOMPAT_pthread_mutex_unlock(&mosq->current_out_packet_mutex);\n+\t\t\t\t\tpthread_mutex_unlock(&mosq->current_out_packet_mutex);\n \t\t\t\t\treturn MOSQ_ERR_SUCCESS;\n \t\t\t\t}else{\n-\t\t\t\t\tCOMPAT_pthread_mutex_unlock(&mosq->current_out_packet_mutex);\n+\t\t\t\t\tpthread_mutex_unlock(&mosq->current_out_packet_mutex);\n \t\t\t\t\tswitch(errno){\n \t\t\t\t\t\tcase COMPAT_ECONNRESET:\n \t\t\t\t\t\t\treturn MOSQ_ERR_CONN_LOST;\n@@ -296,7 +296,7 @@ int packet__write(struct mosquitto *mosq)\n \t\tif(((packet->command)&0xF6) == CMD_PUBLISH){\n \t\t\tG_PUB_MSGS_SENT_INC(1);\n #ifndef WITH_BROKER\n-\t\t\tCOMPAT_pthread_mutex_lock(&mosq->callback_mutex);\n+\t\t\tpthread_mutex_lock(&mosq->callback_mutex);\n \t\t\tif(mosq->on_publish){\n \t\t\t\t/* This is a QoS=0 message */\n \t\t\t\tmosq->in_callback = true;\n@@ -309,7 +309,7 @@ int packet__write(struct mosquitto *mosq)\n \t\t\t\tmosq->on_publish_v5(mosq, mosq->userdata, packet->mid, 0, NULL);\n \t\t\t\tmosq->in_callback = false;\n \t\t\t}\n-\t\t\tCOMPAT_pthread_mutex_unlock(&mosq->callback_mutex);\n+\t\t\tpthread_mutex_unlock(&mosq->callback_mutex);\n \t\t}else if(((packet->command)&0xF0) == CMD_DISCONNECT){\n \t\t\tdo_client_disconnect(mosq, MOSQ_ERR_SUCCESS, NULL);\n \t\t\tpacket__cleanup(packet);\n@@ -321,7 +321,7 @@ int packet__write(struct mosquitto *mosq)\n \t\t}\n \n \t\t/* Free data and reset values */\n-\t\tCOMPAT_pthread_mutex_lock(&mosq->out_packet_mutex);\n+\t\tpthread_mutex_lock(&mosq->out_packet_mutex);\n \t\tmosq->current_out_packet = mosq->out_packet;\n \t\tif(mosq->out_packet){\n \t\t\tmosq->out_packet = mosq->out_packet->next;\n@@ -330,7 +330,7 @@ int packet__write(struct mosquitto *mosq)\n \t\t\t}\n \t\t\tmosq->out_packet_count--;\n \t\t}\n-\t\tCOMPAT_pthread_mutex_unlock(&mosq->out_packet_mutex);\n+\t\tpthread_mutex_unlock(&mosq->out_packet_mutex);\n \n \t\tpacket__cleanup(packet);\n \t\tmosquitto__free(packet);\n@@ -338,9 +338,9 @@ int packet__write(struct mosquitto *mosq)\n #ifdef WITH_BROKER\n \t\tmosq->next_msg_out = db.now_s + mosq->keepalive;\n #else\n-\t\tCOMPAT_pthread_mutex_lock(&mosq->msgtime_mutex);\n+\t\tpthread_mutex_lock(&mosq->msgtime_mutex);\n \t\tmosq->next_msg_out = mosquitto_time() + mosq->keepalive;\n-\t\tCOMPAT_pthread_mutex_unlock(&mosq->msgtime_mutex);\n+\t\tpthread_mutex_unlock(&mosq->msgtime_mutex);\n #endif\n \t}\n #ifdef WITH_BROKER\n@@ -348,7 +348,7 @@ int packet__write(struct mosquitto *mosq)\n \t\tmux__remove_out(mosq);\n \t}\n #endif\n-\tCOMPAT_pthread_mutex_unlock(&mosq->current_out_packet_mutex);\n+\tpthread_mutex_unlock(&mosq->current_out_packet_mutex);\n \treturn MOSQ_ERR_SUCCESS;\n }\n \n@@ -536,9 +536,9 @@ int packet__read(struct mosquitto *mosq)\n #ifdef WITH_BROKER\n \t\t\t\t\tkeepalive__update(mosq);\n #else\n-\t\t\t\t\tCOMPAT_pthread_mutex_lock(&mosq->msgtime_mutex);\n+\t\t\t\t\tpthread_mutex_lock(&mosq->msgtime_mutex);\n \t\t\t\t\tmosq->last_msg_in = mosquitto_time();\n-\t\t\t\t\tCOMPAT_pthread_mutex_unlock(&mosq->msgtime_mutex);\n+\t\t\t\t\tpthread_mutex_unlock(&mosq->msgtime_mutex);\n #endif\n \t\t\t\t}\n \t\t\t\treturn MOSQ_ERR_SUCCESS;\n@@ -571,9 +571,9 @@ int packet__read(struct mosquitto *mosq)\n #ifdef WITH_BROKER\n \tkeepalive__update(mosq);\n #else\n-\tCOMPAT_pthread_mutex_lock(&mosq->msgtime_mutex);\n+\tpthread_mutex_lock(&mosq->msgtime_mutex);\n \tmosq->last_msg_in = mosquitto_time();\n-\tCOMPAT_pthread_mutex_unlock(&mosq->msgtime_mutex);\n+\tpthread_mutex_unlock(&mosq->msgtime_mutex);\n #endif\n \treturn rc;\n }\ndiff --git a/lib/pthread_compat.h b/lib/pthread_compat.h\ndeleted file mode 100644\nindex ca1f27dc..00000000\n--- a/lib/pthread_compat.h\n+++ /dev/null\n@@ -1,28 +0,0 @@\n-#ifndef PTHREAD_COMPAT_\n-#define PTHREAD_COMPAT_\n-\n-#if defined(WITH_THREADING) && !defined(WITH_BROKER)\n-#  include <pthread.h>\n-\n-#  define COMPAT_pthread_create(A, B, C, D) pthread_create((A), (B), (C), (D))\n-#  define COMPAT_pthread_join(A, B) pthread_join((A), (B))\n-#  define COMPAT_pthread_cancel(A) pthread_cancel((A))\n-#  define COMPAT_pthread_testcancel() pthread_testcancel()\n-\n-#  define COMPAT_pthread_mutex_init(A, B) pthread_mutex_init((A), (B))\n-#  define COMPAT_pthread_mutex_destroy(A) pthread_mutex_init((A))\n-#  define COMPAT_pthread_mutex_lock(A) pthread_mutex_lock((A))\n-#  define COMPAT_pthread_mutex_unlock(A) pthread_mutex_unlock((A))\n-#else\n-#  define COMPAT_pthread_create(A, B, C, D)\n-#  define COMPAT_pthread_join(A, B)\n-#  define COMPAT_pthread_cancel(A)\n-#  define COMPAT_pthread_testcancel()\n-\n-#  define COMPAT_pthread_mutex_init(A, B)\n-#  define COMPAT_pthread_mutex_destroy(A)\n-#  define COMPAT_pthread_mutex_lock(A)\n-#  define COMPAT_pthread_mutex_unlock(A)\n-#endif\n-\n-#endif\ndiff --git a/lib/util_mosq.c b/lib/util_mosq.c\nindex 4bebcbd0..22f8c4d5 100644\n--- a/lib/util_mosq.c\n+++ b/lib/util_mosq.c\n@@ -87,10 +87,10 @@ int mosquitto__check_keepalive(struct mosquitto *mosq)\n \t\treturn MOSQ_ERR_SUCCESS;\n \t}\n #endif\n-\tCOMPAT_pthread_mutex_lock(&mosq->msgtime_mutex);\n+\tpthread_mutex_lock(&mosq->msgtime_mutex);\n \tnext_msg_out = mosq->next_msg_out;\n \tlast_msg_in = mosq->last_msg_in;\n-\tCOMPAT_pthread_mutex_unlock(&mosq->msgtime_mutex);\n+\tpthread_mutex_unlock(&mosq->msgtime_mutex);\n \tif(mosq->keepalive && mosq->sock != INVALID_SOCKET &&\n \t\t\t(now >= next_msg_out || now - last_msg_in >= mosq->keepalive)){\n \n@@ -98,10 +98,10 @@ int mosquitto__check_keepalive(struct mosquitto *mosq)\n \t\tif(state == mosq_cs_active && mosq->ping_t == 0){\n \t\t\tsend__pingreq(mosq);\n \t\t\t/* Reset last msg times to give the server time to send a pingresp */\n-\t\t\tCOMPAT_pthread_mutex_lock(&mosq->msgtime_mutex);\n+\t\t\tpthread_mutex_lock(&mosq->msgtime_mutex);\n \t\t\tmosq->last_msg_in = now;\n \t\t\tmosq->next_msg_out = now + mosq->keepalive;\n-\t\t\tCOMPAT_pthread_mutex_unlock(&mosq->msgtime_mutex);\n+\t\t\tpthread_mutex_unlock(&mosq->msgtime_mutex);\n \t\t}else{\n #ifdef WITH_BROKER\n #  ifdef WITH_BRIDGE\n@@ -118,7 +118,7 @@ int mosquitto__check_keepalive(struct mosquitto *mosq)\n \t\t\t}else{\n \t\t\t\trc = MOSQ_ERR_KEEPALIVE;\n \t\t\t}\n-\t\t\tCOMPAT_pthread_mutex_lock(&mosq->callback_mutex);\n+\t\t\tpthread_mutex_lock(&mosq->callback_mutex);\n \t\t\tif(mosq->on_disconnect){\n \t\t\t\tmosq->in_callback = true;\n \t\t\t\tmosq->on_disconnect(mosq, mosq->userdata, rc);\n@@ -129,7 +129,7 @@ int mosquitto__check_keepalive(struct mosquitto *mosq)\n \t\t\t\tmosq->on_disconnect_v5(mosq, mosq->userdata, rc, NULL);\n \t\t\t\tmosq->in_callback = false;\n \t\t\t}\n-\t\t\tCOMPAT_pthread_mutex_unlock(&mosq->callback_mutex);\n+\t\t\tpthread_mutex_unlock(&mosq->callback_mutex);\n \n \t\t\treturn rc;\n #endif\n@@ -150,11 +150,11 @@ uint16_t mosquitto__mid_generate(struct mosquitto *mosq)\n \tuint16_t mid;\n \tassert(mosq);\n \n-\tCOMPAT_pthread_mutex_lock(&mosq->mid_mutex);\n+\tpthread_mutex_lock(&mosq->mid_mutex);\n \tmosq->last_mid++;\n \tif(mosq->last_mid == 0) mosq->last_mid++;\n \tmid = mosq->last_mid;\n-\tCOMPAT_pthread_mutex_unlock(&mosq->mid_mutex);\n+\tpthread_mutex_unlock(&mosq->mid_mutex);\n \n \treturn mid;\n }\n@@ -280,14 +280,14 @@ int util__random_bytes(void *bytes, int count)\n \n int mosquitto__set_state(struct mosquitto *mosq, enum mosquitto_client_state state)\n {\n-\tCOMPAT_pthread_mutex_lock(&mosq->state_mutex);\n+\tpthread_mutex_lock(&mosq->state_mutex);\n #ifdef WITH_BROKER\n \tif(mosq->state != mosq_cs_disused)\n #endif\n \t{\n \t\tmosq->state = state;\n \t}\n-\tCOMPAT_pthread_mutex_unlock(&mosq->state_mutex);\n+\tpthread_mutex_unlock(&mosq->state_mutex);\n \n \treturn MOSQ_ERR_SUCCESS;\n }\n@@ -296,9 +296,9 @@ enum mosquitto_client_state mosquitto__get_state(struct mosquitto *mosq)\n {\n \tenum mosquitto_client_state state;\n \n-\tCOMPAT_pthread_mutex_lock(&mosq->state_mutex);\n+\tpthread_mutex_lock(&mosq->state_mutex);\n \tstate = mosq->state;\n-\tCOMPAT_pthread_mutex_unlock(&mosq->state_mutex);\n+\tpthread_mutex_unlock(&mosq->state_mutex);\n \n \treturn state;\n }\n@@ -306,18 +306,18 @@ enum mosquitto_client_state mosquitto__get_state(struct mosquitto *mosq)\n #ifndef WITH_BROKER\n void mosquitto__set_request_disconnect(struct mosquitto *mosq, bool request_disconnect)\n {\n-\tCOMPAT_pthread_mutex_lock(&mosq->state_mutex);\n+\tpthread_mutex_lock(&mosq->state_mutex);\n \tmosq->request_disconnect = request_disconnect;\n-\tCOMPAT_pthread_mutex_unlock(&mosq->state_mutex);\n+\tpthread_mutex_unlock(&mosq->state_mutex);\n }\n \n bool mosquitto__get_request_disconnect(struct mosquitto *mosq)\n {\n \tbool request_disconnect;\n \n-\tCOMPAT_pthread_mutex_lock(&mosq->state_mutex);\n+\tpthread_mutex_lock(&mosq->state_mutex);\n \trequest_disconnect = mosq->request_disconnect;\n-\tCOMPAT_pthread_mutex_unlock(&mosq->state_mutex);\n+\tpthread_mutex_unlock(&mosq->state_mutex);\n \n \treturn request_disconnect;\n }\n-- \n2.39.5\n\n"
+              }
+            }
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "BR_TYPE",
+          "value": "target"
+        }
+      ]
+    },
+    {
+      "bom-ref": "skeleton-init-common",
+      "type": "library",
+      "name": "skeleton-init-common",
+      "version": "",
+      "licenses": [
+        {
+          "license": {
+            "name": "unknown"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "BR_TYPE",
+          "value": "target"
+        }
+      ]
+    },
+    {
+      "bom-ref": "skeleton-init-sysv",
+      "type": "library",
+      "name": "skeleton-init-sysv",
+      "version": "",
+      "licenses": [
+        {
+          "license": {
+            "name": "unknown"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "BR_TYPE",
+          "value": "target"
+        }
+      ]
+    },
+    {
+      "bom-ref": "toolchain-external-bootlin",
+      "type": "library",
+      "name": "toolchain-external-bootlin",
+      "version": "2024.05-1",
+      "licenses": [
+        {
+          "license": {
+            "name": "unknown"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "BR_TYPE",
+          "value": "target"
+        }
+      ]
+    },
+    {
+      "bom-ref": "urandom-scripts",
+      "type": "library",
+      "name": "urandom-scripts",
+      "version": "",
+      "licenses": [
+        {
+          "license": {
+            "name": "unknown"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "BR_TYPE",
+          "value": "target"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "buildroot",
+      "dependsOn": [
+        "busybox",
+        "dropbear",
+        "host-acl",
+        "host-attr",
+        "host-autoconf",
+        "host-automake",
+        "host-bison",
+        "host-e2fsprogs",
+        "host-fakeroot",
+        "host-flex",
+        "host-gettext-tiny",
+        "host-kmod",
+        "host-libtool",
+        "host-libzlib",
+        "host-m4",
+        "host-makedevs",
+        "host-mkpasswd",
+        "host-patchelf",
+        "host-pkgconf",
+        "host-skeleton",
+        "host-tar",
+        "host-util-linux",
+        "ifupdown-scripts",
+        "initscripts",
+        "libcurl",
+        "libopenssl",
+        "libxcrypt",
+        "libzlib",
+        "linux",
+        "mosquitto",
+        "skeleton-init-common",
+        "skeleton-init-sysv",
+        "toolchain-external-bootlin",
+        "urandom-scripts"
+      ]
+    },
+    {
+      "ref": "busybox",
+      "dependsOn": [
+        "host-skeleton",
+        "host-tar",
+        "libxcrypt",
+        "skeleton-init-sysv",
+        "skeleton-init-common",
+        "toolchain-external-bootlin",
+        "host-attr",
+        "host-autoconf",
+        "host-libtool",
+        "host-m4",
+        "host-automake",
+        "host-pkgconf",
+        "host-util-linux",
+        "host-libzlib",
+        "host-acl",
+        "host-gettext-tiny",
+        "libopenssl",
+        "libzlib",
+        "host-bison",
+        "host-flex",
+        "host-kmod"
+      ]
+    },
+    {
+      "ref": "dropbear",
+      "dependsOn": [
+        "host-skeleton",
+        "host-tar",
+        "libxcrypt",
+        "skeleton-init-sysv",
+        "skeleton-init-common",
+        "toolchain-external-bootlin",
+        "host-attr",
+        "host-autoconf",
+        "host-libtool",
+        "host-m4",
+        "host-automake",
+        "host-pkgconf",
+        "host-util-linux",
+        "host-libzlib",
+        "host-acl",
+        "host-gettext-tiny",
+        "libopenssl",
+        "libzlib",
+        "host-bison",
+        "host-flex",
+        "host-kmod"
+      ]
+    },
+    {
+      "ref": "host-acl",
+      "dependsOn": [
+        "host-skeleton",
+        "host-tar",
+        "libxcrypt",
+        "skeleton-init-sysv",
+        "skeleton-init-common",
+        "toolchain-external-bootlin",
+        "host-attr",
+        "host-autoconf",
+        "host-libtool",
+        "host-m4",
+        "host-automake",
+        "host-pkgconf",
+        "host-util-linux",
+        "host-libzlib",
+        "host-acl",
+        "host-gettext-tiny",
+        "libopenssl",
+        "libzlib",
+        "host-bison",
+        "host-flex",
+        "host-kmod"
+      ]
+    },
+    {
+      "ref": "host-attr",
+      "dependsOn": [
+        "host-skeleton",
+        "host-tar",
+        "libxcrypt",
+        "skeleton-init-sysv",
+        "skeleton-init-common",
+        "toolchain-external-bootlin",
+        "host-attr",
+        "host-autoconf",
+        "host-libtool",
+        "host-m4",
+        "host-automake",
+        "host-pkgconf",
+        "host-util-linux",
+        "host-libzlib",
+        "host-acl",
+        "host-gettext-tiny",
+        "libopenssl",
+        "libzlib",
+        "host-bison",
+        "host-flex",
+        "host-kmod"
+      ]
+    },
+    {
+      "ref": "host-autoconf",
+      "dependsOn": [
+        "host-skeleton",
+        "host-tar",
+        "libxcrypt",
+        "skeleton-init-sysv",
+        "skeleton-init-common",
+        "toolchain-external-bootlin",
+        "host-attr",
+        "host-autoconf",
+        "host-libtool",
+        "host-m4",
+        "host-automake",
+        "host-pkgconf",
+        "host-util-linux",
+        "host-libzlib",
+        "host-acl",
+        "host-gettext-tiny",
+        "libopenssl",
+        "libzlib",
+        "host-bison",
+        "host-flex",
+        "host-kmod"
+      ]
+    },
+    {
+      "ref": "host-automake",
+      "dependsOn": [
+        "host-skeleton",
+        "host-tar",
+        "libxcrypt",
+        "skeleton-init-sysv",
+        "skeleton-init-common",
+        "toolchain-external-bootlin",
+        "host-attr",
+        "host-autoconf",
+        "host-libtool",
+        "host-m4",
+        "host-automake",
+        "host-pkgconf",
+        "host-util-linux",
+        "host-libzlib",
+        "host-acl",
+        "host-gettext-tiny",
+        "libopenssl",
+        "libzlib",
+        "host-bison",
+        "host-flex",
+        "host-kmod"
+      ]
+    },
+    {
+      "ref": "host-bison",
+      "dependsOn": [
+        "host-skeleton",
+        "host-tar",
+        "libxcrypt",
+        "skeleton-init-sysv",
+        "skeleton-init-common",
+        "toolchain-external-bootlin",
+        "host-attr",
+        "host-autoconf",
+        "host-libtool",
+        "host-m4",
+        "host-automake",
+        "host-pkgconf",
+        "host-util-linux",
+        "host-libzlib",
+        "host-acl",
+        "host-gettext-tiny",
+        "libopenssl",
+        "libzlib",
+        "host-bison",
+        "host-flex",
+        "host-kmod"
+      ]
+    },
+    {
+      "ref": "host-e2fsprogs",
+      "dependsOn": [
+        "host-skeleton",
+        "host-tar",
+        "libxcrypt",
+        "skeleton-init-sysv",
+        "skeleton-init-common",
+        "toolchain-external-bootlin",
+        "host-attr",
+        "host-autoconf",
+        "host-libtool",
+        "host-m4",
+        "host-automake",
+        "host-pkgconf",
+        "host-util-linux",
+        "host-libzlib",
+        "host-acl",
+        "host-gettext-tiny",
+        "libopenssl",
+        "libzlib",
+        "host-bison",
+        "host-flex",
+        "host-kmod"
+      ]
+    },
+    {
+      "ref": "host-fakeroot",
+      "dependsOn": [
+        "host-skeleton",
+        "host-tar",
+        "libxcrypt",
+        "skeleton-init-sysv",
+        "skeleton-init-common",
+        "toolchain-external-bootlin",
+        "host-attr",
+        "host-autoconf",
+        "host-libtool",
+        "host-m4",
+        "host-automake",
+        "host-pkgconf",
+        "host-util-linux",
+        "host-libzlib",
+        "host-acl",
+        "host-gettext-tiny",
+        "libopenssl",
+        "libzlib",
+        "host-bison",
+        "host-flex",
+        "host-kmod"
+      ]
+    },
+    {
+      "ref": "host-flex",
+      "dependsOn": [
+        "host-skeleton",
+        "host-tar",
+        "libxcrypt",
+        "skeleton-init-sysv",
+        "skeleton-init-common",
+        "toolchain-external-bootlin",
+        "host-attr",
+        "host-autoconf",
+        "host-libtool",
+        "host-m4",
+        "host-automake",
+        "host-pkgconf",
+        "host-util-linux",
+        "host-libzlib",
+        "host-acl",
+        "host-gettext-tiny",
+        "libopenssl",
+        "libzlib",
+        "host-bison",
+        "host-flex",
+        "host-kmod"
+      ]
+    },
+    {
+      "ref": "host-gettext-tiny",
+      "dependsOn": [
+        "host-skeleton",
+        "host-tar",
+        "libxcrypt",
+        "skeleton-init-sysv",
+        "skeleton-init-common",
+        "toolchain-external-bootlin",
+        "host-attr",
+        "host-autoconf",
+        "host-libtool",
+        "host-m4",
+        "host-automake",
+        "host-pkgconf",
+        "host-util-linux",
+        "host-libzlib",
+        "host-acl",
+        "host-gettext-tiny",
+        "libopenssl",
+        "libzlib",
+        "host-bison",
+        "host-flex",
+        "host-kmod"
+      ]
+    },
+    {
+      "ref": "host-kmod",
+      "dependsOn": [
+        "host-skeleton",
+        "host-tar",
+        "libxcrypt",
+        "skeleton-init-sysv",
+        "skeleton-init-common",
+        "toolchain-external-bootlin",
+        "host-attr",
+        "host-autoconf",
+        "host-libtool",
+        "host-m4",
+        "host-automake",
+        "host-pkgconf",
+        "host-util-linux",
+        "host-libzlib",
+        "host-acl",
+        "host-gettext-tiny",
+        "libopenssl",
+        "libzlib",
+        "host-bison",
+        "host-flex",
+        "host-kmod"
+      ]
+    },
+    {
+      "ref": "host-libtool",
+      "dependsOn": [
+        "host-skeleton",
+        "host-tar",
+        "libxcrypt",
+        "skeleton-init-sysv",
+        "skeleton-init-common",
+        "toolchain-external-bootlin",
+        "host-attr",
+        "host-autoconf",
+        "host-libtool",
+        "host-m4",
+        "host-automake",
+        "host-pkgconf",
+        "host-util-linux",
+        "host-libzlib",
+        "host-acl",
+        "host-gettext-tiny",
+        "libopenssl",
+        "libzlib",
+        "host-bison",
+        "host-flex",
+        "host-kmod"
+      ]
+    },
+    {
+      "ref": "host-libzlib",
+      "dependsOn": [
+        "host-skeleton",
+        "host-tar",
+        "libxcrypt",
+        "skeleton-init-sysv",
+        "skeleton-init-common",
+        "toolchain-external-bootlin",
+        "host-attr",
+        "host-autoconf",
+        "host-libtool",
+        "host-m4",
+        "host-automake",
+        "host-pkgconf",
+        "host-util-linux",
+        "host-libzlib",
+        "host-acl",
+        "host-gettext-tiny",
+        "libopenssl",
+        "libzlib",
+        "host-bison",
+        "host-flex",
+        "host-kmod"
+      ]
+    },
+    {
+      "ref": "host-m4",
+      "dependsOn": [
+        "host-skeleton",
+        "host-tar",
+        "libxcrypt",
+        "skeleton-init-sysv",
+        "skeleton-init-common",
+        "toolchain-external-bootlin",
+        "host-attr",
+        "host-autoconf",
+        "host-libtool",
+        "host-m4",
+        "host-automake",
+        "host-pkgconf",
+        "host-util-linux",
+        "host-libzlib",
+        "host-acl",
+        "host-gettext-tiny",
+        "libopenssl",
+        "libzlib",
+        "host-bison",
+        "host-flex",
+        "host-kmod"
+      ]
+    },
+    {
+      "ref": "host-makedevs",
+      "dependsOn": [
+        "host-skeleton",
+        "host-tar",
+        "libxcrypt",
+        "skeleton-init-sysv",
+        "skeleton-init-common",
+        "toolchain-external-bootlin",
+        "host-attr",
+        "host-autoconf",
+        "host-libtool",
+        "host-m4",
+        "host-automake",
+        "host-pkgconf",
+        "host-util-linux",
+        "host-libzlib",
+        "host-acl",
+        "host-gettext-tiny",
+        "libopenssl",
+        "libzlib",
+        "host-bison",
+        "host-flex",
+        "host-kmod"
+      ]
+    },
+    {
+      "ref": "host-mkpasswd",
+      "dependsOn": [
+        "host-skeleton",
+        "host-tar",
+        "libxcrypt",
+        "skeleton-init-sysv",
+        "skeleton-init-common",
+        "toolchain-external-bootlin",
+        "host-attr",
+        "host-autoconf",
+        "host-libtool",
+        "host-m4",
+        "host-automake",
+        "host-pkgconf",
+        "host-util-linux",
+        "host-libzlib",
+        "host-acl",
+        "host-gettext-tiny",
+        "libopenssl",
+        "libzlib",
+        "host-bison",
+        "host-flex",
+        "host-kmod"
+      ]
+    },
+    {
+      "ref": "host-patchelf",
+      "dependsOn": [
+        "host-skeleton",
+        "host-tar",
+        "libxcrypt",
+        "skeleton-init-sysv",
+        "skeleton-init-common",
+        "toolchain-external-bootlin",
+        "host-attr",
+        "host-autoconf",
+        "host-libtool",
+        "host-m4",
+        "host-automake",
+        "host-pkgconf",
+        "host-util-linux",
+        "host-libzlib",
+        "host-acl",
+        "host-gettext-tiny",
+        "libopenssl",
+        "libzlib",
+        "host-bison",
+        "host-flex",
+        "host-kmod"
+      ]
+    },
+    {
+      "ref": "host-pkgconf",
+      "dependsOn": [
+        "host-skeleton",
+        "host-tar",
+        "libxcrypt",
+        "skeleton-init-sysv",
+        "skeleton-init-common",
+        "toolchain-external-bootlin",
+        "host-attr",
+        "host-autoconf",
+        "host-libtool",
+        "host-m4",
+        "host-automake",
+        "host-pkgconf",
+        "host-util-linux",
+        "host-libzlib",
+        "host-acl",
+        "host-gettext-tiny",
+        "libopenssl",
+        "libzlib",
+        "host-bison",
+        "host-flex",
+        "host-kmod"
+      ]
+    },
+    {
+      "ref": "host-skeleton",
+      "dependsOn": [
+        "host-skeleton",
+        "host-tar",
+        "libxcrypt",
+        "skeleton-init-sysv",
+        "skeleton-init-common",
+        "toolchain-external-bootlin",
+        "host-attr",
+        "host-autoconf",
+        "host-libtool",
+        "host-m4",
+        "host-automake",
+        "host-pkgconf",
+        "host-util-linux",
+        "host-libzlib",
+        "host-acl",
+        "host-gettext-tiny",
+        "libopenssl",
+        "libzlib",
+        "host-bison",
+        "host-flex",
+        "host-kmod"
+      ]
+    },
+    {
+      "ref": "host-tar",
+      "dependsOn": [
+        "host-skeleton",
+        "host-tar",
+        "libxcrypt",
+        "skeleton-init-sysv",
+        "skeleton-init-common",
+        "toolchain-external-bootlin",
+        "host-attr",
+        "host-autoconf",
+        "host-libtool",
+        "host-m4",
+        "host-automake",
+        "host-pkgconf",
+        "host-util-linux",
+        "host-libzlib",
+        "host-acl",
+        "host-gettext-tiny",
+        "libopenssl",
+        "libzlib",
+        "host-bison",
+        "host-flex",
+        "host-kmod"
+      ]
+    },
+    {
+      "ref": "host-util-linux",
+      "dependsOn": [
+        "host-skeleton",
+        "host-tar",
+        "libxcrypt",
+        "skeleton-init-sysv",
+        "skeleton-init-common",
+        "toolchain-external-bootlin",
+        "host-attr",
+        "host-autoconf",
+        "host-libtool",
+        "host-m4",
+        "host-automake",
+        "host-pkgconf",
+        "host-util-linux",
+        "host-libzlib",
+        "host-acl",
+        "host-gettext-tiny",
+        "libopenssl",
+        "libzlib",
+        "host-bison",
+        "host-flex",
+        "host-kmod"
+      ]
+    },
+    {
+      "ref": "ifupdown-scripts",
+      "dependsOn": [
+        "host-skeleton",
+        "host-tar",
+        "libxcrypt",
+        "skeleton-init-sysv",
+        "skeleton-init-common",
+        "toolchain-external-bootlin",
+        "host-attr",
+        "host-autoconf",
+        "host-libtool",
+        "host-m4",
+        "host-automake",
+        "host-pkgconf",
+        "host-util-linux",
+        "host-libzlib",
+        "host-acl",
+        "host-gettext-tiny",
+        "libopenssl",
+        "libzlib",
+        "host-bison",
+        "host-flex",
+        "host-kmod"
+      ]
+    },
+    {
+      "ref": "initscripts",
+      "dependsOn": [
+        "host-skeleton",
+        "host-tar",
+        "libxcrypt",
+        "skeleton-init-sysv",
+        "skeleton-init-common",
+        "toolchain-external-bootlin",
+        "host-attr",
+        "host-autoconf",
+        "host-libtool",
+        "host-m4",
+        "host-automake",
+        "host-pkgconf",
+        "host-util-linux",
+        "host-libzlib",
+        "host-acl",
+        "host-gettext-tiny",
+        "libopenssl",
+        "libzlib",
+        "host-bison",
+        "host-flex",
+        "host-kmod"
+      ]
+    },
+    {
+      "ref": "libcurl",
+      "dependsOn": [
+        "host-skeleton",
+        "host-tar",
+        "libxcrypt",
+        "skeleton-init-sysv",
+        "skeleton-init-common",
+        "toolchain-external-bootlin",
+        "host-attr",
+        "host-autoconf",
+        "host-libtool",
+        "host-m4",
+        "host-automake",
+        "host-pkgconf",
+        "host-util-linux",
+        "host-libzlib",
+        "host-acl",
+        "host-gettext-tiny",
+        "libopenssl",
+        "libzlib",
+        "host-bison",
+        "host-flex",
+        "host-kmod"
+      ]
+    },
+    {
+      "ref": "libopenssl",
+      "dependsOn": [
+        "host-skeleton",
+        "host-tar",
+        "libxcrypt",
+        "skeleton-init-sysv",
+        "skeleton-init-common",
+        "toolchain-external-bootlin",
+        "host-attr",
+        "host-autoconf",
+        "host-libtool",
+        "host-m4",
+        "host-automake",
+        "host-pkgconf",
+        "host-util-linux",
+        "host-libzlib",
+        "host-acl",
+        "host-gettext-tiny",
+        "libopenssl",
+        "libzlib",
+        "host-bison",
+        "host-flex",
+        "host-kmod"
+      ]
+    },
+    {
+      "ref": "libxcrypt",
+      "dependsOn": [
+        "host-skeleton",
+        "host-tar",
+        "libxcrypt",
+        "skeleton-init-sysv",
+        "skeleton-init-common",
+        "toolchain-external-bootlin",
+        "host-attr",
+        "host-autoconf",
+        "host-libtool",
+        "host-m4",
+        "host-automake",
+        "host-pkgconf",
+        "host-util-linux",
+        "host-libzlib",
+        "host-acl",
+        "host-gettext-tiny",
+        "libopenssl",
+        "libzlib",
+        "host-bison",
+        "host-flex",
+        "host-kmod"
+      ]
+    },
+    {
+      "ref": "libzlib",
+      "dependsOn": [
+        "host-skeleton",
+        "host-tar",
+        "libxcrypt",
+        "skeleton-init-sysv",
+        "skeleton-init-common",
+        "toolchain-external-bootlin",
+        "host-attr",
+        "host-autoconf",
+        "host-libtool",
+        "host-m4",
+        "host-automake",
+        "host-pkgconf",
+        "host-util-linux",
+        "host-libzlib",
+        "host-acl",
+        "host-gettext-tiny",
+        "libopenssl",
+        "libzlib",
+        "host-bison",
+        "host-flex",
+        "host-kmod"
+      ]
+    },
+    {
+      "ref": "linux",
+      "dependsOn": [
+        "host-skeleton",
+        "host-tar",
+        "libxcrypt",
+        "skeleton-init-sysv",
+        "skeleton-init-common",
+        "toolchain-external-bootlin",
+        "host-attr",
+        "host-autoconf",
+        "host-libtool",
+        "host-m4",
+        "host-automake",
+        "host-pkgconf",
+        "host-util-linux",
+        "host-libzlib",
+        "host-acl",
+        "host-gettext-tiny",
+        "libopenssl",
+        "libzlib",
+        "host-bison",
+        "host-flex",
+        "host-kmod"
+      ]
+    },
+    {
+      "ref": "mosquitto",
+      "dependsOn": [
+        "host-skeleton",
+        "host-tar",
+        "libxcrypt",
+        "skeleton-init-sysv",
+        "skeleton-init-common",
+        "toolchain-external-bootlin",
+        "host-attr",
+        "host-autoconf",
+        "host-libtool",
+        "host-m4",
+        "host-automake",
+        "host-pkgconf",
+        "host-util-linux",
+        "host-libzlib",
+        "host-acl",
+        "host-gettext-tiny",
+        "libopenssl",
+        "libzlib",
+        "host-bison",
+        "host-flex",
+        "host-kmod"
+      ]
+    },
+    {
+      "ref": "skeleton-init-common",
+      "dependsOn": [
+        "host-skeleton",
+        "host-tar",
+        "libxcrypt",
+        "skeleton-init-sysv",
+        "skeleton-init-common",
+        "toolchain-external-bootlin",
+        "host-attr",
+        "host-autoconf",
+        "host-libtool",
+        "host-m4",
+        "host-automake",
+        "host-pkgconf",
+        "host-util-linux",
+        "host-libzlib",
+        "host-acl",
+        "host-gettext-tiny",
+        "libopenssl",
+        "libzlib",
+        "host-bison",
+        "host-flex",
+        "host-kmod"
+      ]
+    },
+    {
+      "ref": "skeleton-init-sysv",
+      "dependsOn": [
+        "host-skeleton",
+        "host-tar",
+        "libxcrypt",
+        "skeleton-init-sysv",
+        "skeleton-init-common",
+        "toolchain-external-bootlin",
+        "host-attr",
+        "host-autoconf",
+        "host-libtool",
+        "host-m4",
+        "host-automake",
+        "host-pkgconf",
+        "host-util-linux",
+        "host-libzlib",
+        "host-acl",
+        "host-gettext-tiny",
+        "libopenssl",
+        "libzlib",
+        "host-bison",
+        "host-flex",
+        "host-kmod"
+      ]
+    },
+    {
+      "ref": "toolchain-external-bootlin",
+      "dependsOn": [
+        "host-skeleton",
+        "host-tar",
+        "libxcrypt",
+        "skeleton-init-sysv",
+        "skeleton-init-common",
+        "toolchain-external-bootlin",
+        "host-attr",
+        "host-autoconf",
+        "host-libtool",
+        "host-m4",
+        "host-automake",
+        "host-pkgconf",
+        "host-util-linux",
+        "host-libzlib",
+        "host-acl",
+        "host-gettext-tiny",
+        "libopenssl",
+        "libzlib",
+        "host-bison",
+        "host-flex",
+        "host-kmod"
+      ]
+    },
+    {
+      "ref": "urandom-scripts",
+      "dependsOn": [
+        "host-skeleton",
+        "host-tar",
+        "libxcrypt",
+        "skeleton-init-sysv",
+        "skeleton-init-common",
+        "toolchain-external-bootlin",
+        "host-attr",
+        "host-autoconf",
+        "host-libtool",
+        "host-m4",
+        "host-automake",
+        "host-pkgconf",
+        "host-util-linux",
+        "host-libzlib",
+        "host-acl",
+        "host-gettext-tiny",
+        "libopenssl",
+        "libzlib",
+        "host-bison",
+        "host-flex",
+        "host-kmod"
+      ]
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "id": "CVE-2022-28391",
+      "analysis": {
+        "state": "in_triage",
+        "detail": "The CVE 'CVE-2022-28391' has been marked as ignored by Buildroot"
+      },
+      "affects": [
+        {
+          "ref": "busybox"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2023-42363",
+      "analysis": {
+        "state": "in_triage",
+        "detail": "The CVE 'CVE-2023-42363' has been marked as ignored by Buildroot"
+      },
+      "affects": [
+        {
+          "ref": "busybox"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2023-42364",
+      "analysis": {
+        "state": "in_triage",
+        "detail": "The CVE 'CVE-2023-42364' has been marked as ignored by Buildroot"
+      },
+      "affects": [
+        {
+          "ref": "busybox"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2023-42365",
+      "analysis": {
+        "state": "in_triage",
+        "detail": "The CVE 'CVE-2023-42365' has been marked as ignored by Buildroot"
+      },
+      "affects": [
+        {
+          "ref": "busybox"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2023-42366",
+      "analysis": {
+        "state": "in_triage",
+        "detail": "The CVE 'CVE-2023-42366' has been marked as ignored by Buildroot"
+      },
+      "affects": [
+        {
+          "ref": "busybox"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-32928",
+      "analysis": {
+        "state": "in_triage",
+        "detail": "The CVE 'CVE-2024-32928' has been marked as ignored by Buildroot"
+      },
+      "affects": [
+        {
+          "ref": "libcurl"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "component": {
+      "bom-ref": "buildroot",
+      "name": "buildroot",
+      "type": "firmware",
+      "version": "2025.02"
+    }
+  }
+}

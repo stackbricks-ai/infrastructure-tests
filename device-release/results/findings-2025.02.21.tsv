@@ -1,0 +1,1654 @@
+bison	CVE-2026-56389	High	build tool
+bison	CVE-2026-56390	Medium	build tool
+busybox	CVE-2024-58251	Low	patched
+busybox	CVE-2025-46394	Low	patched
+busybox	CVE-2025-60876	Medium	patched
+dropbear	CVE-2026-151151	High	open
+flex	CVE-2019-6293	Medium	build tool
+linux	CVE-2016-0774	Medium	open, no file named
+linux	CVE-2016-3695	Medium	open, no file named
+linux	CVE-2016-3699	High	open, no file named
+linux	CVE-2017-1000255	Medium	open, no file named
+linux	CVE-2017-1000377	Medium	open, no file named
+linux	CVE-2017-6264	High	open, no file named
+linux	CVE-2018-10840	Medium	open, no file named
+linux	CVE-2018-10876	Medium	open, no file named
+linux	CVE-2018-10882	Medium	open, no file named
+linux	CVE-2018-10902	High	open, no file named
+linux	CVE-2018-14625	High	open, no file named
+linux	CVE-2018-6559	Low	open, no file named
+linux	CVE-2019-14899	High	open, no file named
+linux	CVE-2019-3016	Medium	open, no file named
+linux	CVE-2019-3819	Medium	open, no file named
+linux	CVE-2019-3887	Medium	open, no file named
+linux	CVE-2020-10742	Medium	open, no file named
+linux	CVE-2020-16119	High	open, no file named
+linux	CVE-2020-1749	High	open, no file named
+linux	CVE-2020-8834	Medium	open, no file named
+linux	CVE-2021-20194	High	open, no file named
+linux	CVE-2021-20265	Medium	open, no file named
+linux	CVE-2021-3564	Medium	open, no file named
+linux	CVE-2021-3714	Medium	open, no file named
+linux	CVE-2021-3759	Medium	open, no file named
+linux	CVE-2021-3864	High	open, no file named
+linux	CVE-2021-4218	Medium	open, no file named
+linux	CVE-2022-0286	Medium	open, no file named
+linux	CVE-2022-0400	High	open, no file named
+linux	CVE-2022-1247	High	open, no file named
+linux	CVE-2022-2308	Medium	open, no file named
+linux	CVE-2022-2663	Medium	open, no file named
+linux	CVE-2022-3435	Medium	open, no file named
+linux	CVE-2022-3523	Medium	open, no file named
+linux	CVE-2022-3567	Medium	open, no file named
+linux	CVE-2022-3619	Medium	open, no file named
+linux	CVE-2022-3621	Medium	open, no file named
+linux	CVE-2022-3624	Low	open, no file named
+linux	CVE-2022-3629	Low	open, no file named
+linux	CVE-2022-3630	Medium	open, no file named
+linux	CVE-2022-3633	Low	open, no file named
+linux	CVE-2022-3636	High	open, no file named
+linux	CVE-2022-36402	Medium	open, no file named
+linux	CVE-2022-3646	Medium	open, no file named
+linux	CVE-2022-38096	Medium	open, no file named
+linux	CVE-2022-42895	Medium	open, no file named
+linux	CVE-2022-4382	Medium	open, no file named
+linux	CVE-2022-4543	Medium	open, no file named
+linux	CVE-2023-1073	Medium	open, no file named
+linux	CVE-2023-1074	Medium	open, no file named
+linux	CVE-2023-1075	Low	open, no file named
+linux	CVE-2023-1076	Medium	open, no file named
+linux	CVE-2023-2898	Medium	open, no file named
+linux	CVE-2023-3397	Medium	open, no file named
+linux	CVE-2023-3640	High	open, no file named
+linux	CVE-2023-3772	Medium	open, no file named
+linux	CVE-2023-3773	Medium	open, no file named
+linux	CVE-2023-39179	High	open, no file named
+linux	CVE-2023-39180	High	open, no file named
+linux	CVE-2023-4155	Medium	open, no file named
+linux	CVE-2023-52904	Medium	not compiled
+linux	CVE-2023-6176	Medium	open, no file named
+linux	CVE-2023-6238	Medium	open, no file named
+linux	CVE-2023-6240	Medium	open, no file named
+linux	CVE-2023-6535	High	open, no file named
+linux	CVE-2023-6610	High	open, no file named
+linux	CVE-2023-6679	Medium	open, no file named
+linux	CVE-2024-52560	Medium	not compiled
+linux	CVE-2024-57995	High	not compiled
+linux	CVE-2024-58015	High	not compiled
+linux	CVE-2024-58074	Medium	not compiled
+linux	CVE-2024-58093	High	open
+linux	CVE-2024-58094	Medium	not compiled
+linux	CVE-2024-58095	Medium	not compiled
+linux	CVE-2024-58096	Medium	not compiled
+linux	CVE-2024-58097	Medium	not compiled
+linux	CVE-2025-21709	Medium	open
+linux	CVE-2025-21751	High	not compiled
+linux	CVE-2025-21752	Medium	not compiled
+linux	CVE-2025-21807	Medium	open
+linux	CVE-2025-21833	Medium	not compiled
+linux	CVE-2025-21949	Medium	not compiled
+linux	CVE-2025-22104	High	not compiled
+linux	CVE-2025-22107	High	not compiled
+linux	CVE-2025-22108	Medium	not compiled
+linux	CVE-2025-22109	Medium	open
+linux	CVE-2025-22111	Medium	open
+linux	CVE-2025-22116	Medium	not compiled
+linux	CVE-2025-22117	Medium	not compiled
+linux	CVE-2025-22121	High	open
+linux	CVE-2025-22127	Medium	not compiled
+linux	CVE-2025-23129	Medium	not compiled
+linux	CVE-2025-23131	Medium	not compiled
+linux	CVE-2025-23132	Medium	not compiled
+linux	CVE-2025-23135	Medium	not compiled
+linux	CVE-2025-23137	Medium	not compiled
+linux	CVE-2025-37743	Medium	not compiled
+linux	CVE-2025-37746	Medium	not compiled
+linux	CVE-2025-37803	High	not compiled
+linux	CVE-2025-37860	Medium	not compiled
+linux	CVE-2025-37880	Medium	not compiled
+linux	CVE-2025-37906	Medium	not compiled
+linux	CVE-2025-38029	Medium	not compiled
+linux	CVE-2025-38036	Medium	not compiled
+linux	CVE-2025-38041	Medium	not compiled
+linux	CVE-2025-38042	Medium	not compiled
+linux	CVE-2025-38064	Medium	not compiled
+linux	CVE-2025-38132	Medium	not compiled
+linux	CVE-2025-38137	High	not compiled
+linux	CVE-2025-38140	Medium	not compiled
+linux	CVE-2025-38187	High	not compiled
+linux	CVE-2025-38199	Medium	not compiled
+linux	CVE-2025-38203	Medium	not compiled
+linux	CVE-2025-38204	High	not compiled
+linux	CVE-2025-38205	Medium	not compiled
+linux	CVE-2025-38206	High	not compiled
+linux	CVE-2025-38207	Medium	open
+linux	CVE-2025-38234	Medium	open
+linux	CVE-2025-38237	Medium	not compiled
+linux	CVE-2025-38248	High	not compiled
+linux	CVE-2025-38261	Medium	not compiled
+linux	CVE-2025-38284	Medium	not compiled
+linux	CVE-2025-38311	Medium	not compiled
+linux	CVE-2025-38359	Medium	not compiled
+linux	CVE-2025-38421	High	not compiled
+linux	CVE-2025-38426	Medium	not compiled
+linux	CVE-2025-38584	High	open
+linux	CVE-2025-38591	Medium	open
+linux	CVE-2025-38597	Medium	not compiled
+linux	CVE-2025-38605	Medium	not compiled
+linux	CVE-2025-38621	Medium	not compiled
+linux	CVE-2025-38627	High	not compiled
+linux	CVE-2025-38636	High	not compiled
+linux	CVE-2025-38656	High	not compiled
+linux	CVE-2025-39677	Medium	open
+linux	CVE-2025-39745	Medium	not compiled
+linux	CVE-2025-39762	Medium	not compiled
+linux	CVE-2025-39764	Medium	not compiled
+linux	CVE-2025-39775	Medium	open
+linux	CVE-2025-39789	Medium	not compiled
+linux	CVE-2025-39822	Medium	open
+linux	CVE-2025-39830	Medium	not compiled
+linux	CVE-2025-39833	Medium	not compiled
+linux	CVE-2025-39834	Medium	not compiled
+linux	CVE-2025-39859	High	not compiled
+linux	CVE-2025-39862	High	not compiled
+linux	CVE-2025-39905	High	not compiled
+linux	CVE-2025-39910	Medium	open
+linux	CVE-2025-39925	Medium	not compiled
+linux	CVE-2025-39933	Medium	not compiled
+linux	CVE-2025-39958	High	not compiled
+linux	CVE-2025-40005	Medium	not compiled
+linux	CVE-2025-40025	High	not compiled
+linux	CVE-2025-40146	Unknown	open
+linux	CVE-2025-40217	Unknown	open
+linux	CVE-2025-40247	Unknown	not compiled
+linux	CVE-2025-40325	Medium	not compiled
+linux	CVE-2025-4598	Medium	open, no file named
+linux	CVE-2025-68304	High	not compiled
+linux	CVE-2025-68351	Medium	not compiled
+linux	CVE-2025-68751	Unknown	not compiled
+linux	CVE-2025-71074	Medium	not compiled
+linux	CVE-2025-71117	Medium	open
+linux	CVE-2025-71141	Medium	not compiled
+linux	CVE-2025-71152	High	open
+linux	CVE-2025-71161	Medium	not compiled
+linux	CVE-2025-71202	Medium	open
+linux	CVE-2025-71221	High	not compiled
+linux	CVE-2025-71227	Medium	not compiled
+linux	CVE-2025-71285	Medium	not compiled
+linux	CVE-2025-71289	Medium	not compiled
+linux	CVE-2025-71302	Medium	not compiled
+linux	CVE-2025-71313	Medium	not compiled
+linux	CVE-2025-71315	Medium	not compiled
+linux	CVE-2026-100007	Unknown	not compiled
+linux	CVE-2026-100053	High	not compiled
+linux	CVE-2026-100072	High	not compiled
+linux	CVE-2026-100074	Medium	not compiled
+linux	CVE-2026-100076	Medium	not compiled
+linux	CVE-2026-100077	Medium	not compiled
+linux	CVE-2026-100085	Unknown	not compiled
+linux	CVE-2026-138833	Unknown	open
+linux	CVE-2026-138849	High	not compiled
+linux	CVE-2026-138885	High	not compiled
+linux	CVE-2026-138922	Unknown	not compiled
+linux	CVE-2026-138944	Unknown	not compiled
+linux	CVE-2026-139055	Unknown	open
+linux	CVE-2026-139078	Unknown	not compiled
+linux	CVE-2026-139079	Unknown	not compiled
+linux	CVE-2026-139080	High	not compiled
+linux	CVE-2026-139082	High	not compiled
+linux	CVE-2026-139085	High	not compiled
+linux	CVE-2026-139103	High	not compiled
+linux	CVE-2026-139104	Unknown	not compiled
+linux	CVE-2026-139105	Unknown	open
+linux	CVE-2026-139120	Critical	open
+linux	CVE-2026-139126	High	open
+linux	CVE-2026-139138	Unknown	not compiled
+linux	CVE-2026-139139	Unknown	open
+linux	CVE-2026-139143	Unknown	not compiled
+linux	CVE-2026-139161	Unknown	not compiled
+linux	CVE-2026-139165	Unknown	not compiled
+linux	CVE-2026-139188	Unknown	open
+linux	CVE-2026-139192	Unknown	not compiled
+linux	CVE-2026-139193	Unknown	not compiled
+linux	CVE-2026-139198	High	not compiled
+linux	CVE-2026-139204	Unknown	open
+linux	CVE-2026-139226	Unknown	not compiled
+linux	CVE-2026-139233	Unknown	not compiled
+linux	CVE-2026-139234	Unknown	not compiled
+linux	CVE-2026-139235	Unknown	not compiled
+linux	CVE-2026-139237	Unknown	not compiled
+linux	CVE-2026-139239	Unknown	not compiled
+linux	CVE-2026-139255	Unknown	open
+linux	CVE-2026-139267	Unknown	not compiled
+linux	CVE-2026-139270	Unknown	not compiled
+linux	CVE-2026-139273	High	not compiled
+linux	CVE-2026-139286	Unknown	not compiled
+linux	CVE-2026-139290	Unknown	open
+linux	CVE-2026-139291	Unknown	not compiled
+linux	CVE-2026-139292	Unknown	not compiled
+linux	CVE-2026-139293	High	not compiled
+linux	CVE-2026-139296	Unknown	open
+linux	CVE-2026-139297	Unknown	not compiled
+linux	CVE-2026-139299	Unknown	not compiled
+linux	CVE-2026-139301	Unknown	not compiled
+linux	CVE-2026-139303	Unknown	not compiled
+linux	CVE-2026-139304	Unknown	open
+linux	CVE-2026-139305	Unknown	open
+linux	CVE-2026-139306	Unknown	open
+linux	CVE-2026-139310	Unknown	not compiled
+linux	CVE-2026-139311	Unknown	not compiled
+linux	CVE-2026-139321	Unknown	not compiled
+linux	CVE-2026-139323	Unknown	not compiled
+linux	CVE-2026-139325	Unknown	open
+linux	CVE-2026-139326	High	not compiled
+linux	CVE-2026-139347	Unknown	not compiled
+linux	CVE-2026-139353	Unknown	not compiled
+linux	CVE-2026-139364	Unknown	not compiled
+linux	CVE-2026-139402	Unknown	not compiled
+linux	CVE-2026-139403	Unknown	not compiled
+linux	CVE-2026-139423	Unknown	not compiled
+linux	CVE-2026-139433	Unknown	not compiled
+linux	CVE-2026-139448	Unknown	not compiled
+linux	CVE-2026-139449	Unknown	not compiled
+linux	CVE-2026-139451	Unknown	not compiled
+linux	CVE-2026-139452	Unknown	not compiled
+linux	CVE-2026-139453	Unknown	not compiled
+linux	CVE-2026-139454	Unknown	not compiled
+linux	CVE-2026-139455	Unknown	not compiled
+linux	CVE-2026-139460	Unknown	not compiled
+linux	CVE-2026-139461	Unknown	open
+linux	CVE-2026-139481	Unknown	not compiled
+linux	CVE-2026-139482	Unknown	not compiled
+linux	CVE-2026-139519	Unknown	not compiled
+linux	CVE-2026-139527	Unknown	not compiled
+linux	CVE-2026-139538	Unknown	not compiled
+linux	CVE-2026-139543	Unknown	not compiled
+linux	CVE-2026-139550	Unknown	not compiled
+linux	CVE-2026-139555	Unknown	not compiled
+linux	CVE-2026-139556	Unknown	not compiled
+linux	CVE-2026-139564	Unknown	not compiled
+linux	CVE-2026-139565	Unknown	not compiled
+linux	CVE-2026-139566	Unknown	not compiled
+linux	CVE-2026-139593	Unknown	not compiled
+linux	CVE-2026-139597	Unknown	not compiled
+linux	CVE-2026-139606	Unknown	open
+linux	CVE-2026-139607	Unknown	not compiled
+linux	CVE-2026-139615	Unknown	not compiled
+linux	CVE-2026-139618	Unknown	not compiled
+linux	CVE-2026-139620	Unknown	not compiled
+linux	CVE-2026-139621	Unknown	not compiled
+linux	CVE-2026-139622	Unknown	not compiled
+linux	CVE-2026-139623	High	not compiled
+linux	CVE-2026-139629	Unknown	not compiled
+linux	CVE-2026-139635	Unknown	open
+linux	CVE-2026-139636	Unknown	not compiled
+linux	CVE-2026-139637	High	not compiled
+linux	CVE-2026-139647	Unknown	not compiled
+linux	CVE-2026-139653	Unknown	not compiled
+linux	CVE-2026-139657	High	open
+linux	CVE-2026-139669	Unknown	not compiled
+linux	CVE-2026-139676	Unknown	not compiled
+linux	CVE-2026-139706	High	not compiled
+linux	CVE-2026-139708	Unknown	not compiled
+linux	CVE-2026-139709	Unknown	open
+linux	CVE-2026-139738	High	not compiled
+linux	CVE-2026-139749	Unknown	not compiled
+linux	CVE-2026-139762	Unknown	not compiled
+linux	CVE-2026-139795	Unknown	not compiled
+linux	CVE-2026-142794	Unknown	not compiled
+linux	CVE-2026-142814	Unknown	not compiled
+linux	CVE-2026-142815	Unknown	not compiled
+linux	CVE-2026-142898	Unknown	not compiled
+linux	CVE-2026-142917	Unknown	not compiled
+linux	CVE-2026-142921	Unknown	not compiled
+linux	CVE-2026-142922	Unknown	not compiled
+linux	CVE-2026-142927	Unknown	not compiled
+linux	CVE-2026-142928	Unknown	not compiled
+linux	CVE-2026-142930	High	not compiled
+linux	CVE-2026-142933	Unknown	not compiled
+linux	CVE-2026-142947	Unknown	not compiled
+linux	CVE-2026-142949	Unknown	open
+linux	CVE-2026-142950	Unknown	not compiled
+linux	CVE-2026-142951	Unknown	not compiled
+linux	CVE-2026-142952	Unknown	not compiled
+linux	CVE-2026-142954	Unknown	open
+linux	CVE-2026-142955	Unknown	open
+linux	CVE-2026-142956	Unknown	not compiled
+linux	CVE-2026-142957	High	not compiled
+linux	CVE-2026-142958	Unknown	not compiled
+linux	CVE-2026-142959	Unknown	not compiled
+linux	CVE-2026-142960	Unknown	not compiled
+linux	CVE-2026-142961	High	not compiled
+linux	CVE-2026-142962	Unknown	not compiled
+linux	CVE-2026-142963	Unknown	not compiled
+linux	CVE-2026-142964	Unknown	not compiled
+linux	CVE-2026-142965	Unknown	not compiled
+linux	CVE-2026-142966	Unknown	not compiled
+linux	CVE-2026-142967	High	not compiled
+linux	CVE-2026-142968	Unknown	not compiled
+linux	CVE-2026-142969	Unknown	not compiled
+linux	CVE-2026-142970	Unknown	not compiled
+linux	CVE-2026-142971	Unknown	not compiled
+linux	CVE-2026-142972	Unknown	not compiled
+linux	CVE-2026-142973	Unknown	not compiled
+linux	CVE-2026-142974	Unknown	not compiled
+linux	CVE-2026-142975	Unknown	not compiled
+linux	CVE-2026-142976	Unknown	not compiled
+linux	CVE-2026-142977	Unknown	not compiled
+linux	CVE-2026-142978	Unknown	not compiled
+linux	CVE-2026-142979	Unknown	not compiled
+linux	CVE-2026-142980	Unknown	not compiled
+linux	CVE-2026-142981	Unknown	not compiled
+linux	CVE-2026-142982	Unknown	not compiled
+linux	CVE-2026-142983	Unknown	not compiled
+linux	CVE-2026-142984	Unknown	not compiled
+linux	CVE-2026-142985	Unknown	not compiled
+linux	CVE-2026-142986	Unknown	not compiled
+linux	CVE-2026-142987	Unknown	not compiled
+linux	CVE-2026-142988	Unknown	not compiled
+linux	CVE-2026-142989	Unknown	not compiled
+linux	CVE-2026-142990	Unknown	not compiled
+linux	CVE-2026-142991	Unknown	not compiled
+linux	CVE-2026-142992	High	not compiled
+linux	CVE-2026-142993	Unknown	not compiled
+linux	CVE-2026-142995	Unknown	not compiled
+linux	CVE-2026-142996	Unknown	not compiled
+linux	CVE-2026-142999	Unknown	open
+linux	CVE-2026-143000	Unknown	not compiled
+linux	CVE-2026-143002	High	not compiled
+linux	CVE-2026-143003	Unknown	not compiled
+linux	CVE-2026-143005	Unknown	not compiled
+linux	CVE-2026-143006	Unknown	not compiled
+linux	CVE-2026-143007	Unknown	not compiled
+linux	CVE-2026-143009	High	open
+linux	CVE-2026-143010	Unknown	not compiled
+linux	CVE-2026-143011	Unknown	not compiled
+linux	CVE-2026-143012	Unknown	not compiled
+linux	CVE-2026-143013	High	not compiled
+linux	CVE-2026-143014	Unknown	not compiled
+linux	CVE-2026-143015	Unknown	not compiled
+linux	CVE-2026-143016	Unknown	not compiled
+linux	CVE-2026-143017	Unknown	not compiled
+linux	CVE-2026-143018	Unknown	not compiled
+linux	CVE-2026-143019	Unknown	not compiled
+linux	CVE-2026-143020	Unknown	not compiled
+linux	CVE-2026-143021	Unknown	not compiled
+linux	CVE-2026-143022	Unknown	not compiled
+linux	CVE-2026-143023	High	not compiled
+linux	CVE-2026-143024	Unknown	not compiled
+linux	CVE-2026-143026	Unknown	not compiled
+linux	CVE-2026-143027	Unknown	not compiled
+linux	CVE-2026-143028	Unknown	not compiled
+linux	CVE-2026-143029	Unknown	not compiled
+linux	CVE-2026-143030	High	not compiled
+linux	CVE-2026-143031	Unknown	not compiled
+linux	CVE-2026-143032	Unknown	not compiled
+linux	CVE-2026-143035	Unknown	not compiled
+linux	CVE-2026-143036	Unknown	not compiled
+linux	CVE-2026-143038	Unknown	not compiled
+linux	CVE-2026-143040	Unknown	not compiled
+linux	CVE-2026-143041	High	not compiled
+linux	CVE-2026-143042	High	not compiled
+linux	CVE-2026-143043	Unknown	not compiled
+linux	CVE-2026-143044	High	not compiled
+linux	CVE-2026-143045	Unknown	not compiled
+linux	CVE-2026-143046	High	not compiled
+linux	CVE-2026-143047	High	not compiled
+linux	CVE-2026-143049	Unknown	not compiled
+linux	CVE-2026-143050	High	not compiled
+linux	CVE-2026-143051	Unknown	not compiled
+linux	CVE-2026-143052	Unknown	not compiled
+linux	CVE-2026-143053	Unknown	not compiled
+linux	CVE-2026-143054	Unknown	not compiled
+linux	CVE-2026-143055	Unknown	not compiled
+linux	CVE-2026-143056	Unknown	not compiled
+linux	CVE-2026-143058	Unknown	not compiled
+linux	CVE-2026-143060	High	not compiled
+linux	CVE-2026-143061	Unknown	not compiled
+linux	CVE-2026-143062	Unknown	not compiled
+linux	CVE-2026-143063	High	not compiled
+linux	CVE-2026-143064	Unknown	not compiled
+linux	CVE-2026-143065	Unknown	not compiled
+linux	CVE-2026-143066	Unknown	not compiled
+linux	CVE-2026-143067	Unknown	not compiled
+linux	CVE-2026-143068	High	not compiled
+linux	CVE-2026-143069	High	not compiled
+linux	CVE-2026-143070	Unknown	not compiled
+linux	CVE-2026-143071	Unknown	not compiled
+linux	CVE-2026-143073	Unknown	not compiled
+linux	CVE-2026-143074	Unknown	not compiled
+linux	CVE-2026-143075	Unknown	not compiled
+linux	CVE-2026-143076	High	not compiled
+linux	CVE-2026-143081	Unknown	not compiled
+linux	CVE-2026-143082	Unknown	not compiled
+linux	CVE-2026-143083	High	not compiled
+linux	CVE-2026-143084	Unknown	not compiled
+linux	CVE-2026-143085	High	not compiled
+linux	CVE-2026-143086	Unknown	open
+linux	CVE-2026-143087	Unknown	open
+linux	CVE-2026-143088	Unknown	not compiled
+linux	CVE-2026-143089	High	not compiled
+linux	CVE-2026-143090	High	not compiled
+linux	CVE-2026-143091	High	not compiled
+linux	CVE-2026-143092	Unknown	not compiled
+linux	CVE-2026-143093	High	not compiled
+linux	CVE-2026-143094	Unknown	not compiled
+linux	CVE-2026-143095	Unknown	not compiled
+linux	CVE-2026-143097	Unknown	not compiled
+linux	CVE-2026-143098	Unknown	not compiled
+linux	CVE-2026-143099	Unknown	not compiled
+linux	CVE-2026-143100	Unknown	open
+linux	CVE-2026-143106	Unknown	open
+linux	CVE-2026-143107	Unknown	open
+linux	CVE-2026-143108	High	not compiled
+linux	CVE-2026-143109	Unknown	open
+linux	CVE-2026-143112	Unknown	not compiled
+linux	CVE-2026-143113	High	not compiled
+linux	CVE-2026-143117	Unknown	not compiled
+linux	CVE-2026-143118	Unknown	not compiled
+linux	CVE-2026-143119	Unknown	not compiled
+linux	CVE-2026-143120	Unknown	not compiled
+linux	CVE-2026-143122	Unknown	not compiled
+linux	CVE-2026-143123	Unknown	not compiled
+linux	CVE-2026-143127	Unknown	not compiled
+linux	CVE-2026-143128	Unknown	open
+linux	CVE-2026-143129	Unknown	not compiled
+linux	CVE-2026-143130	Unknown	not compiled
+linux	CVE-2026-143131	Unknown	not compiled
+linux	CVE-2026-143134	Unknown	not compiled
+linux	CVE-2026-143135	Unknown	not compiled
+linux	CVE-2026-143136	High	open
+linux	CVE-2026-143137	Unknown	open
+linux	CVE-2026-143138	High	open
+linux	CVE-2026-143140	Unknown	not compiled
+linux	CVE-2026-143141	Unknown	not compiled
+linux	CVE-2026-143142	High	not compiled
+linux	CVE-2026-143143	Unknown	not compiled
+linux	CVE-2026-143144	Unknown	open
+linux	CVE-2026-143145	Unknown	open
+linux	CVE-2026-143146	Unknown	open
+linux	CVE-2026-143147	High	open
+linux	CVE-2026-143148	High	not compiled
+linux	CVE-2026-143149	Unknown	not compiled
+linux	CVE-2026-143150	High	open
+linux	CVE-2026-143151	High	open
+linux	CVE-2026-143152	Critical	open
+linux	CVE-2026-143153	Unknown	open
+linux	CVE-2026-143154	Unknown	not compiled
+linux	CVE-2026-143155	Unknown	not compiled
+linux	CVE-2026-143156	Critical	not compiled
+linux	CVE-2026-143158	High	not compiled
+linux	CVE-2026-143159	High	not compiled
+linux	CVE-2026-143160	High	not compiled
+linux	CVE-2026-143161	High	not compiled
+linux	CVE-2026-143162	Unknown	not compiled
+linux	CVE-2026-143163	Unknown	not compiled
+linux	CVE-2026-143164	Unknown	not compiled
+linux	CVE-2026-143165	High	open
+linux	CVE-2026-143166	Unknown	not compiled
+linux	CVE-2026-143168	Unknown	open
+linux	CVE-2026-143169	Unknown	open
+linux	CVE-2026-143170	Unknown	open
+linux	CVE-2026-143171	Unknown	not compiled
+linux	CVE-2026-143172	Unknown	open
+linux	CVE-2026-143173	High	open
+linux	CVE-2026-143174	Unknown	open
+linux	CVE-2026-143175	Unknown	open
+linux	CVE-2026-143176	Unknown	open
+linux	CVE-2026-143178	Unknown	not compiled
+linux	CVE-2026-143179	Unknown	not compiled
+linux	CVE-2026-143180	Unknown	not compiled
+linux	CVE-2026-143181	Unknown	not compiled
+linux	CVE-2026-143182	Unknown	not compiled
+linux	CVE-2026-143183	Unknown	open
+linux	CVE-2026-143184	Unknown	not compiled
+linux	CVE-2026-143185	Unknown	not compiled
+linux	CVE-2026-143186	Unknown	open
+linux	CVE-2026-143187	Unknown	not compiled
+linux	CVE-2026-143188	High	open
+linux	CVE-2026-143189	Unknown	not compiled
+linux	CVE-2026-143190	Unknown	not compiled
+linux	CVE-2026-143191	Unknown	open
+linux	CVE-2026-143194	Unknown	not compiled
+linux	CVE-2026-143195	Unknown	open
+linux	CVE-2026-143197	Unknown	not compiled
+linux	CVE-2026-143198	High	not compiled
+linux	CVE-2026-143199	Unknown	open
+linux	CVE-2026-143201	High	open
+linux	CVE-2026-143202	Unknown	open
+linux	CVE-2026-143203	High	open
+linux	CVE-2026-143204	High	open
+linux	CVE-2026-143205	High	not compiled
+linux	CVE-2026-143206	Unknown	not compiled
+linux	CVE-2026-143207	Unknown	not compiled
+linux	CVE-2026-143208	Unknown	not compiled
+linux	CVE-2026-143210	High	open
+linux	CVE-2026-143211	Critical	not compiled
+linux	CVE-2026-143212	Unknown	not compiled
+linux	CVE-2026-143213	Unknown	not compiled
+linux	CVE-2026-143214	Unknown	not compiled
+linux	CVE-2026-143215	Unknown	open
+linux	CVE-2026-143216	High	not compiled
+linux	CVE-2026-143217	Unknown	not compiled
+linux	CVE-2026-143218	High	open
+linux	CVE-2026-143219	High	open
+linux	CVE-2026-143220	Unknown	not compiled
+linux	CVE-2026-143221	Unknown	not compiled
+linux	CVE-2026-143222	High	open
+linux	CVE-2026-143223	High	open
+linux	CVE-2026-143225	Unknown	open
+linux	CVE-2026-143227	Unknown	not compiled
+linux	CVE-2026-143228	High	not compiled
+linux	CVE-2026-143230	High	not compiled
+linux	CVE-2026-143231	High	not compiled
+linux	CVE-2026-143232	Unknown	not compiled
+linux	CVE-2026-143233	Unknown	open
+linux	CVE-2026-143234	High	open
+linux	CVE-2026-143235	Unknown	not compiled
+linux	CVE-2026-143238	Unknown	not compiled
+linux	CVE-2026-143239	Unknown	not compiled
+linux	CVE-2026-143240	High	open
+linux	CVE-2026-143241	Unknown	not compiled
+linux	CVE-2026-143242	Unknown	not compiled
+linux	CVE-2026-143243	Unknown	not compiled
+linux	CVE-2026-143244	Unknown	not compiled
+linux	CVE-2026-143245	Unknown	not compiled
+linux	CVE-2026-143246	Unknown	not compiled
+linux	CVE-2026-143248	High	not compiled
+linux	CVE-2026-143250	Unknown	not compiled
+linux	CVE-2026-143251	Unknown	not compiled
+linux	CVE-2026-143252	Unknown	not compiled
+linux	CVE-2026-143253	High	open
+linux	CVE-2026-143254	High	open
+linux	CVE-2026-143255	Unknown	open
+linux	CVE-2026-143256	Unknown	not compiled
+linux	CVE-2026-143257	Unknown	not compiled
+linux	CVE-2026-143258	High	not compiled
+linux	CVE-2026-143259	Unknown	open
+linux	CVE-2026-143261	Unknown	open
+linux	CVE-2026-143262	High	open
+linux	CVE-2026-143263	Unknown	not compiled
+linux	CVE-2026-143264	Unknown	not compiled
+linux	CVE-2026-143265	Unknown	not compiled
+linux	CVE-2026-143266	Unknown	not compiled
+linux	CVE-2026-143267	Unknown	not compiled
+linux	CVE-2026-143268	Unknown	not compiled
+linux	CVE-2026-143269	Unknown	open
+linux	CVE-2026-143270	High	not compiled
+linux	CVE-2026-143271	Unknown	not compiled
+linux	CVE-2026-143272	High	not compiled
+linux	CVE-2026-143273	High	open
+linux	CVE-2026-143274	Unknown	not compiled
+linux	CVE-2026-143275	Unknown	not compiled
+linux	CVE-2026-143276	Unknown	open
+linux	CVE-2026-143277	Unknown	open
+linux	CVE-2026-143278	Unknown	open
+linux	CVE-2026-143279	Unknown	not compiled
+linux	CVE-2026-143281	Unknown	not compiled
+linux	CVE-2026-143282	Unknown	not compiled
+linux	CVE-2026-143283	Unknown	not compiled
+linux	CVE-2026-143284	High	not compiled
+linux	CVE-2026-143285	High	not compiled
+linux	CVE-2026-143286	Unknown	not compiled
+linux	CVE-2026-143287	Unknown	not compiled
+linux	CVE-2026-143288	Unknown	not compiled
+linux	CVE-2026-143289	High	open
+linux	CVE-2026-143290	Unknown	not compiled
+linux	CVE-2026-143291	Unknown	not compiled
+linux	CVE-2026-143292	High	open
+linux	CVE-2026-143293	Unknown	not compiled
+linux	CVE-2026-143296	High	not compiled
+linux	CVE-2026-143297	Unknown	open
+linux	CVE-2026-143299	Unknown	not compiled
+linux	CVE-2026-143300	Unknown	not compiled
+linux	CVE-2026-143302	Unknown	not compiled
+linux	CVE-2026-143303	Unknown	not compiled
+linux	CVE-2026-143307	Unknown	not compiled
+linux	CVE-2026-143308	Unknown	not compiled
+linux	CVE-2026-143309	Unknown	not compiled
+linux	CVE-2026-143310	Unknown	not compiled
+linux	CVE-2026-143311	Unknown	not compiled
+linux	CVE-2026-143312	Unknown	not compiled
+linux	CVE-2026-143313	Unknown	not compiled
+linux	CVE-2026-143314	Unknown	not compiled
+linux	CVE-2026-143315	Unknown	not compiled
+linux	CVE-2026-143316	Unknown	not compiled
+linux	CVE-2026-143317	Unknown	not compiled
+linux	CVE-2026-143318	Unknown	not compiled
+linux	CVE-2026-143319	Unknown	not compiled
+linux	CVE-2026-143322	Unknown	not compiled
+linux	CVE-2026-143323	Unknown	not compiled
+linux	CVE-2026-143324	Unknown	not compiled
+linux	CVE-2026-143325	Unknown	not compiled
+linux	CVE-2026-143326	Unknown	not compiled
+linux	CVE-2026-143327	Unknown	not compiled
+linux	CVE-2026-143328	Unknown	not compiled
+linux	CVE-2026-143329	Unknown	not compiled
+linux	CVE-2026-143330	Unknown	not compiled
+linux	CVE-2026-143331	Unknown	not compiled
+linux	CVE-2026-143332	Unknown	not compiled
+linux	CVE-2026-143334	Unknown	not compiled
+linux	CVE-2026-143335	Unknown	not compiled
+linux	CVE-2026-143336	Unknown	not compiled
+linux	CVE-2026-143339	Unknown	not compiled
+linux	CVE-2026-143340	Unknown	not compiled
+linux	CVE-2026-143341	Unknown	not compiled
+linux	CVE-2026-143342	Unknown	not compiled
+linux	CVE-2026-143343	Unknown	not compiled
+linux	CVE-2026-143344	Unknown	not compiled
+linux	CVE-2026-143345	Unknown	not compiled
+linux	CVE-2026-143346	Unknown	not compiled
+linux	CVE-2026-143347	Unknown	open
+linux	CVE-2026-143348	Unknown	open
+linux	CVE-2026-143349	Unknown	not compiled
+linux	CVE-2026-143350	Unknown	not compiled
+linux	CVE-2026-143351	Unknown	open
+linux	CVE-2026-143352	Unknown	open
+linux	CVE-2026-143353	Unknown	open
+linux	CVE-2026-143354	Unknown	not compiled
+linux	CVE-2026-143355	Unknown	not compiled
+linux	CVE-2026-143356	Unknown	open
+linux	CVE-2026-143357	Unknown	open
+linux	CVE-2026-143358	Unknown	not compiled
+linux	CVE-2026-143359	Unknown	open
+linux	CVE-2026-143360	Unknown	open
+linux	CVE-2026-143361	Unknown	not compiled
+linux	CVE-2026-143362	Unknown	not compiled
+linux	CVE-2026-143363	Unknown	not compiled
+linux	CVE-2026-143364	Unknown	not compiled
+linux	CVE-2026-143365	Unknown	not compiled
+linux	CVE-2026-143366	Unknown	not compiled
+linux	CVE-2026-143368	Unknown	open
+linux	CVE-2026-143370	Unknown	open
+linux	CVE-2026-143371	Unknown	not compiled
+linux	CVE-2026-143372	Unknown	not compiled
+linux	CVE-2026-143373	Unknown	not compiled
+linux	CVE-2026-143374	Unknown	open
+linux	CVE-2026-143375	Unknown	open
+linux	CVE-2026-143376	Unknown	not compiled
+linux	CVE-2026-143377	Unknown	open
+linux	CVE-2026-143378	Unknown	not compiled
+linux	CVE-2026-143379	Unknown	not compiled
+linux	CVE-2026-143382	Unknown	not compiled
+linux	CVE-2026-143385	Unknown	not compiled
+linux	CVE-2026-143387	Unknown	not compiled
+linux	CVE-2026-143394	Unknown	not compiled
+linux	CVE-2026-143395	Unknown	not compiled
+linux	CVE-2026-143396	Unknown	not compiled
+linux	CVE-2026-143397	Unknown	not compiled
+linux	CVE-2026-143398	Unknown	open
+linux	CVE-2026-143399	Unknown	not compiled
+linux	CVE-2026-143400	Unknown	not compiled
+linux	CVE-2026-143466	High	open
+linux	CVE-2026-143470	Unknown	not compiled
+linux	CVE-2026-143471	High	not compiled
+linux	CVE-2026-143472	Unknown	not compiled
+linux	CVE-2026-143473	Unknown	not compiled
+linux	CVE-2026-143474	Unknown	not compiled
+linux	CVE-2026-143477	High	open
+linux	CVE-2026-143478	Unknown	not compiled
+linux	CVE-2026-143479	Unknown	not compiled
+linux	CVE-2026-143480	High	not compiled
+linux	CVE-2026-143481	Unknown	not compiled
+linux	CVE-2026-143483	High	open
+linux	CVE-2026-143484	Unknown	not compiled
+linux	CVE-2026-143485	Unknown	not compiled
+linux	CVE-2026-143486	Unknown	not compiled
+linux	CVE-2026-143487	Unknown	not compiled
+linux	CVE-2026-143488	Unknown	not compiled
+linux	CVE-2026-143489	High	not compiled
+linux	CVE-2026-143490	Unknown	not compiled
+linux	CVE-2026-143492	Unknown	open
+linux	CVE-2026-143493	High	not compiled
+linux	CVE-2026-143494	Unknown	not compiled
+linux	CVE-2026-143496	Unknown	not compiled
+linux	CVE-2026-143497	Unknown	not compiled
+linux	CVE-2026-143498	Unknown	not compiled
+linux	CVE-2026-143499	High	not compiled
+linux	CVE-2026-143500	Unknown	not compiled
+linux	CVE-2026-143501	Unknown	not compiled
+linux	CVE-2026-143502	Unknown	not compiled
+linux	CVE-2026-143503	Unknown	not compiled
+linux	CVE-2026-143504	Unknown	not compiled
+linux	CVE-2026-143505	Unknown	not compiled
+linux	CVE-2026-143506	High	not compiled
+linux	CVE-2026-143507	High	not compiled
+linux	CVE-2026-143508	Unknown	not compiled
+linux	CVE-2026-143509	Unknown	not compiled
+linux	CVE-2026-143510	High	not compiled
+linux	CVE-2026-143511	Unknown	not compiled
+linux	CVE-2026-143513	Unknown	not compiled
+linux	CVE-2026-143514	Unknown	not compiled
+linux	CVE-2026-143516	Unknown	not compiled
+linux	CVE-2026-143517	High	not compiled
+linux	CVE-2026-143518	Unknown	not compiled
+linux	CVE-2026-143519	Unknown	not compiled
+linux	CVE-2026-143520	Unknown	not compiled
+linux	CVE-2026-143521	Unknown	not compiled
+linux	CVE-2026-143522	Critical	open
+linux	CVE-2026-143523	Unknown	not compiled
+linux	CVE-2026-143524	Unknown	not compiled
+linux	CVE-2026-143525	Unknown	not compiled
+linux	CVE-2026-143526	Unknown	not compiled
+linux	CVE-2026-143527	High	not compiled
+linux	CVE-2026-143528	High	open
+linux	CVE-2026-143529	Unknown	not compiled
+linux	CVE-2026-143530	Unknown	not compiled
+linux	CVE-2026-143532	High	open
+linux	CVE-2026-143533	Unknown	not compiled
+linux	CVE-2026-143534	High	not compiled
+linux	CVE-2026-143535	Unknown	not compiled
+linux	CVE-2026-143536	Unknown	not compiled
+linux	CVE-2026-143537	Unknown	not compiled
+linux	CVE-2026-143538	Unknown	not compiled
+linux	CVE-2026-143539	Unknown	not compiled
+linux	CVE-2026-143540	High	open
+linux	CVE-2026-143541	Unknown	not compiled
+linux	CVE-2026-143542	Unknown	not compiled
+linux	CVE-2026-143543	Unknown	not compiled
+linux	CVE-2026-143544	Unknown	not compiled
+linux	CVE-2026-143545	Unknown	not compiled
+linux	CVE-2026-143546	High	not compiled
+linux	CVE-2026-143547	Unknown	not compiled
+linux	CVE-2026-143549	Unknown	not compiled
+linux	CVE-2026-143550	Unknown	not compiled
+linux	CVE-2026-143551	Critical	not compiled
+linux	CVE-2026-143552	High	not compiled
+linux	CVE-2026-143553	Unknown	not compiled
+linux	CVE-2026-143554	High	not compiled
+linux	CVE-2026-143555	Unknown	not compiled
+linux	CVE-2026-143556	High	open
+linux	CVE-2026-143557	High	open
+linux	CVE-2026-143558	High	open
+linux	CVE-2026-143559	High	open
+linux	CVE-2026-143560	Unknown	open
+linux	CVE-2026-143566	Unknown	open
+linux	CVE-2026-143567	Unknown	not compiled
+linux	CVE-2026-143568	High	open
+linux	CVE-2026-143570	Unknown	not compiled
+linux	CVE-2026-143571	High	not compiled
+linux	CVE-2026-143572	High	not compiled
+linux	CVE-2026-143573	Unknown	not compiled
+linux	CVE-2026-143574	Unknown	not compiled
+linux	CVE-2026-143575	High	not compiled
+linux	CVE-2026-143576	Unknown	not compiled
+linux	CVE-2026-143577	Unknown	not compiled
+linux	CVE-2026-143578	High	not compiled
+linux	CVE-2026-143579	Unknown	open
+linux	CVE-2026-143580	High	not compiled
+linux	CVE-2026-143581	Unknown	open
+linux	CVE-2026-143582	Unknown	not compiled
+linux	CVE-2026-143583	Unknown	not compiled
+linux	CVE-2026-143585	Unknown	not compiled
+linux	CVE-2026-143586	Unknown	not compiled
+linux	CVE-2026-143587	Unknown	not compiled
+linux	CVE-2026-143588	Unknown	not compiled
+linux	CVE-2026-143590	Unknown	not compiled
+linux	CVE-2026-143592	Unknown	not compiled
+linux	CVE-2026-143594	Unknown	not compiled
+linux	CVE-2026-143595	Unknown	not compiled
+linux	CVE-2026-143597	Unknown	not compiled
+linux	CVE-2026-143598	High	not compiled
+linux	CVE-2026-143599	Unknown	not compiled
+linux	CVE-2026-143600	Unknown	not compiled
+linux	CVE-2026-143602	Unknown	not compiled
+linux	CVE-2026-143603	Unknown	not compiled
+linux	CVE-2026-143604	High	not compiled
+linux	CVE-2026-143605	Unknown	not compiled
+linux	CVE-2026-143606	Unknown	not compiled
+linux	CVE-2026-143607	Unknown	not compiled
+linux	CVE-2026-143608	Unknown	not compiled
+linux	CVE-2026-143609	Unknown	not compiled
+linux	CVE-2026-143610	Unknown	not compiled
+linux	CVE-2026-143611	Unknown	not compiled
+linux	CVE-2026-143612	Unknown	not compiled
+linux	CVE-2026-143613	Unknown	not compiled
+linux	CVE-2026-143614	Unknown	not compiled
+linux	CVE-2026-143615	Unknown	not compiled
+linux	CVE-2026-143616	Unknown	not compiled
+linux	CVE-2026-143617	Unknown	open
+linux	CVE-2026-143618	Unknown	not compiled
+linux	CVE-2026-143620	Unknown	not compiled
+linux	CVE-2026-143622	Unknown	not compiled
+linux	CVE-2026-143623	Unknown	not compiled
+linux	CVE-2026-143624	High	not compiled
+linux	CVE-2026-143625	Unknown	not compiled
+linux	CVE-2026-143626	Unknown	not compiled
+linux	CVE-2026-143629	Unknown	not compiled
+linux	CVE-2026-143630	Unknown	not compiled
+linux	CVE-2026-143632	High	not compiled
+linux	CVE-2026-143633	High	not compiled
+linux	CVE-2026-143634	Unknown	not compiled
+linux	CVE-2026-143635	Unknown	not compiled
+linux	CVE-2026-143637	Unknown	not compiled
+linux	CVE-2026-143638	Unknown	not compiled
+linux	CVE-2026-143639	High	not compiled
+linux	CVE-2026-143640	Unknown	not compiled
+linux	CVE-2026-143641	Unknown	not compiled
+linux	CVE-2026-143642	Unknown	not compiled
+linux	CVE-2026-143643	Unknown	not compiled
+linux	CVE-2026-143644	Unknown	not compiled
+linux	CVE-2026-143645	High	not compiled
+linux	CVE-2026-143646	High	not compiled
+linux	CVE-2026-143647	High	not compiled
+linux	CVE-2026-143649	Unknown	not compiled
+linux	CVE-2026-143650	High	not compiled
+linux	CVE-2026-143652	Unknown	not compiled
+linux	CVE-2026-143653	Unknown	not compiled
+linux	CVE-2026-143654	High	not compiled
+linux	CVE-2026-143655	High	not compiled
+linux	CVE-2026-143660	Unknown	not compiled
+linux	CVE-2026-143661	High	not compiled
+linux	CVE-2026-143662	Unknown	not compiled
+linux	CVE-2026-143663	Unknown	not compiled
+linux	CVE-2026-143664	Unknown	open
+linux	CVE-2026-143665	Unknown	open
+linux	CVE-2026-143668	Unknown	not compiled
+linux	CVE-2026-143673	Unknown	open
+linux	CVE-2026-143674	Unknown	not compiled
+linux	CVE-2026-143675	Unknown	not compiled
+linux	CVE-2026-143676	Unknown	open
+linux	CVE-2026-143678	Unknown	not compiled
+linux	CVE-2026-143679	Unknown	not compiled
+linux	CVE-2026-143680	Unknown	open
+linux	CVE-2026-143681	Unknown	open
+linux	CVE-2026-143682	Unknown	open
+linux	CVE-2026-143683	Unknown	open
+linux	CVE-2026-143684	Unknown	open
+linux	CVE-2026-143685	Unknown	open
+linux	CVE-2026-143686	Unknown	not compiled
+linux	CVE-2026-143687	Unknown	not compiled
+linux	CVE-2026-143689	Unknown	not compiled
+linux	CVE-2026-143690	Unknown	open
+linux	CVE-2026-143691	Unknown	not compiled
+linux	CVE-2026-143692	Unknown	not compiled
+linux	CVE-2026-143693	Unknown	not compiled
+linux	CVE-2026-143694	Unknown	not compiled
+linux	CVE-2026-143697	Unknown	not compiled
+linux	CVE-2026-143698	Unknown	open
+linux	CVE-2026-143699	Unknown	not compiled
+linux	CVE-2026-143700	Unknown	open
+linux	CVE-2026-143701	Unknown	not compiled
+linux	CVE-2026-143702	Unknown	open
+linux	CVE-2026-143703	Unknown	not compiled
+linux	CVE-2026-143704	Unknown	not compiled
+linux	CVE-2026-143705	Unknown	open
+linux	CVE-2026-143706	Unknown	open
+linux	CVE-2026-143707	Unknown	not compiled
+linux	CVE-2026-143709	Unknown	not compiled
+linux	CVE-2026-143711	Unknown	not compiled
+linux	CVE-2026-143712	Unknown	not compiled
+linux	CVE-2026-143713	Unknown	not compiled
+linux	CVE-2026-143714	Unknown	not compiled
+linux	CVE-2026-143715	Unknown	not compiled
+linux	CVE-2026-143716	Unknown	open
+linux	CVE-2026-143717	Unknown	open
+linux	CVE-2026-143718	High	not compiled
+linux	CVE-2026-143719	Unknown	not compiled
+linux	CVE-2026-143720	Unknown	not compiled
+linux	CVE-2026-143721	Unknown	not compiled
+linux	CVE-2026-143722	Unknown	not compiled
+linux	CVE-2026-143723	Unknown	not compiled
+linux	CVE-2026-143725	High	not compiled
+linux	CVE-2026-143726	High	not compiled
+linux	CVE-2026-143729	Unknown	not compiled
+linux	CVE-2026-143730	Unknown	not compiled
+linux	CVE-2026-143731	Unknown	not compiled
+linux	CVE-2026-143732	Unknown	not compiled
+linux	CVE-2026-143733	Unknown	not compiled
+linux	CVE-2026-143734	Unknown	not compiled
+linux	CVE-2026-143736	Unknown	open
+linux	CVE-2026-143737	Unknown	not compiled
+linux	CVE-2026-143738	Unknown	not compiled
+linux	CVE-2026-143741	High	not compiled
+linux	CVE-2026-143743	Unknown	open
+linux	CVE-2026-143744	High	not compiled
+linux	CVE-2026-143745	Unknown	open
+linux	CVE-2026-143746	Unknown	open
+linux	CVE-2026-143747	Unknown	not compiled
+linux	CVE-2026-143748	Unknown	not compiled
+linux	CVE-2026-143749	Unknown	not compiled
+linux	CVE-2026-143750	Unknown	not compiled
+linux	CVE-2026-143751	Unknown	not compiled
+linux	CVE-2026-143753	Unknown	not compiled
+linux	CVE-2026-143754	Critical	not compiled
+linux	CVE-2026-143755	High	not compiled
+linux	CVE-2026-143756	Unknown	not compiled
+linux	CVE-2026-143757	High	not compiled
+linux	CVE-2026-143758	Unknown	not compiled
+linux	CVE-2026-143759	Unknown	not compiled
+linux	CVE-2026-143760	Unknown	not compiled
+linux	CVE-2026-143761	Unknown	not compiled
+linux	CVE-2026-143763	Unknown	not compiled
+linux	CVE-2026-143764	Unknown	not compiled
+linux	CVE-2026-143765	Unknown	not compiled
+linux	CVE-2026-143766	Unknown	not compiled
+linux	CVE-2026-143767	Unknown	not compiled
+linux	CVE-2026-143768	Unknown	not compiled
+linux	CVE-2026-143769	Unknown	not compiled
+linux	CVE-2026-143770	Unknown	not compiled
+linux	CVE-2026-143771	Unknown	not compiled
+linux	CVE-2026-143772	Unknown	not compiled
+linux	CVE-2026-143773	Unknown	not compiled
+linux	CVE-2026-143774	Unknown	not compiled
+linux	CVE-2026-143775	Unknown	not compiled
+linux	CVE-2026-143776	Unknown	not compiled
+linux	CVE-2026-143777	High	not compiled
+linux	CVE-2026-143778	Unknown	not compiled
+linux	CVE-2026-143779	Unknown	not compiled
+linux	CVE-2026-143780	Unknown	not compiled
+linux	CVE-2026-143781	Unknown	not compiled
+linux	CVE-2026-143783	Unknown	not compiled
+linux	CVE-2026-143784	Unknown	not compiled
+linux	CVE-2026-143785	Unknown	not compiled
+linux	CVE-2026-143786	High	not compiled
+linux	CVE-2026-143788	Unknown	not compiled
+linux	CVE-2026-145902	Unknown	not compiled
+linux	CVE-2026-145903	High	not compiled
+linux	CVE-2026-145904	Unknown	not compiled
+linux	CVE-2026-145905	Unknown	not compiled
+linux	CVE-2026-145906	High	not compiled
+linux	CVE-2026-145908	Unknown	not compiled
+linux	CVE-2026-145909	Unknown	not compiled
+linux	CVE-2026-145911	Unknown	not compiled
+linux	CVE-2026-145912	Unknown	not compiled
+linux	CVE-2026-145913	High	not compiled
+linux	CVE-2026-145914	Unknown	not compiled
+linux	CVE-2026-145915	Unknown	not compiled
+linux	CVE-2026-145917	Unknown	not compiled
+linux	CVE-2026-145918	High	not compiled
+linux	CVE-2026-145919	Unknown	not compiled
+linux	CVE-2026-145920	Unknown	not compiled
+linux	CVE-2026-145921	Unknown	not compiled
+linux	CVE-2026-145922	Unknown	open
+linux	CVE-2026-145923	Critical	not compiled
+linux	CVE-2026-145924	High	not compiled
+linux	CVE-2026-145925	High	not compiled
+linux	CVE-2026-145926	Unknown	not compiled
+linux	CVE-2026-145927	High	not compiled
+linux	CVE-2026-145928	Unknown	not compiled
+linux	CVE-2026-145929	Unknown	not compiled
+linux	CVE-2026-145930	High	not compiled
+linux	CVE-2026-145931	Medium	not compiled
+linux	CVE-2026-145934	Unknown	not compiled
+linux	CVE-2026-145935	Unknown	not compiled
+linux	CVE-2026-145937	Unknown	not compiled
+linux	CVE-2026-145938	Unknown	not compiled
+linux	CVE-2026-145939	Unknown	not compiled
+linux	CVE-2026-145940	Unknown	not compiled
+linux	CVE-2026-145941	Unknown	open
+linux	CVE-2026-145942	Unknown	not compiled
+linux	CVE-2026-145943	Unknown	not compiled
+linux	CVE-2026-145944	Unknown	not compiled
+linux	CVE-2026-145945	Unknown	open
+linux	CVE-2026-145946	Unknown	open
+linux	CVE-2026-145947	Unknown	not compiled
+linux	CVE-2026-145948	Unknown	not compiled
+linux	CVE-2026-145949	Unknown	not compiled
+linux	CVE-2026-145950	Unknown	not compiled
+linux	CVE-2026-145951	High	open
+linux	CVE-2026-145952	Critical	not compiled
+linux	CVE-2026-145955	Unknown	not compiled
+linux	CVE-2026-145956	Unknown	not compiled
+linux	CVE-2026-145958	Unknown	open
+linux	CVE-2026-145959	Unknown	open
+linux	CVE-2026-145960	Unknown	not compiled
+linux	CVE-2026-145961	Unknown	not compiled
+linux	CVE-2026-145964	High	not compiled
+linux	CVE-2026-145965	Unknown	not compiled
+linux	CVE-2026-145969	Unknown	not compiled
+linux	CVE-2026-145970	Unknown	not compiled
+linux	CVE-2026-145971	Unknown	not compiled
+linux	CVE-2026-145972	Unknown	not compiled
+linux	CVE-2026-145973	Unknown	not compiled
+linux	CVE-2026-145974	Unknown	not compiled
+linux	CVE-2026-145975	Unknown	not compiled
+linux	CVE-2026-145976	Unknown	not compiled
+linux	CVE-2026-145978	Unknown	not compiled
+linux	CVE-2026-145979	Unknown	not compiled
+linux	CVE-2026-145980	Unknown	not compiled
+linux	CVE-2026-145982	Unknown	not compiled
+linux	CVE-2026-145983	High	not compiled
+linux	CVE-2026-145984	Unknown	not compiled
+linux	CVE-2026-145985	Unknown	not compiled
+linux	CVE-2026-145986	Unknown	not compiled
+linux	CVE-2026-145987	Unknown	not compiled
+linux	CVE-2026-145988	Unknown	not compiled
+linux	CVE-2026-145989	Critical	not compiled
+linux	CVE-2026-145992	Unknown	not compiled
+linux	CVE-2026-145993	Unknown	not compiled
+linux	CVE-2026-145994	Unknown	not compiled
+linux	CVE-2026-145995	Unknown	not compiled
+linux	CVE-2026-145996	Unknown	not compiled
+linux	CVE-2026-145997	Unknown	not compiled
+linux	CVE-2026-145998	Unknown	not compiled
+linux	CVE-2026-145999	Unknown	not compiled
+linux	CVE-2026-146000	Unknown	not compiled
+linux	CVE-2026-146001	High	not compiled
+linux	CVE-2026-146002	Unknown	not compiled
+linux	CVE-2026-146003	Unknown	not compiled
+linux	CVE-2026-146004	Unknown	not compiled
+linux	CVE-2026-146005	Unknown	not compiled
+linux	CVE-2026-146006	Unknown	not compiled
+linux	CVE-2026-146008	Unknown	not compiled
+linux	CVE-2026-146009	Unknown	not compiled
+linux	CVE-2026-146010	High	not compiled
+linux	CVE-2026-146011	Unknown	not compiled
+linux	CVE-2026-146012	Unknown	not compiled
+linux	CVE-2026-146013	Unknown	not compiled
+linux	CVE-2026-146014	High	not compiled
+linux	CVE-2026-146015	Unknown	not compiled
+linux	CVE-2026-146016	Unknown	not compiled
+linux	CVE-2026-146017	Unknown	not compiled
+linux	CVE-2026-146018	Unknown	open
+linux	CVE-2026-146019	Unknown	not compiled
+linux	CVE-2026-146020	Unknown	not compiled
+linux	CVE-2026-146021	Unknown	not compiled
+linux	CVE-2026-146023	High	open
+linux	CVE-2026-146025	Unknown	not compiled
+linux	CVE-2026-146026	Unknown	not compiled
+linux	CVE-2026-146027	Unknown	open
+linux	CVE-2026-146028	Unknown	not compiled
+linux	CVE-2026-146029	Critical	open
+linux	CVE-2026-146030	Unknown	not compiled
+linux	CVE-2026-146032	Unknown	not compiled
+linux	CVE-2026-146033	Unknown	not compiled
+linux	CVE-2026-146034	Unknown	not compiled
+linux	CVE-2026-146035	Unknown	not compiled
+linux	CVE-2026-146036	High	open
+linux	CVE-2026-146038	High	open
+linux	CVE-2026-146041	Unknown	not compiled
+linux	CVE-2026-146042	Unknown	not compiled
+linux	CVE-2026-146043	Unknown	open
+linux	CVE-2026-146044	Unknown	not compiled
+linux	CVE-2026-146046	Unknown	not compiled
+linux	CVE-2026-146047	Unknown	not compiled
+linux	CVE-2026-146048	Unknown	not compiled
+linux	CVE-2026-146050	Unknown	not compiled
+linux	CVE-2026-146052	Unknown	open
+linux	CVE-2026-146053	High	not compiled
+linux	CVE-2026-146054	Unknown	not compiled
+linux	CVE-2026-146057	Unknown	not compiled
+linux	CVE-2026-146062	Unknown	not compiled
+linux	CVE-2026-146063	Unknown	not compiled
+linux	CVE-2026-146064	Unknown	open
+linux	CVE-2026-146065	Unknown	open
+linux	CVE-2026-146066	Unknown	open
+linux	CVE-2026-146068	Unknown	not compiled
+linux	CVE-2026-146069	Unknown	not compiled
+linux	CVE-2026-146070	Unknown	open
+linux	CVE-2026-146071	Unknown	not compiled
+linux	CVE-2026-146072	Unknown	not compiled
+linux	CVE-2026-146074	Unknown	open
+linux	CVE-2026-146075	Unknown	open
+linux	CVE-2026-146076	Unknown	not compiled
+linux	CVE-2026-146077	Unknown	not compiled
+linux	CVE-2026-146078	Unknown	not compiled
+linux	CVE-2026-146079	High	not compiled
+linux	CVE-2026-146082	High	not compiled
+linux	CVE-2026-146083	Unknown	open
+linux	CVE-2026-146084	Unknown	not compiled
+linux	CVE-2026-146085	Unknown	not compiled
+linux	CVE-2026-146086	Unknown	open
+linux	CVE-2026-146087	Unknown	not compiled
+linux	CVE-2026-146088	Unknown	not compiled
+linux	CVE-2026-146089	Unknown	open
+linux	CVE-2026-146090	Unknown	not compiled
+linux	CVE-2026-146091	Unknown	open
+linux	CVE-2026-146092	Unknown	not compiled
+linux	CVE-2026-146093	Unknown	not compiled
+linux	CVE-2026-146095	Unknown	open
+linux	CVE-2026-146098	Unknown	not compiled
+linux	CVE-2026-146099	Unknown	not compiled
+linux	CVE-2026-146100	Unknown	not compiled
+linux	CVE-2026-146101	Unknown	not compiled
+linux	CVE-2026-146102	Unknown	not compiled
+linux	CVE-2026-146103	Unknown	not compiled
+linux	CVE-2026-146104	Unknown	not compiled
+linux	CVE-2026-146105	High	not compiled
+linux	CVE-2026-146106	Unknown	not compiled
+linux	CVE-2026-146107	High	not compiled
+linux	CVE-2026-146108	Unknown	not compiled
+linux	CVE-2026-146109	Unknown	not compiled
+linux	CVE-2026-146110	Unknown	not compiled
+linux	CVE-2026-146111	Unknown	not compiled
+linux	CVE-2026-146112	Unknown	not compiled
+linux	CVE-2026-146113	Unknown	open
+linux	CVE-2026-146114	Unknown	not compiled
+linux	CVE-2026-146115	High	not compiled
+linux	CVE-2026-146116	Unknown	not compiled
+linux	CVE-2026-146117	Unknown	open
+linux	CVE-2026-146118	Unknown	not compiled
+linux	CVE-2026-146119	Unknown	not compiled
+linux	CVE-2026-146120	Unknown	not compiled
+linux	CVE-2026-146121	Unknown	not compiled
+linux	CVE-2026-146122	Unknown	not compiled
+linux	CVE-2026-146123	High	open
+linux	CVE-2026-146124	Unknown	open
+linux	CVE-2026-146125	Unknown	not compiled
+linux	CVE-2026-146126	Unknown	not compiled
+linux	CVE-2026-146127	Unknown	not compiled
+linux	CVE-2026-146128	High	not compiled
+linux	CVE-2026-146129	Unknown	not compiled
+linux	CVE-2026-146130	Unknown	not compiled
+linux	CVE-2026-146131	High	not compiled
+linux	CVE-2026-146132	Unknown	not compiled
+linux	CVE-2026-146133	Unknown	not compiled
+linux	CVE-2026-146135	Unknown	not compiled
+linux	CVE-2026-146136	Unknown	not compiled
+linux	CVE-2026-146137	Unknown	not compiled
+linux	CVE-2026-146139	Unknown	not compiled
+linux	CVE-2026-146140	High	not compiled
+linux	CVE-2026-146141	Unknown	not compiled
+linux	CVE-2026-146142	Unknown	not compiled
+linux	CVE-2026-146144	Unknown	not compiled
+linux	CVE-2026-146145	Unknown	not compiled
+linux	CVE-2026-146146	Unknown	not compiled
+linux	CVE-2026-146148	High	not compiled
+linux	CVE-2026-146149	High	not compiled
+linux	CVE-2026-146150	High	not compiled
+linux	CVE-2026-146151	High	not compiled
+linux	CVE-2026-146152	High	not compiled
+linux	CVE-2026-146153	High	not compiled
+linux	CVE-2026-146157	Unknown	not compiled
+linux	CVE-2026-146159	Unknown	not compiled
+linux	CVE-2026-146161	Unknown	not compiled
+linux	CVE-2026-146162	Unknown	not compiled
+linux	CVE-2026-146163	High	not compiled
+linux	CVE-2026-146164	Unknown	not compiled
+linux	CVE-2026-146165	Unknown	open
+linux	CVE-2026-146166	High	open
+linux	CVE-2026-146167	Unknown	open
+linux	CVE-2026-146168	High	open
+linux	CVE-2026-146170	High	not compiled
+linux	CVE-2026-146173	Unknown	open
+linux	CVE-2026-146174	Critical	not compiled
+linux	CVE-2026-146175	Unknown	not compiled
+linux	CVE-2026-146176	Unknown	not compiled
+linux	CVE-2026-146177	High	open
+linux	CVE-2026-146178	High	open
+linux	CVE-2026-146180	High	open
+linux	CVE-2026-146181	Unknown	not compiled
+linux	CVE-2026-146188	Unknown	open
+linux	CVE-2026-146189	Unknown	open
+linux	CVE-2026-146190	Unknown	open
+linux	CVE-2026-146191	Unknown	open
+linux	CVE-2026-146192	Unknown	open
+linux	CVE-2026-146193	Unknown	open
+linux	CVE-2026-146195	High	not compiled
+linux	CVE-2026-146197	High	not compiled
+linux	CVE-2026-146198	Unknown	not compiled
+linux	CVE-2026-146199	High	open
+linux	CVE-2026-146200	High	not compiled
+linux	CVE-2026-146201	Unknown	not compiled
+linux	CVE-2026-146202	Unknown	open
+linux	CVE-2026-146203	Unknown	open
+linux	CVE-2026-146204	Unknown	open
+linux	CVE-2026-146205	Unknown	open
+linux	CVE-2026-146206	High	not compiled
+linux	CVE-2026-146208	Unknown	open
+linux	CVE-2026-146209	High	not compiled
+linux	CVE-2026-146210	Unknown	not compiled
+linux	CVE-2026-146212	High	not compiled
+linux	CVE-2026-146213	Unknown	not compiled
+linux	CVE-2026-146214	Unknown	not compiled
+linux	CVE-2026-146215	Unknown	not compiled
+linux	CVE-2026-146216	Unknown	not compiled
+linux	CVE-2026-146218	High	not compiled
+linux	CVE-2026-146219	Unknown	open
+linux	CVE-2026-146220	Unknown	open
+linux	CVE-2026-146221	High	not compiled
+linux	CVE-2026-146222	Unknown	not compiled
+linux	CVE-2026-146223	Unknown	not compiled
+linux	CVE-2026-146224	High	not compiled
+linux	CVE-2026-146225	Unknown	not compiled
+linux	CVE-2026-146226	High	not compiled
+linux	CVE-2026-146227	High	not compiled
+linux	CVE-2026-146229	Unknown	not compiled
+linux	CVE-2026-146230	Unknown	not compiled
+linux	CVE-2026-146231	High	not compiled
+linux	CVE-2026-146232	High	not compiled
+linux	CVE-2026-146233	High	not compiled
+linux	CVE-2026-146234	High	not compiled
+linux	CVE-2026-146236	Unknown	not compiled
+linux	CVE-2026-146237	High	not compiled
+linux	CVE-2026-146238	High	not compiled
+linux	CVE-2026-146239	Unknown	not compiled
+linux	CVE-2026-146240	High	not compiled
+linux	CVE-2026-22981	Medium	not compiled
+linux	CVE-2026-22985	Medium	not compiled
+linux	CVE-2026-22986	Medium	not compiled
+linux	CVE-2026-22993	Medium	not compiled
+linux	CVE-2026-23007	Medium	not compiled
+linux	CVE-2026-23017	Medium	not compiled
+linux	CVE-2026-23066	Medium	not compiled
+linux	CVE-2026-23070	Medium	not compiled
+linux	CVE-2026-23102	High	not compiled
+linux	CVE-2026-23104	Medium	not compiled
+linux	CVE-2026-23137	Medium	not compiled
+linux	CVE-2026-23138	Medium	open
+linux	CVE-2026-23152	Medium	not compiled
+linux	CVE-2026-23157	Medium	not compiled
+linux	CVE-2026-23171	High	not compiled
+linux	CVE-2026-23207	Medium	not compiled
+linux	CVE-2026-23208	High	not compiled
+linux	CVE-2026-23210	Medium	not compiled
+linux	CVE-2026-23217	Medium	not compiled
+linux	CVE-2026-23226	High	not compiled
+linux	CVE-2026-23247	Medium	open
+linux	CVE-2026-23259	Medium	open
+linux	CVE-2026-23265	Medium	not compiled
+linux	CVE-2026-23272	High	not compiled
+linux	CVE-2026-23327	High	not compiled
+linux	CVE-2026-23346	Medium	not compiled
+linux	CVE-2026-23348	Medium	not compiled
+linux	CVE-2026-23371	Medium	open
+linux	CVE-2026-23377	Medium	not compiled
+linux	CVE-2026-23385	Medium	not compiled
+linux	CVE-2026-23394	Medium	open
+linux	CVE-2026-23444	Medium	not compiled
+linux	CVE-2026-23469	Medium	not compiled
+linux	CVE-2026-23472	Medium	open
+linux	CVE-2026-31420	Medium	not compiled
+linux	CVE-2026-31435	High	not compiled
+linux	CVE-2026-31456	Medium	open
+linux	CVE-2026-31486	High	not compiled
+linux	CVE-2026-31493	High	not compiled
+linux	CVE-2026-31499	Medium	not compiled
+linux	CVE-2026-31526	Medium	not compiled
+linux	CVE-2026-31536	Critical	not compiled
+linux	CVE-2026-31537	Medium	not compiled
+linux	CVE-2026-31560	Medium	not compiled
+linux	CVE-2026-31562	Medium	not compiled
+linux	CVE-2026-31568	High	not compiled
+linux	CVE-2026-31579	Medium	not compiled
+linux	CVE-2026-31591	Medium	not compiled
+linux	CVE-2026-31592	Medium	not compiled
+linux	CVE-2026-31608	Critical	not compiled
+linux	CVE-2026-31609	Critical	not compiled
+linux	CVE-2026-31613	High	not compiled
+linux	CVE-2026-31630	High	not compiled
+linux	CVE-2026-31663	High	not compiled
+linux	CVE-2026-31692	Medium	open
+linux	CVE-2026-31709	High	not compiled
+linux	CVE-2026-31715	High	not compiled
+linux	CVE-2026-31717	High	not compiled
+linux	CVE-2026-31732	Medium	not compiled
+linux	CVE-2026-31771	High	not compiled
+linux	CVE-2026-31777	Medium	not compiled
+linux	CVE-2026-43009	High	not compiled
+linux	CVE-2026-43010	Medium	not compiled
+linux	CVE-2026-43022	Medium	not compiled
+linux	CVE-2026-43034	Medium	not compiled
+linux	CVE-2026-43042	High	open
+linux	CVE-2026-43048	High	open
+linux	CVE-2026-43053	Medium	not compiled
+linux	CVE-2026-43083	Critical	open
+linux	CVE-2026-43101	High	open
+linux	CVE-2026-43109	Medium	open
+linux	CVE-2026-43115	Medium	open
+linux	CVE-2026-43116	High	not compiled
+linux	CVE-2026-43118	Medium	not compiled
+linux	CVE-2026-43127	Medium	not compiled
+linux	CVE-2026-43131	Medium	not compiled
+linux	CVE-2026-43172	High	not compiled
+linux	CVE-2026-43185	Critical	not compiled
+linux	CVE-2026-43191	Medium	not compiled
+linux	CVE-2026-43197	Critical	not compiled
+linux	CVE-2026-43198	High	open
+linux	CVE-2026-43204	Medium	not compiled
+linux	CVE-2026-43213	High	not compiled
+linux	CVE-2026-43216	Medium	open
+linux	CVE-2026-43219	Medium	not compiled
+linux	CVE-2026-43220	Medium	not compiled
+linux	CVE-2026-43234	Medium	not compiled
+linux	CVE-2026-43245	High	not compiled
+linux	CVE-2026-43263	High	not compiled
+linux	CVE-2026-43272	Medium	not compiled
+linux	CVE-2026-43294	Medium	not compiled
+linux	CVE-2026-43298	Medium	not compiled
+linux	CVE-2026-43299	Medium	not compiled
+linux	CVE-2026-43301	Medium	not compiled
+linux	CVE-2026-43303	High	open
+linux	CVE-2026-43308	Medium	not compiled
+linux	CVE-2026-43309	Medium	not compiled
+linux	CVE-2026-43310	Medium	not compiled
+linux	CVE-2026-43311	Medium	not compiled
+linux	CVE-2026-43325	Medium	not compiled
+linux	CVE-2026-43326	Medium	open
+linux	CVE-2026-43331	Medium	not compiled
+linux	CVE-2026-43337	Medium	not compiled
+linux	CVE-2026-43344	Medium	not compiled
+linux	CVE-2026-43346	Medium	not compiled
+linux	CVE-2026-43352	High	not compiled
+linux	CVE-2026-43353	High	not compiled
+linux	CVE-2026-43355	Medium	not compiled
+linux	CVE-2026-43414	Critical	not compiled
+linux	CVE-2026-43416	Medium	not compiled
+linux	CVE-2026-43443	Medium	not compiled
+linux	CVE-2026-43463	Medium	not compiled
+linux	CVE-2026-43464	High	not compiled
+linux	CVE-2026-43465	Critical	not compiled
+linux	CVE-2026-43485	Medium	not compiled
+linux	CVE-2026-45897	Medium	not compiled
+linux	CVE-2026-45901	Medium	not compiled
+linux	CVE-2026-45932	High	open
+linux	CVE-2026-45934	Medium	not compiled
+linux	CVE-2026-45940	Medium	not compiled
+linux	CVE-2026-45944	High	not compiled
+linux	CVE-2026-45956	High	not compiled
+linux	CVE-2026-45961	Medium	not compiled
+linux	CVE-2026-45963	Medium	not compiled
+linux	CVE-2026-46014	Medium	not compiled
+linux	CVE-2026-46017	Medium	open
+linux	CVE-2026-46032	Medium	not compiled
+linux	CVE-2026-46044	Medium	not compiled
+linux	CVE-2026-46054	High	not compiled
+linux	CVE-2026-46059	Medium	not compiled
+linux	CVE-2026-46066	Medium	not compiled
+linux	CVE-2026-46071	Medium	not compiled
+linux	CVE-2026-46092	Medium	not compiled
+linux	CVE-2026-46093	High	open
+linux	CVE-2026-46096	Medium	not compiled
+linux	CVE-2026-46130	High	not compiled
+linux	CVE-2026-46147	Medium	not compiled
+linux	CVE-2026-46148	Medium	not compiled
+linux	CVE-2026-46153	Medium	not compiled
+linux	CVE-2026-46171	Medium	not compiled
+linux	CVE-2026-46175	High	not compiled
+linux	CVE-2026-46181	High	not compiled
+linux	CVE-2026-46203	High	not compiled
+linux	CVE-2026-46228	Medium	not compiled
+linux	CVE-2026-46242	High	open
+linux	CVE-2026-46245	Medium	not compiled
+linux	CVE-2026-46252	Medium	not compiled
+linux	CVE-2026-46256	Medium	not compiled
+linux	CVE-2026-46272	Medium	not compiled
+linux	CVE-2026-46279	High	open
+linux	CVE-2026-46302	Medium	not compiled
+linux	CVE-2026-46314	Medium	not compiled
+linux	CVE-2026-46317	High	not compiled
+linux	CVE-2026-46324	High	not compiled
+linux	CVE-2026-46325	Critical	not compiled
+linux	CVE-2026-46330	High	not compiled
+linux	CVE-2026-52937	Medium	not compiled
+linux	CVE-2026-52944	Medium	not compiled
+linux	CVE-2026-52953	High	not compiled
+linux	CVE-2026-52956	High	not compiled
+linux	CVE-2026-52983	High	not compiled
+linux	CVE-2026-52988	High	not compiled
+linux	CVE-2026-52991	High	not compiled
+linux	CVE-2026-52994	Medium	not compiled
+linux	CVE-2026-53000	High	not compiled
+linux	CVE-2026-53005	High	open
+linux	CVE-2026-53009	High	not compiled
+linux	CVE-2026-53010	Critical	not compiled
+linux	CVE-2026-53017	Medium	not compiled
+linux	CVE-2026-53018	Medium	not compiled
+linux	CVE-2026-53024	High	not compiled
+linux	CVE-2026-53025	High	not compiled
+linux	CVE-2026-53027	Medium	not compiled
+linux	CVE-2026-53078	High	open
+linux	CVE-2026-53089	High	not compiled
+linux	CVE-2026-53090	Medium	not compiled
+linux	CVE-2026-53091	High	open
+linux	CVE-2026-53092	Medium	not compiled
+linux	CVE-2026-53102	Medium	not compiled
+linux	CVE-2026-53103	Medium	not compiled
+linux	CVE-2026-53104	Medium	not compiled
+linux	CVE-2026-53106	Medium	not compiled
+linux	CVE-2026-53107	Medium	not compiled
+linux	CVE-2026-53108	Medium	not compiled
+linux	CVE-2026-53109	High	not compiled
+linux	CVE-2026-53113	Medium	not compiled
+linux	CVE-2026-53118	High	not compiled
+linux	CVE-2026-53167	Medium	not compiled
+linux	CVE-2026-53178	High	not compiled
+linux	CVE-2026-53179	High	not compiled
+linux	CVE-2026-53224	Critical	not compiled
+linux	CVE-2026-53226	Medium	not compiled
+linux	CVE-2026-53232	High	open
+linux	CVE-2026-53246	Critical	not compiled
+linux	CVE-2026-53250	High	not compiled
+linux	CVE-2026-53258	Medium	not compiled
+linux	CVE-2026-53260	Critical	open
+linux	CVE-2026-53277	High	not compiled
+linux	CVE-2026-53281	Medium	not compiled
+linux	CVE-2026-53284	High	not compiled
+linux	CVE-2026-53285	Medium	not compiled
+linux	CVE-2026-53292	Medium	not compiled
+linux	CVE-2026-53297	Medium	not compiled
+linux	CVE-2026-53313	Medium	not compiled
+linux	CVE-2026-53321	Medium	open
+linux	CVE-2026-53330	High	not compiled
+linux	CVE-2026-53365	Medium	not compiled
+linux	CVE-2026-53368	High	not compiled
+linux	CVE-2026-53377	Medium	not compiled
+linux	CVE-2026-53401	High	not compiled
+linux	CVE-2026-62840	High	open, no file named
+linux	CVE-2026-63805	High	not compiled
+linux	CVE-2026-63819	High	not compiled
+linux	CVE-2026-63858	High	not compiled
+linux	CVE-2026-63941	High	not compiled
+linux	CVE-2026-63998	Medium	open
+linux	CVE-2026-63999	Medium	open
+linux	CVE-2026-64006	Medium	not compiled
+linux	CVE-2026-64036	High	open
+linux	CVE-2026-64038	Medium	not compiled
+linux	CVE-2026-64058	High	not compiled
+linux	CVE-2026-64060	Medium	not compiled
+linux	CVE-2026-64066	Critical	not compiled
+linux	CVE-2026-64067	Critical	open
+linux	CVE-2026-64068	Critical	not compiled
+linux	CVE-2026-64076	High	not compiled
+linux	CVE-2026-64077	High	not compiled
+linux	CVE-2026-64078	High	open
+linux	CVE-2026-64079	Medium	open
+linux	CVE-2026-64082	High	not compiled
+linux	CVE-2026-64117	High	not compiled
+linux	CVE-2026-64146	Medium	not compiled
+linux	CVE-2026-64154	Medium	not compiled
+linux	CVE-2026-64159	Medium	not compiled
+linux	CVE-2026-64160	Critical	not compiled
+linux	CVE-2026-64190	Medium	not compiled
+linux	CVE-2026-64210	High	not compiled
+linux	CVE-2026-64212	Medium	not compiled
+linux	CVE-2026-64213	Medium	not compiled
+linux	CVE-2026-64216	Critical	not compiled
+linux	CVE-2026-64255	High	not compiled
+linux	CVE-2026-64283	High	not compiled
+linux	CVE-2026-64388	High	not compiled
+linux	CVE-2026-64389	High	not compiled
+linux	CVE-2026-64400	High	not compiled
+linux	CVE-2026-64520	High	not compiled
+linux	CVE-2026-68086	Medium	not compiled
+linux	CVE-2026-68382	High	not compiled
+linux	CVE-2026-72042	High	not compiled
+linux	CVE-2026-72345	High	not compiled
+linux	CVE-2026-72355	Critical	not compiled
+linux	CVE-2026-72365	Unknown	not compiled
+linux	CVE-2026-72454	High	not compiled
+linux	CVE-2026-74314	High	open
+linux	CVE-2026-74324	Unknown	not compiled
+linux	CVE-2026-74337	Unknown	not compiled
+linux	CVE-2026-74342	Unknown	open
+linux	CVE-2026-74354	High	not compiled
+linux	CVE-2026-74560	Unknown	not compiled
+linux	CVE-2026-74638	Unknown	not compiled
+linux	CVE-2026-80543	Unknown	not compiled
+linux	CVE-2026-80544	High	not compiled
+linux	CVE-2026-80545	High	not compiled
+linux	CVE-2026-80546	High	not compiled
+linux	CVE-2026-80579	High	open
+linux	CVE-2026-80580	High	open
+linux	CVE-2026-80670	Critical	not compiled
+linux	CVE-2026-80685	High	open
+linux	CVE-2026-80721	High	not compiled
+linux	CVE-2026-80725	Critical	open
+linux	CVE-2026-80785	Unknown	open
+linux	CVE-2026-80872	Unknown	not compiled
+linux	CVE-2026-80899	Unknown	not compiled
+linux	CVE-2026-89632	High	not compiled
+linux	CVE-2026-89637	Critical	not compiled
+linux	CVE-2026-89639	High	not compiled
+linux	CVE-2026-89675	Critical	not compiled
+linux	CVE-2026-89722	Unknown	open
+linux	CVE-2026-89826	High	not compiled
+linux	CVE-2026-89862	Unknown	not compiled
+linux	CVE-2026-89935	Unknown	not compiled
+linux	CVE-2026-90040	Unknown	not compiled
+linux	CVE-2026-90098	Unknown	not compiled
+linux	CVE-2026-90129	Unknown	not compiled
+linux	CVE-2026-90211	Unknown	not compiled
+linux	CVE-2026-90237	High	not compiled
+linux	CVE-2026-90261	Unknown	not compiled
+linux	CVE-2026-90306	Unknown	not compiled
+linux	CVE-2026-90315	Unknown	open
+linux	CVE-2026-90317	High	not compiled
+linux	CVE-2026-90379	High	not compiled
+linux	CVE-2026-90401	High	not compiled
+linux	CVE-2026-92493	Unknown	not compiled
+linux	CVE-2026-92500	Unknown	open
+linux	CVE-2026-92518	High	not compiled
+linux	CVE-2026-93044	Unknown	not compiled
+linux	CVE-2026-93047	Unknown	not compiled
+linux	CVE-2026-93099	Unknown	not compiled
+linux	CVE-2026-93135	Unknown	not compiled
+linux	CVE-2026-93154	High	not compiled
+linux	CVE-2026-93216	Unknown	not compiled
+linux	CVE-2026-93237	High	not compiled
+linux	CVE-2026-93270	Unknown	open
+linux	CVE-2026-93276	Unknown	not compiled
+linux	CVE-2026-97499	Unknown	not compiled
+linux	CVE-2026-97526	Unknown	not compiled
+linux	CVE-2026-97563	Unknown	not compiled
+linux	CVE-2026-97565	Unknown	not compiled
+linux	CVE-2026-98049	Medium	not compiled
+linux	CVE-2026-98053	Medium	not compiled
+linux	CVE-2026-98062	Medium	not compiled
+linux	CVE-2026-98087	Medium	open
+linux	CVE-2026-98115	High	not compiled
+linux	CVE-2026-98118	High	not compiled
+linux	CVE-2026-98119	Medium	not compiled
+linux	CVE-2026-98125	Medium	not compiled
+linux	CVE-2026-98131	Medium	not compiled
+linux	CVE-2026-98134	Medium	not compiled
+linux	CVE-2026-98156	High	not compiled
+linux	CVE-2026-98161	Medium	not compiled
+linux	CVE-2026-98162	Medium	not compiled
+linux	CVE-2026-98273	Unknown	not compiled
+linux	CVE-2026-98277	Unknown	not compiled
+linux	CVE-2026-98279	Unknown	not compiled
+linux	CVE-2026-98284	Unknown	open
+linux	CVE-2026-98285	Unknown	not compiled
+linux	CVE-2026-98286	Unknown	not compiled
+linux	CVE-2026-98288	Unknown	not compiled
+linux	CVE-2026-98289	Unknown	open
+linux	CVE-2026-98292	Unknown	not compiled
+linux	CVE-2026-98294	Unknown	not compiled
+linux	CVE-2026-98296	Unknown	not compiled
+linux	CVE-2026-98304	Unknown	not compiled
+linux	CVE-2026-98313	Unknown	not compiled
+linux	CVE-2026-98317	Unknown	open
+linux	CVE-2026-98321	Unknown	not compiled
+linux	CVE-2026-98330	High	not compiled
+linux	CVE-2026-98332	Unknown	not compiled
+linux	CVE-2026-98333	Unknown	not compiled
+linux	CVE-2026-98338	Unknown	not compiled
+linux	CVE-2026-98341	High	not compiled
+linux	CVE-2026-98355	Unknown	not compiled
+linux	CVE-2026-98364	High	not compiled
+linux	CVE-2026-98376	High	not compiled
+linux	CVE-2026-98393	Unknown	open
+linux	CVE-2026-98420	Unknown	not compiled
+linux	CVE-2026-98424	Unknown	not compiled
+linux	CVE-2026-98427	Unknown	not compiled
+linux	CVE-2026-98431	Unknown	not compiled
+linux	CVE-2026-98444	Unknown	not compiled
+linux	CVE-2026-98471	High	not compiled
+linux	CVE-2026-98551	Unknown	open
+linux	CVE-2026-98556	Unknown	not compiled
+linux	CVE-2026-98558	Unknown	open
+linux	CVE-2026-98570	Unknown	open
+linux	CVE-2026-98589	Unknown	not compiled
+linux	CVE-2026-98598	Unknown	open
+linux	CVE-2026-98599	Unknown	not compiled
+linux	CVE-2026-98616	Unknown	not compiled
+linux	CVE-2026-98628	Unknown	open
+linux	CVE-2026-98652	Unknown	not compiled
+linux	CVE-2026-98740	Unknown	not compiled
+linux	CVE-2026-98747	Unknown	open
+linux	CVE-2026-98789	Unknown	not compiled
+linux	CVE-2026-98795	Unknown	not compiled
+linux	CVE-2026-98799	Unknown	open
+linux	CVE-2026-98800	Unknown	open
+linux	CVE-2026-98802	Unknown	not compiled
+linux	CVE-2026-98803	Unknown	not compiled
+linux	CVE-2026-98810	Unknown	not compiled
+linux	CVE-2026-98813	Unknown	not compiled
+linux	CVE-2026-98814	Unknown	not compiled
+linux	CVE-2026-98815	Unknown	not compiled
+linux	CVE-2026-98816	Unknown	open
+linux	CVE-2026-98820	Unknown	open
+linux	CVE-2026-98824	Unknown	not compiled
+linux	CVE-2026-98829	Unknown	not compiled
+linux	CVE-2026-98834	Unknown	not compiled
+linux	CVE-2026-98839	Unknown	open
+linux	CVE-2026-98843	Unknown	not compiled
+linux	CVE-2026-98875	Unknown	not compiled
+linux	CVE-2026-98897	Unknown	not compiled
+linux	CVE-2026-98914	Unknown	not compiled
+linux	CVE-2026-98917	Unknown	not compiled
+linux	CVE-2026-98924	Unknown	open
+linux	CVE-2026-98926	Unknown	not compiled
+linux	CVE-2026-98929	Unknown	not compiled
+linux	CVE-2026-98932	High	not compiled
+linux	CVE-2026-98946	Unknown	not compiled
+linux	CVE-2026-98951	Unknown	not compiled
+linux	CVE-2026-98954	Unknown	open
+linux	CVE-2026-98958	Unknown	not compiled
+linux	CVE-2026-98966	Unknown	not compiled
+linux	CVE-2026-98972	Unknown	not compiled
+linux	CVE-2026-98983	Unknown	open
+linux	CVE-2026-98999	High	not compiled
+linux	CVE-2026-99125	Unknown	not compiled
+linux	CVE-2026-99189	Unknown	not compiled
+linux	CVE-2026-99208	Unknown	not compiled
+linux	CVE-2026-99209	Unknown	not compiled
+linux	CVE-2026-99215	Unknown	open
+linux	CVE-2026-99294	Unknown	not compiled
+linux	CVE-2026-99349	Unknown	not compiled
+linux	CVE-2026-99369	Unknown	not compiled
+linux	CVE-2026-99380	High	not compiled
+linux	CVE-2026-99381	Unknown	not compiled
+linux	CVE-2026-99383	High	not compiled
+linux	CVE-2026-99447	Unknown	not compiled
+linux	CVE-2026-99472	High	not compiled
+linux	CVE-2026-99493	Unknown	not compiled
+linux	CVE-2026-99495	Unknown	not compiled
+linux	CVE-2026-99522	Unknown	not compiled
+linux	CVE-2026-99571	Unknown	not compiled
+linux	CVE-2026-99586	High	not compiled
+linux	CVE-2026-99652	Unknown	open
+linux	CVE-2026-99664	Unknown	open
+linux	CVE-2026-99665	Unknown	not compiled
+linux	CVE-2026-99679	Critical	not compiled
+linux	CVE-2026-99701	Unknown	open
+linux	CVE-2026-99792	High	not compiled
+linux	CVE-2026-99860	Unknown	open
+linux	CVE-2026-99873	Unknown	not compiled
+linux	CVE-2026-99881	Unknown	not compiled
+linux	CVE-2026-99906	High	not compiled
+linux	CVE-2026-99934	Unknown	open
+linux	CVE-2026-99975	Unknown	open
+tar	CVE-2026-18477	Medium	build tool
+tar	CVE-2026-18508	Medium	build tool
+tar	CVE-2026-5704	Medium	build tool
+util-linux	CVE-2026-13595	Medium	build tool
+util-linux	CVE-2026-27456	Medium	build tool
+util-linux	CVE-2026-3184	Medium	build tool
+util-linux	CVE-2026-53612	High	build tool
+util-linux	CVE-2026-53613	High	build tool
+util-linux	CVE-2026-53614	High	build tool
+util-linux	CVE-2026-53615	High	build tool
+util-linux	CVE-2026-76642	High	build tool

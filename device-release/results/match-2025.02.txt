@@ -1,0 +1,6 @@
+linux: list 6.12.19, device 6.12.19, same
+busybox: list 1.37.0, device v1.37.0, same
+libopenssl: list 3.4.1, device 3.4.1, same
+libcurl: list 8.12.1, device 8.12.1, same
+dropbear: list 2024.86, device Dropbear v2024.86, same
+C library in the list: ['toolchain-external-bootlin 2024.05-1'] | on the device: /lib/libc.so.6 GNU C Library (Buildroot) stable release version 2.39.

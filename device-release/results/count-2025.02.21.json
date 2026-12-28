@@ -1,0 +1,29 @@
+{
+ "components_on_device": 14,
+ "build_tools_in_list": 20,
+ "findings": 1654,
+ "findings_in_build_tools": 14,
+ "apps": 4,
+ "apps_patched": 3,
+ "apps_open": 1,
+ "apps_open_high": [
+  "dropbear CVE-2026-151151 High"
+ ],
+ "kernel": 1636,
+ "kernel_labels": {
+  "open": 284,
+  "open, no file named": 68,
+  "not compiled": 1284
+ },
+ "kernel_open_high": 98,
+ "kernel_source_files_compiled": 3382,
+ "per_component": {
+  "linux": 1636,
+  "util-linux": 8,
+  "tar": 3,
+  "busybox": 3,
+  "bison": 2,
+  "flex": 1,
+  "dropbear": 1
+ }
+}

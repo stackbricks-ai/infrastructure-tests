@@ -1,0 +1,7 @@
+DEVICE kernel 6.12.19
+DEVICE busybox v1.37.0
+DEVICE openssl 3.4.1
+DEVICE curl 8.12.1
+DEVICE dropbear Dropbear v2024.86
+DEVICE libc /lib/libc.so.6 GNU C Library (Buildroot) stable release version 2.39.
+DEVICE ready

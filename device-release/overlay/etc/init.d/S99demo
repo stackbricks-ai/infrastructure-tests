@@ -1,0 +1,11 @@
+#!/bin/sh
+# Prints what is really on the device, then switches it off.
+[ "$1" = start ] || exit 0
+echo "DEVICE kernel $(uname -r)"
+echo "DEVICE busybox $(busybox | head -1 | cut -d' ' -f2)"
+echo "DEVICE openssl $(openssl version | cut -d' ' -f2)"
+echo "DEVICE curl $(curl --version | head -1 | cut -d' ' -f2)"
+echo "DEVICE dropbear $(dropbear -V 2>&1 | tr -d '\r' | tail -1)"
+echo "DEVICE libc $(ls /lib/libc.so.* /lib/libc-*.so 2>/dev/null | tr '\n' ' ')$(strings /lib/libc.so.6 2>/dev/null | grep -m1 'GNU C Library')"
+echo "DEVICE ready"
+poweroff

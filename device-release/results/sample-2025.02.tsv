@@ -1,0 +1,35 @@
+not compiled	CVE-2026-138933	Unknown	drm/msm/dsi: Fix VM leak in dsi_tx_buf_alloc_6g()	files: drivers/gpu/drm/msm/dsi/dsi_host.c	in this kernel: none
+not compiled	CVE-2026-139414	High	RDMA/efa: Fix race between admin command timeout and completion	files: drivers/infiniband/hw/efa/efa_com.c	in this kernel: none
+not compiled	CVE-2026-99776	Unknown	net/9p/usbg: clear stale client pointer on close	files: net/9p/trans_usbg.c	in this kernel: none
+not compiled	CVE-2026-143614	Unknown	dma: swiotlb: Round restricted DMA pool size down to IO_TLB_SEGSIZE	files: kernel/dma/swiotlb.c	in this kernel: none
+not compiled	CVE-2026-31659	Critical	batman-adv: reject oversized global TT response buffers	files: net/batman-adv/translation-table.c	in this kernel: none
+not compiled	CVE-2026-139454	Unknown	cxl/port: Attach endpoints to a dport under the lock that pins it	files: drivers/cxl/core/port.c	in this kernel: none
+not compiled	CVE-2026-97454	High	ACPICA: add boundary checks in acpi_ps_get_next_field()	files: drivers/acpi/acpica/psargs.c	in this kernel: none
+not compiled	CVE-2026-89750	High	tracing/user_events: Clear copied tracing state before fork duplication	files: kernel/trace/trace_events_user.c	in this kernel: none
+not compiled	CVE-2026-23348	Medium	cxl: Fix race of nvdimm_bus object when creating nvdimm objects	files: drivers/cxl/core/pmem.c, drivers/cxl/cxl.h, drivers/cxl/pmem.c	in this kernel: none
+not compiled	CVE-2026-23407	High	apparmor: fix missing bounds check on DEFAULT table in verify_dfa()	files: security/apparmor/match.c	in this kernel: none
+not compiled	CVE-2026-139760	Unknown	wifi: mac80211: fix unauthorised port check for encap offload	files: net/mac80211/tx.c	in this kernel: none
+not compiled	CVE-2026-80707	High	can: j1939: transport: j1939_session_fresh_new(): initialize receive buffer	files: net/can/j1939/transport.c	in this kernel: none
+not compiled	CVE-2026-143227	Unknown	ice: xsk: free stashed Rx frame when cleaning the ring	files: drivers/net/ethernet/intel/ice/ice_xsk.c	in this kernel: none
+not compiled	CVE-2026-139418	Unknown	platform/olpc: Reserve space for a string terminator	files: drivers/platform/olpc/olpc-ec.c	in this kernel: none
+not compiled	CVE-2026-145971	Unknown	userfaultfd: clear the inherited uffd bit in move_swap_pte()	files: mm/userfaultfd.c	in this kernel: none
+not compiled	CVE-2026-23084	Medium	be2net: Fix NULL pointer dereference in be_cmd_get_mac_from_list	files: drivers/net/ethernet/emulex/benet/be_cmds.c	in this kernel: none
+not compiled	CVE-2025-38089	Medium	sunrpc: handle SVC_GARBAGE during svc auth processing as auth error	files: net/sunrpc/svc.c	in this kernel: none
+not compiled	CVE-2026-89500	High	ring-buffer: Make cpu_buffer::free_page a buffer_data_read_page	files: kernel/trace/ring_buffer.c	in this kernel: none
+not compiled	CVE-2026-43187	High	xfs: delete attr leaf freemap entries when empty	files: fs/xfs/libxfs/xfs_attr_leaf.c	in this kernel: none
+not compiled	CVE-2025-40010	Unknown	afs: Fix potential null pointer dereference in afs_put_server	files: fs/afs/server.c	in this kernel: none
+open	CVE-2025-40355	Unknown	sysfs: check visibility before changing group attribute ownership	files: fs/sysfs/group.c	in this kernel: fs/sysfs/group.c
+open	CVE-2026-74696	High	tcp: fix TFO max_qlen accounting across reuseport migration	files: net/ipv4/inet_connection_sock.c	in this kernel: net/ipv4/inet_connection_sock.c
+open	CVE-2026-46093	High	mm/vmalloc: take vmap_purge_lock in shrinker	files: mm/vmalloc.c	in this kernel: mm/vmalloc.c
+open	CVE-2026-139121	Critical	blk-mq: exit the hctxs of a queue under tag_list_lock	files: block/blk-mq.c	in this kernel: block/blk-mq.c
+open	CVE-2026-143152	Critical	tcp: do not coalesce segments after FIN	files: net/ipv4/tcp_input.c, net/ipv4/tcp_ipv4.c	in this kernel: net/ipv4/tcp_input.c, net/ipv4/tcp_ipv4.c
+open	CVE-2026-98537	Unknown	workqueue: Fix NULL current_pwq deref in flush dependency check	files: kernel/workqueue.c	in this kernel: kernel/workqueue.c
+open	CVE-2026-98838	Unknown	vt: skip screen update for DEC alignment test on backgroup consoles	files: drivers/tty/vt/vt.c	in this kernel: drivers/tty/vt/vt.c
+open	CVE-2026-23449	High	net/sched: teql: Fix double-free in teql_master_xmit	files: include/net/sch_generic.h, net/sched/sch_generic.c, net/sched/sch_teql.c	in this kernel: include/net/sch_generic.h, net/sched/sch_generic.c
+open	CVE-2026-146064	Unknown	lib/buildid: Limit the number of ELF notes per parse	files: lib/buildid.c	in this kernel: lib/buildid.c
+open	CVE-2026-90002	High	ftrace: Take trace_array reference before accessing its ftrace_ops	files: include/linux/ftrace.h, kernel/trace/ftrace.c, kernel/trace/trace.h, kernel/trace/trace_functions.c	in this kernel: include/linux/ftrace.h
+open, no file named	CVE-2020-10742	Medium	no record	files: 	in this kernel: none
+open, no file named	CVE-2021-3864	High	no record	files: 	in this kernel: none
+open, no file named	CVE-2016-3695	Medium	no record	files: 	in this kernel: none
+open, no file named	CVE-2022-3621	Medium	no record	files: 	in this kernel: none
+open, no file named	CVE-2022-3523	Medium	no record	files: 	in this kernel: none

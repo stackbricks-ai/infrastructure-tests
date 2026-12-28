@@ -1,0 +1,14 @@
+2025.02 component list	14 components on the device, 19 build tools	built in 950 seconds
+2025.02 applications	72 findings, 0 already patched, 72 open	42 open are high or critical
+2025.02 kernel	10345 findings, 9068 in code that is not on the device	1277 left, 454 high or critical
+2025.02 starts	7 lines from the device	pass
+2025.02 list matches the running device	5 of 5 versions	pass
+2025.02.21 component list	14 components on the device, 20 build tools	built in 1060 seconds
+2025.02.21 applications	4 findings, 3 already patched, 1 open	1 open are high or critical
+2025.02.21 kernel	1636 findings, 1284 in code that is not on the device	352 left, 98 high or critical
+2025.02.21 starts	7 lines from the device	pass
+2025.02.21 list matches the running device	5 of 5 versions	pass
+C library 2.39, missing from the list	46 findings, 19 high or critical	-
+genuine image	signature 0, checksums 0	pass
+image changed by one byte	signature 0, checksums 1	pass, change detected
+image and checksum list changed	signature 1	pass, change detected
