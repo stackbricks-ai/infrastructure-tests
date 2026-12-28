@@ -1,0 +1,7 @@
+# Old settings that this cluster still carries. Version 1.35 accepts them.
+featureGates: {TopologyAwareHints: true}                      # finished long ago, so people forget to remove it
+runtimeConfig: {"networking.k8s.io/v1beta1": "true"}          # a test version of an interface, switched on by hand
+kubeadmConfigPatches:
+- |
+  kind: KubeletConfiguration
+  featureGates: {GitRepoVolumeDriver: true}

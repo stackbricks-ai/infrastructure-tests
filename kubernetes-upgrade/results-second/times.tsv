@@ -1,0 +1,6 @@
+programs downloaded	15	
+second cluster ready	129	v1.36.4, address 172.18.251.10
+moved to the second cluster: seconds until the last request to the cluster being left	26	addresses remembered for 30 s
+way back to the first cluster: seconds until the last request to the cluster being left	25	addresses remembered for 30 s
+moved again: seconds until the last request to the cluster being left	23	addresses remembered for 30 s
+whole trial	812	

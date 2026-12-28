@@ -1,0 +1,12 @@
+part	requests	not answered	breaks, seconds each
+before	240	0	-
+backup	94	0	-
+control plane upgraded	521	251	72.9, 43.6
+machine of the control plane	147	13	4.9
+shop-worker upgraded	517	0	-
+shop-worker2 upgraded	430	0	-
+after the upgrade	209	0	-
+shop-worker back	419	0	-
+shop-worker2 back	429	0	-
+control plane from the backup	219	41	12.0
+after the way back	262	0	-

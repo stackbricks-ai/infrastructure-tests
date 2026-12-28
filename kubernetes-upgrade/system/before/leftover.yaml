@@ -1,0 +1,13 @@
+# 8. A security tool was removed, but its rule stayed. Every new program in "office" is now refused. The ones that run already keep running, so nobody notices.
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingWebhookConfiguration
+metadata: {name: old-policy}
+webhooks:
+- name: pods.old-policy.test
+  clientConfig: {service: {name: old-policy, namespace: old-policy, path: /}}
+  failurePolicy: Fail
+  sideEffects: None
+  timeoutSeconds: 5
+  admissionReviewVersions: [v1]
+  namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: office}}
+  rules: [{apiGroups: [""], apiVersions: [v1], operations: [CREATE], resources: [pods]}]

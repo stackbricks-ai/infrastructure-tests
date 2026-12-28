@@ -1,0 +1,5 @@
+# Ingress NGINX as many companies run it: two copies, the default settings, the visitor's address kept.
+controller:
+  replicaCount: 2
+  service: {externalTrafficPolicy: Local}
+  resources: {requests: {cpu: 100m, memory: 128Mi}}

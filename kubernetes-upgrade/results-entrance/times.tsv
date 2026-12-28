@@ -1,0 +1,19 @@
+programs downloaded	20	
+test system with problems ready	54	
+check before the corrections	11	exit 1
+corrections made	159	
+check after the corrections	6	exit 0
+backup taken	4	database 23300 kB
+new images fetched in advance	10	
+control plane upgraded	183	v1.36.4
+machine of the control plane upgraded	19	
+shop-worker upgraded	82	of which 77 s to empty it
+shop-worker2 upgraded	40	of which 38 s to empty it
+whole upgrade	387	with pauses of 15 s after each machine
+shop-worker back	44	
+shop-worker2 back	49	
+database unpacked beside the running one	1	
+control plane answers again	24	v1.35.8
+every program complete again	51	
+whole way back	175	
+whole trial	1516	exit 0

@@ -1,0 +1,14 @@
+cluster built	65	Kubernetes v1.35.8, 3 machines
+shop, test copy and Ingress NGINX ready	38	registry.k8s.io/ingress-nginx/controller:v1.15.1
+all questions before the change	180	shop and test copy
+new gateway ready beside the old one	35	docker.io/envoyproxy/envoy:distroless-v1.40.2@sha256:09ca6f2140a61ad8df11779a4a30d52b48433d444466328494f9188c9c35eded docker.io/envoyproxy/gateway:v1.10.1
+converter without corrections: questions with another answer	34	of 61
+all questions through the new gateway	71	shop and test copy
+move allowed by the comparison	1	1 means that every difference is on the accepted list
+test copy: seconds until the last request through the old gateway	30	addresses remembered for 30 s
+shop: seconds until the last request through the old gateway	50	addresses remembered for 30 s
+way back: seconds until the last request through the new gateway	51	addresses remembered for 30 s
+shop again: seconds until the last request through the old gateway	27	addresses remembered for 30 s
+requests at the old gateway in its last 30 seconds	0	
+old gateway removed	24	objects left: 0
+whole trial	1083	

@@ -1,0 +1,6 @@
+Gateway	http	Programmed	True	Sending translated listener configuration to the data plane
+Gateway	http	Accepted	True	Listener has been successfully translated
+Gateway	http	ResolvedRefs	True	Listener references have been resolved
+Gateway	https	Programmed	True	Sending translated listener configuration to the data plane
+Gateway	https	Accepted	True	Listener has been successfully translated
+Gateway	https	ResolvedRefs	True	Listener references have been resolved

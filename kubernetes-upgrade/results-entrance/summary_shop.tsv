@@ -1,0 +1,215 @@
+part	seconds	requests	failed	through old	through new	slowest 1 in 100, ms	slowest, ms	customers with a changed cart
+before	60	1200	0	0	1200	61	85	0
+backup	20	402	0	0	402	98	208	0
+control plane upgraded	183	3670	0	0	3670	69	296	0
+machine of the control plane	34	689	0	0	689	100	144	0
+shop-worker upgraded	97	1947	0	0	1947	83	122	11
+shop-worker2 upgraded	56	1114	0	0	1114	125	226	30
+after the upgrade	54	1092	0	0	1092	68	170	0
+shop-worker back	59	1177	0	0	1177	128	220	30
+shop-worker2 back	64	1288	0	0	1288	128	170	30
+control plane from the backup	43	948	240	0	948	10050	10079	30
+after the way back	134	2681	11	0	2681	66	10020	0
+all	814	16208	251	0	16208	5172	10079	30
+
+failed requests
+1798418107.27	cart	new	0	0.092	RemoteDisconnected Remote end closed connection without response
+1798418107.34	upload	new	0	0.104	BrokenPipeError [Errno 32] Broken pipe
+1798418107.49	cart	new	0	0.117	ConnectionResetError [Errno 104] Connection reset by peer
+1798418107.37	cart	new	0	0.235	ConnectionResetError [Errno 104] Connection reset by peer
+1798418107.44	signed in	new	0	0.182	ConnectionResetError [Errno 104] Connection reset by peer
+1798418107.54	not signed in	new	0	0.188	ConnectionResetError [Errno 104] Connection reset by peer
+1798418107.66	cart	new	0	0.061	ConnectionResetError [Errno 104] Connection reset by peer
+1798418107.64	old link	new	0	0.097	ConnectionResetError [Errno 104] Connection reset by peer
+1798418107.56	cart	new	0	0.171	ConnectionResetError [Errno 104] Connection reset by peer
+1798418107.74	plain address	new	0	0.000	ConnectionRefusedError [Errno 111] Connection refused
+1798418107.78	cart	new	0	0.019	ConnectionRefusedError [Errno 111] Connection refused
+1798418107.84	home	new	0	0.024	ConnectionRefusedError [Errno 111] Connection refused
+1798418107.88	cart	new	0	0.026	ConnectionRefusedError [Errno 111] Connection refused
+1798418107.94	catalog	new	0	0.046	ConnectionRefusedError [Errno 111] Connection refused
+1798418107.97	cart	new	0	0.039	ConnectionRefusedError [Errno 111] Connection refused
+1798418108.04	rewrite	new	0	0.033	ConnectionRefusedError [Errno 111] Connection refused
+1798418108.08	cart	new	0	0.019	ConnectionRefusedError [Errno 111] Connection refused
+1798418108.14	upload	new	0	0.025	ConnectionRefusedError [Errno 111] Connection refused
+1798418108.18	cart	new	0	0.047	ConnectionRefusedError [Errno 111] Connection refused
+1798418108.24	signed in	new	0	0.042	ConnectionRefusedError [Errno 111] Connection refused
+1798418108.27	cart	new	0	0.026	ConnectionRefusedError [Errno 111] Connection refused
+1798418108.34	not signed in	new	0	0.032	ConnectionRefusedError [Errno 111] Connection refused
+1798418108.38	cart	new	0	0.028	ConnectionRefusedError [Errno 111] Connection refused
+1798418108.44	old link	new	0	0.053	ConnectionRefusedError [Errno 111] Connection refused
+1798418108.47	cart	new	0	0.034	ConnectionRefusedError [Errno 111] Connection refused
+1798418108.54	plain address	new	0	0.004	ConnectionRefusedError [Errno 111] Connection refused
+1798418108.59	cart	new	0	0.034	ConnectionRefusedError [Errno 111] Connection refused
+1798418108.64	home	new	0	0.023	ConnectionRefusedError [Errno 111] Connection refused
+1798418108.69	cart	new	0	0.034	ConnectionRefusedError [Errno 111] Connection refused
+1798418108.74	catalog	new	0	0.075	ConnectionRefusedError [Errno 111] Connection refused
+1798418108.78	cart	new	0	0.032	ConnectionRefusedError [Errno 111] Connection refused
+1798418108.84	rewrite	new	0	0.026	ConnectionRefusedError [Errno 111] Connection refused
+1798418108.88	cart	new	0	0.036	ConnectionRefusedError [Errno 111] Connection refused
+1798418108.94	upload	new	0	0.019	ConnectionRefusedError [Errno 111] Connection refused
+1798418109.00	cart	new	0	0.030	ConnectionRefusedError [Errno 111] Connection refused
+1798418109.04	signed in	new	0	0.020	ConnectionRefusedError [Errno 111] Connection refused
+1798418109.07	cart	new	0	0.014	ConnectionRefusedError [Errno 111] Connection refused
+1798418109.14	not signed in	new	0	0.017	ConnectionRefusedError [Errno 111] Connection refused
+1798418109.18	cart	new	0	0.025	ConnectionRefusedError [Errno 111] Connection refused
+1798418109.24	old link	new	0	0.016	ConnectionRefusedError [Errno 111] Connection refused
+1798418109.27	cart	new	0	0.016	ConnectionRefusedError [Errno 111] Connection refused
+1798418109.34	plain address	new	0	0.001	ConnectionRefusedError [Errno 111] Connection refused
+1798418109.37	cart	new	0	0.015	ConnectionRefusedError [Errno 111] Connection refused
+1798418109.44	home	new	0	0.021	ConnectionRefusedError [Errno 111] Connection refused
+1798418109.47	cart	new	0	0.031	ConnectionRefusedError [Errno 111] Connection refused
+1798418109.54	catalog	new	0	0.021	ConnectionRefusedError [Errno 111] Connection refused
+1798418109.58	cart	new	0	0.018	ConnectionRefusedError [Errno 111] Connection refused
+1798418109.64	rewrite	new	0	0.019	ConnectionRefusedError [Errno 111] Connection refused
+1798418109.69	cart	new	0	0.021	ConnectionRefusedError [Errno 111] Connection refused
+1798418109.74	upload	new	0	0.033	ConnectionRefusedError [Errno 111] Connection refused
+1798418109.79	cart	new	0	0.022	ConnectionRefusedError [Errno 111] Connection refused
+1798418109.84	signed in	new	0	0.018	ConnectionRefusedError [Errno 111] Connection refused
+1798418109.91	cart	new	0	0.043	ConnectionRefusedError [Errno 111] Connection refused
+1798418109.95	not signed in	new	0	0.043	ConnectionRefusedError [Errno 111] Connection refused
+1798418109.98	cart	new	0	0.056	ConnectionRefusedError [Errno 111] Connection refused
+1798418110.04	old link	new	0	0.022	ConnectionRefusedError [Errno 111] Connection refused
+1798418110.09	cart	new	0	0.029	ConnectionRefusedError [Errno 111] Connection refused
+1798418110.14	plain address	new	0	0.000	ConnectionRefusedError [Errno 111] Connection refused
+1798418110.19	cart	new	0	0.014	ConnectionRefusedError [Errno 111] Connection refused
+1798418110.24	home	new	0	0.032	ConnectionRefusedError [Errno 111] Connection refused
+1798418110.27	cart	new	0	0.058	ConnectionRefusedError [Errno 111] Connection refused
+1798418110.34	catalog	new	0	0.034	ConnectionRefusedError [Errno 111] Connection refused
+1798418110.37	cart	new	0	0.028	ConnectionRefusedError [Errno 111] Connection refused
+1798418110.44	rewrite	new	0	0.024	ConnectionRefusedError [Errno 111] Connection refused
+1798418110.49	cart	new	0	0.023	ConnectionRefusedError [Errno 111] Connection refused
+1798418110.54	upload	new	0	0.019	ConnectionRefusedError [Errno 111] Connection refused
+1798418110.56	cart	new	0	0.022	ConnectionRefusedError [Errno 111] Connection refused
+1798418110.64	signed in	new	0	0.017	ConnectionRefusedError [Errno 111] Connection refused
+1798418110.66	cart	new	0	0.020	ConnectionRefusedError [Errno 111] Connection refused
+1798418110.74	not signed in	new	0	0.030	ConnectionRefusedError [Errno 111] Connection refused
+1798418110.78	cart	new	0	0.033	ConnectionRefusedError [Errno 111] Connection refused
+1798418110.84	old link	new	0	0.018	ConnectionRefusedError [Errno 111] Connection refused
+1798418110.88	cart	new	0	0.026	ConnectionRefusedError [Errno 111] Connection refused
+1798418110.94	plain address	new	0	0.001	ConnectionRefusedError [Errno 111] Connection refused
+1798418110.97	cart	new	0	0.025	ConnectionRefusedError [Errno 111] Connection refused
+1798418111.04	home	new	0	0.020	ConnectionRefusedError [Errno 111] Connection refused
+1798418111.08	cart	new	0	0.022	ConnectionRefusedError [Errno 111] Connection refused
+1798418111.14	catalog	new	0	0.021	ConnectionRefusedError [Errno 111] Connection refused
+1798418111.18	cart	new	0	0.025	ConnectionRefusedError [Errno 111] Connection refused
+1798418111.24	rewrite	new	0	0.023	ConnectionRefusedError [Errno 111] Connection refused
+1798418111.27	cart	new	0	0.023	ConnectionRefusedError [Errno 111] Connection refused
+1798418111.34	upload	new	0	0.021	ConnectionRefusedError [Errno 111] Connection refused
+1798418111.38	cart	new	0	0.016	ConnectionRefusedError [Errno 111] Connection refused
+1798418111.44	signed in	new	0	0.023	ConnectionRefusedError [Errno 111] Connection refused
+1798418111.47	cart	new	0	0.020	ConnectionRefusedError [Errno 111] Connection refused
+1798418111.54	not signed in	new	0	0.019	ConnectionRefusedError [Errno 111] Connection refused
+1798418111.59	cart	new	0	0.018	ConnectionRefusedError [Errno 111] Connection refused
+1798418111.64	old link	new	0	0.015	ConnectionRefusedError [Errno 111] Connection refused
+1798418111.69	cart	new	0	0.014	ConnectionRefusedError [Errno 111] Connection refused
+1798418111.74	plain address	new	0	0.001	ConnectionRefusedError [Errno 111] Connection refused
+1798418111.78	cart	new	0	0.012	ConnectionRefusedError [Errno 111] Connection refused
+1798418111.84	home	new	0	0.017	ConnectionRefusedError [Errno 111] Connection refused
+1798418111.88	cart	new	0	0.045	ConnectionRefusedError [Errno 111] Connection refused
+1798418111.94	catalog	new	0	0.040	ConnectionRefusedError [Errno 111] Connection refused
+1798418112.00	cart	new	0	0.032	ConnectionRefusedError [Errno 111] Connection refused
+1798418112.04	rewrite	new	0	0.042	ConnectionRefusedError [Errno 111] Connection refused
+1798418112.07	cart	new	0	0.039	ConnectionRefusedError [Errno 111] Connection refused
+1798418112.14	upload	new	0	0.029	ConnectionRefusedError [Errno 111] Connection refused
+1798418112.18	cart	new	0	0.059	ConnectionRefusedError [Errno 111] Connection refused
+1798418112.24	signed in	new	0	0.042	ConnectionRefusedError [Errno 111] Connection refused
+1798418112.27	cart	new	0	0.035	ConnectionRefusedError [Errno 111] Connection refused
+1798418112.34	not signed in	new	0	0.026	ConnectionRefusedError [Errno 111] Connection refused
+1798418112.37	cart	new	0	0.030	ConnectionRefusedError [Errno 111] Connection refused
+1798418112.44	old link	new	0	0.015	ConnectionRefusedError [Errno 111] Connection refused
+1798418112.47	cart	new	0	0.035	ConnectionRefusedError [Errno 111] Connection refused
+1798418112.54	plain address	new	0	0.002	ConnectionRefusedError [Errno 111] Connection refused
+1798418112.58	cart	new	0	0.028	ConnectionRefusedError [Errno 111] Connection refused
+1798418112.64	home	new	0	0.040	ConnectionRefusedError [Errno 111] Connection refused
+1798418112.69	cart	new	0	0.037	ConnectionRefusedError [Errno 111] Connection refused
+1798418112.74	catalog	new	0	0.021	ConnectionRefusedError [Errno 111] Connection refused
+1798418112.79	cart	new	0	0.040	ConnectionRefusedError [Errno 111] Connection refused
+1798418112.84	rewrite	new	0	0.022	ConnectionRefusedError [Errno 111] Connection refused
+1798418112.91	cart	new	0	0.011	ConnectionRefusedError [Errno 111] Connection refused
+1798418112.94	upload	new	0	0.022	ConnectionRefusedError [Errno 111] Connection refused
+1798418112.98	cart	new	0	0.033	ConnectionRefusedError [Errno 111] Connection refused
+1798418113.04	signed in	new	0	0.031	ConnectionRefusedError [Errno 111] Connection refused
+1798418113.09	cart	new	0	0.031	ConnectionRefusedError [Errno 111] Connection refused
+1798418113.14	not signed in	new	0	0.018	ConnectionRefusedError [Errno 111] Connection refused
+1798418113.19	cart	new	0	0.021	ConnectionRefusedError [Errno 111] Connection refused
+1798418113.24	old link	new	0	0.018	ConnectionRefusedError [Errno 111] Connection refused
+1798418113.27	cart	new	0	0.020	ConnectionRefusedError [Errno 111] Connection refused
+1798418113.34	plain address	new	0	0.001	ConnectionRefusedError [Errno 111] Connection refused
+1798418113.37	cart	new	0	0.019	ConnectionRefusedError [Errno 111] Connection refused
+1798418113.44	home	new	0	0.018	ConnectionRefusedError [Errno 111] Connection refused
+1798418113.56	cart	new	0	0.021	ConnectionRefusedError [Errno 111] Connection refused
+1798418113.66	cart	new	0	0.021	ConnectionRefusedError [Errno 111] Connection refused
+1798418113.78	cart	new	0	0.026	ConnectionRefusedError [Errno 111] Connection refused
+1798418113.49	cart	new	0	10.027	TimeoutError timed out
+1798418113.54	catalog	new	0	10.033	TimeoutError timed out
+1798418113.64	rewrite	new	0	10.032	TimeoutError timed out
+1798418113.74	upload	new	0	10.031	TimeoutError timed out
+1798418113.84	signed in	new	0	10.030	TimeoutError timed out
+1798418113.88	cart	new	0	10.031	TimeoutError timed out
+1798418113.94	not signed in	new	0	10.028	TimeoutError timed out
+1798418113.97	cart	new	0	10.050	TimeoutError timed out
+1798418114.04	old link	new	0	10.038	TimeoutError timed out
+1798418114.08	cart	new	0	10.024	TimeoutError timed out
+1798418114.14	plain address	new	0	10.011	TimeoutError timed out
+1798418114.18	cart	new	0	10.020	TimeoutError timed out
+1798418114.24	home	new	0	10.023	TimeoutError timed out
+1798418114.27	cart	new	0	10.033	TimeoutError timed out
+1798418114.34	catalog	new	0	10.023	TimeoutError timed out
+1798418114.38	cart	new	0	10.025	TimeoutError timed out
+1798418114.44	rewrite	new	0	10.037	TimeoutError timed out
+1798418114.47	cart	new	0	10.031	TimeoutError timed out
+1798418114.54	upload	new	0	10.043	TimeoutError timed out
+1798418114.59	cart	new	0	10.042	TimeoutError timed out
+1798418114.64	signed in	new	0	10.043	TimeoutError timed out
+1798418114.69	cart	new	0	10.050	TimeoutError timed out
+1798418114.74	not signed in	new	0	10.059	TimeoutError timed out
+1798418114.78	cart	new	0	10.041	TimeoutError timed out
+1798418114.84	old link	new	0	10.042	TimeoutError timed out
+1798418114.89	cart	new	0	10.066	TimeoutError timed out
+1798418114.94	plain address	new	0	10.018	TimeoutError timed out
+1798418115.00	cart	new	0	10.040	TimeoutError timed out
+1798418115.04	home	new	0	10.035	TimeoutError timed out
+1798418115.07	cart	new	0	10.034	TimeoutError timed out
+1798418115.14	catalog	new	0	10.028	TimeoutError timed out
+1798418115.18	cart	new	0	10.026	TimeoutError timed out
+1798418115.24	rewrite	new	0	10.033	TimeoutError timed out
+1798418115.28	cart	new	0	10.037	TimeoutError timed out
+1798418115.34	upload	new	0	10.025	TimeoutError timed out
+1798418115.37	cart	new	0	10.031	TimeoutError timed out
+1798418115.44	signed in	new	0	10.030	TimeoutError timed out
+1798418115.47	cart	new	0	10.042	TimeoutError timed out
+1798418115.54	not signed in	new	0	10.024	TimeoutError timed out
+1798418115.58	cart	new	0	10.024	TimeoutError timed out
+1798418115.64	old link	new	0	10.026	TimeoutError timed out
+1798418115.69	cart	new	0	10.020	TimeoutError timed out
+1798418115.74	plain address	new	0	10.010	TimeoutError timed out
+1798418115.79	cart	new	0	10.033	TimeoutError timed out
+1798418115.84	home	new	0	10.035	TimeoutError timed out
+1798418115.91	cart	new	0	10.039	TimeoutError timed out
+1798418115.94	catalog	new	0	10.058	TimeoutError timed out
+1798418115.98	cart	new	0	10.050	TimeoutError timed out
+1798418116.04	rewrite	new	0	10.038	TimeoutError timed out
+1798418116.09	cart	new	0	10.027	TimeoutError timed out
+1798418116.14	upload	new	0	10.050	TimeoutError timed out
+1798418116.19	cart	new	0	10.036	TimeoutError timed out
+1798418116.24	signed in	new	0	10.046	TimeoutError timed out
+1798418116.27	cart	new	0	10.046	TimeoutError timed out
+1798418116.34	not signed in	new	0	10.044	TimeoutError timed out
+1798418116.38	cart	new	0	10.032	TimeoutError timed out
+1798418116.44	old link	new	0	10.042	TimeoutError timed out
+1798418116.54	plain address	new	0	10.015	TimeoutError timed out
+1798418116.56	cart	new	0	10.041	TimeoutError timed out
+1798418116.67	cart	new	0	10.029	TimeoutError timed out
+1798418116.64	home	new	0	10.060	TimeoutError timed out
+1798418116.74	catalog	new	0	10.079	TimeoutError timed out
+1798418116.78	cart	new	0	10.042	TimeoutError timed out
+1798418116.84	rewrite	new	0	10.061	TimeoutError timed out
+1798418116.94	upload	new	0	10.056	TimeoutError timed out
+1798418117.04	signed in	new	0	10.067	TimeoutError timed out
+1798418117.14	not signed in	new	0	10.065	TimeoutError timed out
+1798418117.24	old link	new	0	10.050	TimeoutError timed out
+1798418117.34	plain address	new	0	10.011	TimeoutError timed out
+1798418117.44	home	new	0	10.030	TimeoutError timed out
+1798418117.54	catalog	new	0	10.027	TimeoutError timed out
+1798418117.64	rewrite	new	0	10.026	TimeoutError timed out
+1798418117.74	upload	new	0	10.044	TimeoutError timed out

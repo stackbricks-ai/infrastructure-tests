@@ -1,0 +1,85 @@
+61 questions, 40 same, 21 different
+
+[redirects] plain address goes to the secure one
+  before: 308 to https://{shop}
+  after:  308 to https://{shop}/
+
+[redirects] www, plain
+  before: 308 to http://{shop}:80/catalog
+  after:  308 to https://www.{shop}/catalog
+
+[redirects] www, secure
+  before: 308 to https://{shop}:443/catalog?page=2
+  after:  308 to https://{shop}/catalog?page=2
+
+[redirects] two slashes
+  before: 200 shop got GET //catalog
+  after:  200 shop got GET /catalog
+
+[timeouts] 9 s where 4 s are allowed
+  before: 504 after about 12 s
+  after:  504 after about 4 s
+
+[certificate] HTTP/2 offered
+  before: h2
+  after:  http/1.1
+
+[sign-in] no password
+  before: 401 Basic realm="Shop office"
+  after:  401 Basic realm="https://{shop}/admin"
+
+[sign-in] wrong password
+  before: 401 Basic realm="Shop office"
+  after:  401 Basic realm="https://{shop}/admin"
+
+[sign-in] page below, no password
+  before: 401 Basic realm="Shop office"
+  after:  401 Basic realm="https://{shop}/admin/orders"
+
+[sign-in] capital letter, no password
+  before: 401 Basic realm="Shop office"
+  after:  401 Basic realm="https://{shop}/Admin"
+
+[sign-in] longer word, no password
+  before: 401 Basic realm="Shop office"
+  after:  401 Basic realm="https://{shop}/administrator"
+
+[sign-in] two slashes, no password
+  before: 401 Basic realm="Shop office"
+  after:  401 Basic realm="https://{shop}/admin"
+
+[sign-in] through another page, no password
+  before: 401 Basic realm="Shop office"
+  after:  401 Basic realm="https://{shop}/admin"
+
+[sign-in] coded letter, no password
+  before: 401 Basic realm="Shop office"
+  after:  401 Basic realm="https://{shop}/admin"
+
+[sign-in] coded slash, no password
+  before: 401 Basic realm="Shop office"
+  after:  307 to /admin/orders
+
+[sign-in] the shop sees who signed in
+  before: no
+  after:  yes
+
+[sticky sessions] cookie
+  before: shop-cart HttpOnly Max-Age=3600 Path=/cart Secure
+  after:  shop-cart-2 HttpOnly Max-Age=3600 Path=/
+
+[other] live connection (WebSocket)
+  before: 101 and a message
+  after:  403 no message
+
+[other] headers added for the shop
+  before: x-forwarded-for, x-forwarded-host, x-forwarded-port, x-forwarded-proto, x-forwarded-scheme, x-real-ip, x-request-id, x-scheme
+  after:  x-envoy-external-address, x-forwarded-for, x-forwarded-proto, x-real-ip, x-request-id
+
+[other] headers in the answer
+  before: connection, strict-transport-security
+  after:  server, strict-transport-security
+
+[other] unknown address, secure
+  before: TLSv1.3
+  after:  refused

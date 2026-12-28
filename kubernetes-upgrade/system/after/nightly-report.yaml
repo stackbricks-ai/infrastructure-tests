@@ -1,0 +1,7 @@
+# 9. The same job with the current interface.
+apiVersion: batch/v1
+kind: CronJob
+metadata: {name: nightly-report, namespace: office}
+spec:
+  schedule: "0 3 * * *"
+  jobTemplate: {spec: {template: {spec: {restartPolicy: Never, containers: [{name: report, image: python:3.13-alpine, command: [echo, done]}]}}}}

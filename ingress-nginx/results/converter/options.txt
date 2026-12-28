@@ -1,0 +1,15 @@
+  -A, --all-namespaces                       If present, list the requested object(s) across all namespaces. Namespace in current context is ignored even
+      --allow-experimental-gw-api            If present, the tool will include Experimental Gateway API fields (e.g. URLRewrite) in the output. Default is false.
+      --emitter standard                     If present, the tool will try to use the specified emitter to generate the Gateway API resources, supported values are [agentgateway airlock-microgateway e
+      --gce-gateway-class-name string        Provider-specific: gce. The name of the GatewayClass to use for the Gateway
+  -h, --help                                 help for print
+      --ingress-nginx-ingress-class string   Provider-specific: ingress-nginx. The name of the ingress class to select. Defaults to 'nginx' (default "nginx")
+      --input-file strings                   Path to manifest files. When set, the tool will read ingresses from the files instead of reading from the cluster. Supported files are yaml and json.
+  -n, --namespace string                     If present, the namespace scope for this CLI request.
+      --openapi3-backend string              Provider-specific: openapi3. The name of the backend service to use in the HTTPRoutes.
+      --openapi3-gateway-class-name string   Provider-specific: openapi3. The name of the gateway class to use in the Gateways.
+      --openapi3-gateway-tls-secret string   Provider-specific: openapi3. The name of the secret for the TLS certificate references in the Gateways.
+  -o, --output string                        Output format. One of: (yaml, json, kyaml). (default "yaml")
+      --providers strings                    If present, the tool will try to convert only resources related to the specified providers, supported values are [apisix cilium gce ingress-nginx istio kon
+      --kubeconfig string   The kubeconfig file to use when talking to the cluster. If the flag is not set, a set of standard locations can be searched for an existing kubeconfig file.
+      --no-color            Disable ANSI color codes in the output.

@@ -1,0 +1,137 @@
+# The same routes for the new gateway. (?i) and .* copy the old behaviour: capital letters do not matter and longer words match too.
+apiVersion: gateway.networking.k8s.io/v1beta1
+kind: ReferenceGrant
+metadata: {name: edge-certificate, namespace: $NS}
+spec:
+  from: [{group: gateway.networking.k8s.io, kind: Gateway, namespace: edge}]
+  to: [{group: "", kind: Secret, name: shop-tls}]
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata: {name: to-https, namespace: $NS}
+spec:
+  parentRefs: [{name: edge, namespace: edge, sectionName: http}]
+  hostnames: [$DOMAIN, help.$DOMAIN]
+  rules:
+  - filters: [{type: RequestRedirect, requestRedirect: {scheme: https, statusCode: 308}}]
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata: {name: www, namespace: $NS}
+spec:
+  parentRefs: [{name: edge, namespace: edge}]   # plain and secure
+  hostnames: [www.$DOMAIN]
+  rules:
+  - filters: [{type: RequestRedirect, requestRedirect: {scheme: https, hostname: $DOMAIN, statusCode: 308}}]
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata: {name: help, namespace: $NS}
+spec:
+  parentRefs: [{name: edge, namespace: edge, sectionName: https}]
+  hostnames: [help.$DOMAIN]
+  rules:
+  - name: slash
+    matches: [{path: {type: Exact, value: /guide}}]
+    filters: [{type: RequestRedirect, requestRedirect: {scheme: https, statusCode: 301, path: {type: ReplaceFullPath, replaceFullPath: /guide/}}}]
+  - name: guide
+    matches: [{path: {type: PathPrefix, value: /guide/}}]
+    backendRefs: [{name: shop, port: 80}]
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata: {name: shop, namespace: $NS}
+spec:
+  parentRefs: [{name: edge, namespace: edge, sectionName: https}]
+  hostnames: [$DOMAIN]
+  rules:
+  - name: old-catalog
+    matches: [{path: {type: RegularExpression, value: "(?i)/old-catalog.*"}}]
+    filters: [{type: RequestRedirect, requestRedirect: {scheme: https, hostname: $DOMAIN, statusCode: 301, path: {type: ReplaceFullPath, replaceFullPath: /catalog}}}]
+  - name: api
+    matches: [{path: {type: RegularExpression, value: "(?i)/api/v1(/.*)?"}}]
+    filters: [{type: ExtensionRef, extensionRef: {group: gateway.envoyproxy.io, kind: HTTPRouteFilter, name: api}}]
+    backendRefs: [{name: shop, port: 80}]
+  - name: upload
+    matches: [{path: {type: RegularExpression, value: "(?i)/upload.*"}}]
+    backendRefs: [{name: shop, port: 80}]
+  - name: quick
+    matches: [{path: {type: RegularExpression, value: "(?i)/quick.*"}}]
+    backendRefs: [{name: shop, port: 80}]
+  - name: reports
+    matches: [{path: {type: RegularExpression, value: "(?i)/reports.*"}}]
+    backendRefs: [{name: shop, port: 80}]
+  - name: admin
+    matches: [{path: {type: RegularExpression, value: "(?i)/admin.*"}}]
+    filters: [{type: RequestHeaderModifier, requestHeaderModifier: {remove: [Authorization]}}]   # the password stays at the gateway
+    backendRefs: [{name: shop, port: 80}]
+  - name: cart
+    matches: [{path: {type: RegularExpression, value: "(?i)/cart.*"}}]
+    backendRefs: [{name: shop, port: 80}]
+    sessionPersistence: {type: Cookie, sessionName: shop-cart-2, absoluteTimeout: 1h, cookieConfig: {lifetimeType: Permanent}}   # a new name, so the old cookie still works after a way back
+  - name: live
+    matches: [{path: {type: RegularExpression, value: "(?i)/live.*"}}]
+    backendRefs: [{name: shop, port: 80}]
+  - name: rest
+    matches: [{path: {type: PathPrefix, value: /}}]
+    backendRefs: [{name: shop, port: 80}]
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: HTTPRouteFilter
+metadata: {name: api, namespace: $NS}
+spec: {urlRewrite: {path: {type: ReplaceRegexMatch, replaceRegexMatch: {pattern: "(?i)^/api/v1/?(.*)$", substitution: '/\1'}}}}
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata: {name: admin, namespace: $NS}
+spec:
+  targetRefs: [{group: gateway.networking.k8s.io, kind: HTTPRoute, name: shop, sectionName: admin}]
+  basicAuth: {users: {name: admin-users-new}}
+---
+# Ingress NGINX limits every request to 1 MB and waits 60 seconds. The new gateway does neither by itself.
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: BackendTrafficPolicy
+metadata: {name: defaults, namespace: $NS}
+spec:
+  targetRefs:
+  - {group: gateway.networking.k8s.io, kind: HTTPRoute, name: shop}
+  - {group: gateway.networking.k8s.io, kind: HTTPRoute, name: help}
+  requestBuffer: {limit: 1Mi}
+  timeout: {http: {requestTimeout: 0s, streamIdleTimeout: 60s}}
+  retry: {numRetries: 2, retryOn: {triggers: [connect-failure, refused-stream]}}
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: BackendTrafficPolicy
+metadata: {name: upload, namespace: $NS}
+spec:
+  targetRefs: [{group: gateway.networking.k8s.io, kind: HTTPRoute, name: shop, sectionName: upload}]
+  requestBuffer: {limit: 2Mi}
+  timeout: {http: {requestTimeout: 0s, streamIdleTimeout: 60s}}
+  retry: {numRetries: 2, retryOn: {triggers: [connect-failure, refused-stream]}}
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: BackendTrafficPolicy
+metadata: {name: quick, namespace: $NS}
+spec:
+  targetRefs: [{group: gateway.networking.k8s.io, kind: HTTPRoute, name: shop, sectionName: quick}]
+  requestBuffer: {limit: 1Mi}
+  timeout: {http: {requestTimeout: 0s, streamIdleTimeout: 4s}}
+  retry: {numRetries: 2, retryOn: {triggers: [connect-failure, refused-stream]}}
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: BackendTrafficPolicy
+metadata: {name: reports, namespace: $NS}
+spec:
+  targetRefs: [{group: gateway.networking.k8s.io, kind: HTTPRoute, name: shop, sectionName: reports}]
+  requestBuffer: {limit: 1Mi}
+  timeout: {http: {requestTimeout: 0s, streamIdleTimeout: 90s}}
+  retry: {numRetries: 2, retryOn: {triggers: [connect-failure, refused-stream]}}
+---
+# A size limit makes the gateway refuse live connections (WebSocket) with 403, so their address has none.
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: BackendTrafficPolicy
+metadata: {name: live, namespace: $NS}
+spec:
+  targetRefs: [{group: gateway.networking.k8s.io, kind: HTTPRoute, name: shop, sectionName: live}]
+  timeout: {http: {requestTimeout: 0s, streamIdleTimeout: 60s}}
+  retry: {numRetries: 2, retryOn: {triggers: [connect-failure, refused-stream]}}

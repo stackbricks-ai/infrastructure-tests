@@ -1,0 +1,99 @@
+# The same programs after the corrections.
+apiVersion: v1
+kind: Namespace
+metadata: {name: office}
+---
+# 1. Reserves what it needs.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: search, namespace: office}
+spec:
+  selector: {matchLabels: {app: search}}
+  template:
+    metadata: {labels: {app: search}}
+    spec:
+      terminationGracePeriodSeconds: 2
+      containers: [{name: search, image: python:3.13-alpine, command: [sleep, infinity], resources: {requests: {cpu: 100m, memory: 64Mi}}}]
+---
+# 2. Two copies, of which one may stop at a time.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: payments, namespace: office}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: payments}}
+  template:
+    metadata: {labels: {app: payments}}
+    spec:
+      terminationGracePeriodSeconds: 2
+      containers: [{name: payments, image: python:3.13-alpine, command: [python, -m, http.server, "8000"], readinessProbe: {httpGet: {path: /, port: 8000}, periodSeconds: 2}, resources: {requests: {cpu: 50m, memory: 32Mi}}}]
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: {name: payments, namespace: office}
+spec: {maxUnavailable: 1, selector: {matchLabels: {app: payments}}}
+---
+# 3. A deployment starts it again on another machine.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: notes, namespace: office}
+spec:
+  selector: {matchLabels: {app: notes}}
+  template:
+    metadata: {labels: {app: notes}}
+    spec:
+      terminationGracePeriodSeconds: 2
+      containers: [{name: notes, image: python:3.13-alpine, command: [sleep, infinity], resources: {requests: {cpu: 10m, memory: 16Mi}}}]
+---
+# 4. Takes its pages from Git with a small program that runs before it starts.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: help-pages, namespace: office}
+spec:
+  selector: {matchLabels: {app: help-pages}}
+  template:
+    metadata: {labels: {app: help-pages}}
+    spec:
+      terminationGracePeriodSeconds: 2
+      initContainers:
+      - name: pages
+        image: alpine/git:v2.49.1
+        args: [clone, --depth=1, "https://github.com/stackbricks-ai/infrastructure-tests", /pages]
+        resources: {requests: {cpu: 10m, memory: 32Mi}}
+        volumeMounts: [{name: pages, mountPath: /pages}]
+      containers:
+      - name: web
+        image: python:3.13-alpine
+        command: [python, -m, http.server, "8000", -d, /pages]
+        readinessProbe: {httpGet: {path: /README.md, port: 8000}, periodSeconds: 2}
+        resources: {requests: {cpu: 10m, memory: 32Mi}}
+        volumeMounts: [{name: pages, mountPath: /pages}]
+      volumes: [{name: pages, emptyDir: {}}]
+---
+# 5. The same address range, written with the finished interface.
+apiVersion: networking.k8s.io/v1
+kind: ServiceCIDR
+metadata: {name: office}
+spec: {cidrs: [10.97.0.0/24]}
+---
+# 6. The alarm knows the old and the new name of the measurement.
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: alarms, namespace: office}
+data:
+  rules.yaml: |
+    groups:
+    - name: storage
+      rules:
+      - {alert: DisksFail, expr: "rate(volume_operation_total_errors[5m]) > 0 or rate(volume_operation_errors_total[5m]) > 0"}
+---
+# 7. The certificate is unchanged. cert-manager itself is updated.
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata: {name: office, namespace: office}
+spec: {selfSigned: {}}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata: {name: office, namespace: office}
+spec: {secretName: office-tls, dnsNames: [office.test], issuerRef: {name: office}}

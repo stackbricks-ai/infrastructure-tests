@@ -1,0 +1,4 @@
+NAME                 STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION             CONTAINER-RUNTIME
+shop-control-plane   Ready    control-plane   19m   v1.36.4   172.18.0.3    <none>        Debian GNU/Linux 13 (trixie)   7.0.0-1024-azure (amd64)   containerd://2.3.4
+shop-worker          Ready    <none>          19m   v1.36.4   172.18.0.4    <none>        Debian GNU/Linux 13 (trixie)   7.0.0-1024-azure (amd64)   containerd://2.3.4
+shop-worker2         Ready    <none>          19m   v1.36.4   172.18.0.2    <none>        Debian GNU/Linux 13 (trixie)   7.0.0-1024-azure (amd64)   containerd://2.3.4

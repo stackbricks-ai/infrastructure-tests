@@ -1,0 +1,108 @@
+part	seconds	requests	failed	through old	through new	slowest 1 in 100, ms	slowest, ms	customers with a changed cart
+before	60	1200	0	0	1200	51	74	0
+backup	26	522	0	0	522	103	253	0
+control plane upgraded	169	3386	0	0	3386	53	338	0
+machine of the control plane	90	1808	0	0	1808	55	121	0
+shop-worker upgraded	89	1784	12	0	1784	61	155	8
+shop-worker2 upgraded	92	1834	30	0	1834	65	1096	30
+after the upgrade	52	1036	0	0	1036	51	81	0
+shop-worker back	96	1920	21	0	1920	63	79	30
+shop-worker2 back	104	2076	31	0	2076	83	1738	30
+control plane directly back	80	1604	0	0	1604	52	69	0
+all	858	17170	94	0	17170	60	1738	30
+
+failed requests
+1798417812.87	catalog	new	0	0.057	ConnectionResetError [Errno 104] Connection reset by peer
+1798417812.98	cart	new	0	0.004	ConnectionResetError [Errno 104] Connection reset by peer
+1798417813.09	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798417813.18	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798417813.28	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798417813.38	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798417813.48	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798417813.58	cart	new	0	0.001	ConnectionResetError [Errno 104] Connection reset by peer
+1798417813.68	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798417813.78	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798417813.88	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798417813.97	cart	new	0	0.002	ConnectionResetError [Errno 104] Connection reset by peer
+1798417904.68	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798417904.48	cart	new	0	0.212	ConnectionResetError [Errno 104] Connection reset by peer
+1798417904.28	cart	new	0	0.421	ConnectionResetError [Errno 104] Connection reset by peer
+1798417904.79	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798417904.58	cart	new	0	0.206	ConnectionResetError [Errno 104] Connection reset by peer
+1798417904.38	cart	new	0	0.421	ConnectionResetError [Errno 104] Connection reset by peer
+1798417904.89	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798417904.99	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798417905.09	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798417905.18	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798417905.29	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798417905.38	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798417905.49	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798417905.59	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798417905.69	cart	new	0	0.001	ConnectionResetError [Errno 104] Connection reset by peer
+1798417905.79	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798417905.90	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798417905.99	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798417906.09	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798417906.19	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798417906.29	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798417906.39	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798417906.49	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798417906.58	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798417906.69	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798417906.78	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798417906.89	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798417906.98	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798417907.08	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798417907.18	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798418049.29	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798418049.39	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798418049.50	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798418049.59	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798418049.70	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798418049.80	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798418049.90	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798418049.99	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798418050.10	cart	new	0	0.001	ConnectionResetError [Errno 104] Connection reset by peer
+1798418050.19	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798418050.29	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798418050.39	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798418050.49	cart	new	0	0.001	ConnectionResetError [Errno 104] Connection reset by peer
+1798418050.59	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798418050.69	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798418050.79	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798418050.89	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798418050.99	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798418051.09	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798418051.19	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798418051.29	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798418153.19	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798418152.99	cart	new	0	0.204	ConnectionResetError [Errno 104] Connection reset by peer
+1798418152.79	cart	new	0	0.412	ConnectionResetError [Errno 104] Connection reset by peer
+1798418152.39	cart	new	0	0.825	ConnectionResetError [Errno 104] Connection reset by peer
+1798418153.29	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798418153.09	cart	new	0	0.210	ConnectionResetError [Errno 104] Connection reset by peer
+1798418152.90	cart	new	0	0.412	ConnectionResetError [Errno 104] Connection reset by peer
+1798418152.50	cart	new	0	0.834	ConnectionResetError [Errno 104] Connection reset by peer
+1798418153.39	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798418152.60	cart	new	0	0.832	ConnectionResetError [Errno 104] Connection reset by peer
+1798418153.49	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798418152.69	cart	new	0	0.830	ConnectionResetError [Errno 104] Connection reset by peer
+1798418153.59	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798418153.69	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798418153.79	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798418152.20	cart	new	0	1.648	ConnectionResetError [Errno 104] Connection reset by peer
+1798418153.90	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798418152.17	rewrite	new	0	1.738	ConnectionResetError [Errno 104] Connection reset by peer
+1798418152.30	cart	new	0	1.676	ConnectionResetError [Errno 104] Connection reset by peer
+1798418154.00	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798418154.09	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798418154.19	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798418154.30	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798418154.39	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798418154.50	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798418154.59	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798418154.70	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798418154.80	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798418154.91	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798418154.99	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798418155.10	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer

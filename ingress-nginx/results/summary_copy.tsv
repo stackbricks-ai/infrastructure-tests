@@ -1,0 +1,9 @@
+part	seconds	requests	failed	through old	through new	slowest 1 in 100, ms	slowest, ms	customers with a changed cart
+before	30	122	0	122	0	50	51	0
+preparation	30	120	0	120	0	51	54	0
+test copy moved	70	282	0	47	235	57	58	2
+shop moved	99	400	0	0	400	53	58	0
+way back	112	450	0	0	450	54	88	0
+shop moved again	77	310	0	0	310	51	63	0
+old gateway removed	69	276	0	0	276	55	73	0
+all	490	1960	0	289	1671	54	88	2

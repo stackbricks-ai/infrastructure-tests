@@ -1,0 +1,137 @@
+61 questions, 27 same, 34 different
+
+[redirects] plain address goes to the secure one
+  before: 308 to https://{shop}
+  after:  308 to https://{shop}/
+
+[redirects] www, plain
+  before: 308 to http://{shop}:80/catalog
+  after:  301 to http://{shop}/catalog
+
+[redirects] www, secure
+  before: 308 to https://{shop}:443/catalog?page=2
+  after:  301 to https://{shop}/catalog?page=2
+
+[redirects] two slashes
+  before: 200 shop got GET //catalog
+  after:  200 shop got GET /catalog
+
+[path rewrites] an order
+  before: 200 shop got GET /orders/7
+  after:  200 shop got GET /api/v1/orders/7
+
+[path rewrites] nothing after the prefix
+  before: 200 shop got GET /
+  after:  200 shop got GET /api/v1
+
+[path rewrites] a slash after the prefix
+  before: 200 shop got GET /
+  after:  200 shop got GET /api/v1/
+
+[path rewrites] the question is kept
+  before: 200 shop got GET /orders?status=open&page=2
+  after:  200 shop got GET /api/v1/orders?status=open&page=2
+
+[path rewrites] capital letters
+  before: 200 shop got GET /orders/7
+  after:  200 shop got GET /API/V1/orders/7
+
+[path rewrites] spaces and accents
+  before: 200 shop got GET /caf%C3%A9/a%20b
+  after:  200 shop got GET /api/v1/caf%C3%A9/a%20b
+
+[size limit] 1.5 MB on a page without a setting
+  before: 413
+  after:  200 shop got POST /contact with 1572864 bytes
+
+[size limit] 1.5 MB to the order system
+  before: 413
+  after:  200 shop got POST /api/v1/orders with 1572864 bytes
+
+[timeouts] 9 s where 4 s are allowed
+  before: 504 after about 12 s
+  after:  200 after about 9 s
+
+[timeouts] 20 s on a page without a setting
+  before: 200 after about 20 s
+  after:  504 after about 15 s
+
+[certificate] HTTP/2 offered
+  before: h2
+  after:  http/1.1
+
+[certificate] browser told to stay on the secure address
+  before: max-age=31536000; includeSubDomains
+  after:  None
+
+[sign-in] no password
+  before: 401 Basic realm="Shop office"
+  after:  200 shop got GET /admin
+
+[sign-in] wrong password
+  before: 401 Basic realm="Shop office"
+  after:  200 shop got GET /admin
+
+[sign-in] page below, no password
+  before: 401 Basic realm="Shop office"
+  after:  200 shop got GET /admin/orders
+
+[sign-in] capital letter, no password
+  before: 401 Basic realm="Shop office"
+  after:  200 shop got GET /Admin
+
+[sign-in] longer word, no password
+  before: 401 Basic realm="Shop office"
+  after:  200 shop got GET /administrator
+
+[sign-in] two slashes, no password
+  before: 401 Basic realm="Shop office"
+  after:  200 shop got GET /admin
+
+[sign-in] through another page, no password
+  before: 401 Basic realm="Shop office"
+  after:  200 shop got GET /admin
+
+[sign-in] coded letter, no password
+  before: 401 Basic realm="Shop office"
+  after:  200 shop got GET /admin
+
+[sign-in] coded slash, no password
+  before: 401 Basic realm="Shop office"
+  after:  307 to /admin/orders
+
+[sign-in] the shop sees who signed in
+  before: no
+  after:  yes
+
+[sticky sessions] cookie
+  before: shop-cart HttpOnly Max-Age=3600 Path=/cart Secure
+  after:  none
+
+[sticky sessions] 20 requests with the cookie
+  before: always the same copy
+  after:  different copies
+
+[sticky sessions] 20 requests with the cookie on a page below
+  before: always the same copy
+  after:  different copies
+
+[other] visitor's address
+  before: x-real-ip right, x-forwarded-for right
+  after:  x-real-ip missing, x-forwarded-for right
+
+[other] false visitor address
+  before: visitor's own claim is removed
+  after:  visitor's own claim reaches the shop
+
+[other] headers added for the shop
+  before: x-forwarded-for, x-forwarded-host, x-forwarded-port, x-forwarded-proto, x-forwarded-scheme, x-real-ip, x-request-id, x-scheme
+  after:  x-envoy-external-address, x-forwarded-for, x-forwarded-proto, x-request-id
+
+[other] headers in the answer
+  before: connection, strict-transport-security
+  after:  server
+
+[other] unknown address, secure
+  before: TLSv1.3
+  after:  refused

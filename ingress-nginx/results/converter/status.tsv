@@ -1,0 +1,28 @@
+BackendTrafficPolicy	admin-shop-copy-test-7	Accepted	True	Policy has been accepted.
+BackendTrafficPolicy	defaults	Accepted	True	Policy has been accepted.
+BackendTrafficPolicy	defaults	Overridden	True	This policy is being overridden by other backendTrafficPolicy for these route rules: [live quick reports upload]
+BackendTrafficPolicy	live	Accepted	True	Policy has been accepted.
+BackendTrafficPolicy	quick	Accepted	True	Policy has been accepted.
+BackendTrafficPolicy	reports	Accepted	True	Policy has been accepted.
+BackendTrafficPolicy	upload	Accepted	True	Policy has been accepted.
+Gateway	nginx	Accepted	True	The Gateway has been scheduled by Envoy Gateway
+Gateway	nginx	Programmed	True	Address assigned to the Gateway, 2/2 envoy replicas available
+HTTPRoute	00-admin-shop-copy-test-www-shop-copy-test-www-redirect	Accepted	True	Route is accepted
+HTTPRoute	00-admin-shop-copy-test-www-shop-copy-test-www-redirect	ResolvedRefs	True	Resolved all the Object references for the Route
+HTTPRoute	admin-shop-copy-test	Accepted	True	Route is accepted
+HTTPRoute	admin-shop-copy-test	ResolvedRefs	True	Resolved all the Object references for the Route
+HTTPRoute	admin-shop-copy-test-http	Accepted	True	Route is accepted
+HTTPRoute	admin-shop-copy-test-http	ResolvedRefs	True	Resolved all the Object references for the Route
+HTTPRoute	help	Accepted	True	Route is accepted
+HTTPRoute	help	ResolvedRefs	True	Resolved all the Object references for the Route
+HTTPRoute	help-help-shop-copy-test	Accepted	True	Route is accepted
+HTTPRoute	help-help-shop-copy-test	ResolvedRefs	True	Resolved all the Object references for the Route
+HTTPRoute	help-help-shop-copy-test-http	Accepted	True	Route is accepted
+HTTPRoute	help-help-shop-copy-test-http	ResolvedRefs	True	Resolved all the Object references for the Route
+HTTPRoute	shop	Accepted	True	Route is accepted
+HTTPRoute	shop	ResolvedRefs	True	Resolved all the Object references for the Route
+HTTPRoute	to-https	Accepted	True	Route is accepted
+HTTPRoute	to-https	ResolvedRefs	True	Resolved all the Object references for the Route
+HTTPRoute	www	Accepted	True	Route is accepted
+HTTPRoute	www	ResolvedRefs	True	Resolved all the Object references for the Route
+SecurityPolicy	admin	Accepted	True	Policy has been accepted.

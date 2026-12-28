@@ -1,0 +1,33 @@
+# One shop: three copies of the program. Filled in twice, for the shop and for its test copy.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: shop, namespace: $NS}
+spec:
+  replicas: 3
+  selector: {matchLabels: {app: shop}}
+  template:
+    metadata: {labels: {app: shop}}
+    spec:
+      terminationGracePeriodSeconds: 30
+      topologySpreadConstraints:
+      - {maxSkew: 1, topologyKey: kubernetes.io/hostname, whenUnsatisfiable: ScheduleAnyway, labelSelector: {matchLabels: {app: shop}}}
+      containers:
+      - name: shop
+        image: python:3.13-alpine
+        command: [python, -u, /app/shop.py]
+        env: [{name: SHOP, value: $NS}]
+        ports: [{containerPort: 8000}]
+        readinessProbe: {httpGet: {path: /health, port: 8000}, periodSeconds: 2}
+        resources: {requests: {cpu: 50m, memory: 64Mi}}
+        volumeMounts: [{name: code, mountPath: /app}]
+      volumes: [{name: code, configMap: {name: code}}]
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: {name: shop, namespace: $NS}
+spec: {maxUnavailable: 1, selector: {matchLabels: {app: shop}}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: shop, namespace: $NS}
+spec: {selector: {app: shop}, ports: [{name: http, port: 80, targetPort: 8000}]}

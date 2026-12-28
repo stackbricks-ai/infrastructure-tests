@@ -1,0 +1,27 @@
+LOOK	emptying a machine	Deployment cert-manager/cert-manager, Deployment cert-manager/cert-manager-cainjector, Deployment cert-manager/cert-manager-webhook, Deployment envoy-gateway-system/envoy-gateway, Deployment local-path-storage/local-path-provisioner, Deployment metallb-system/metallb-controller, Deployment office/help-pages, Deployment office/notes, Deployment office/search, StatefulSet office/orders	one copy only, so it is away for a moment while its machine is emptied	accept it, or run two copies
+LOOK	emptying a machine	Pod office/orders-0 on shop-worker2	keeps its data on the disk of this machine, so it stays away until the machine is back	plan a break, or move the data to a disk that can move
+ok	interfaces and settings	cluster	v1.35.8 to v1.36.4 is 1 version	
+ok	interfaces and settings	all objects, Helm releases and files	52 other interfaces in use are offered by 1.36	
+ok	interfaces and settings	kube-apiserver	all 28 options exist in 1.36	
+ok	interfaces and settings	kube-controller-manager	all 18 options exist in 1.36	
+ok	interfaces and settings	kube-scheduler	all 5 options exist in 1.36	
+ok	add-ons	docker.io/envoyproxy/envoy:distroless-v1.40.2	belongs to Envoy Gateway	
+ok	add-ons	docker.io/envoyproxy/gateway:v1.10.1	lists 1.34 to 1.37 (https://gateway.envoyproxy.io/news/releases/matrix/)	
+ok	add-ons	docker.io/kindest/kindnetd:v20260820-69b56db7	part of the test cluster, the same in both versions	
+ok	add-ons	docker.io/kindest/local-path-provisioner:v20260820-69b56db7	part of the test cluster, the same in both versions	
+ok	add-ons	quay.io/jetstack/cert-manager-cainjector:v1.21.4	lists 1.33 to 1.36 (https://cert-manager.io/docs/releases/)	
+ok	add-ons	quay.io/jetstack/cert-manager-controller:v1.21.4	lists 1.33 to 1.36 (https://cert-manager.io/docs/releases/)	
+ok	add-ons	quay.io/jetstack/cert-manager-webhook:v1.21.4	lists 1.33 to 1.36 (https://cert-manager.io/docs/releases/)	
+ok	add-ons	quay.io/metallb/controller:v0.16.2	lists 1.19 to no last version (its Helm chart, which names no last version)	
+ok	add-ons	quay.io/metallb/speaker:v0.16.2	lists 1.19 to no last version (its Helm chart, which names no last version)	
+ok	add-ons	registry.k8s.io/coredns/coredns:v1.13.1	replaced by the upgrade itself	
+ok	add-ons	registry.k8s.io/etcd:3.6.6-0	replaced by the upgrade itself	
+ok	add-ons	registry.k8s.io/kube-apiserver:v1.35.8	replaced by the upgrade itself	
+ok	add-ons	registry.k8s.io/kube-controller-manager:v1.35.8	replaced by the upgrade itself	
+ok	add-ons	registry.k8s.io/kube-proxy:v1.35.8	replaced by the upgrade itself	
+ok	add-ons	registry.k8s.io/kube-scheduler:v1.35.8	replaced by the upgrade itself	
+ok	add-ons	shop-control-plane	containerd://2.3.4	
+ok	add-ons	shop-worker	containerd://2.3.4	
+ok	add-ons	shop-worker2	containerd://2.3.4	
+ok	emptying a machine	shop-worker	its programs fit on the other machines, by what they reserve	
+ok	emptying a machine	shop-worker2	its programs fit on the other machines, by what they reserve	

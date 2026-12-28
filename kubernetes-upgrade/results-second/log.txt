@@ -1,0 +1,320 @@
+/tmp/demo/old/kubeadm: OK
+/tmp/demo/old/kubelet: OK
+/tmp/demo/old/kubectl: OK
+/tmp/demo/new/kubeadm: OK
+/tmp/demo/new/kubelet: OK
+/tmp/demo/new/kubectl: OK
+Client Version: v1.36.4
+Kustomize Version: v5.8.1
+programs downloaded	15	
+
+=== 23:27:33 cluster on Kubernetes v1.35.8
+NAME                 STATUS     ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION   CONTAINER-RUNTIME
+shop-control-plane   Ready      control-plane   19s   v1.35.8   172.18.0.4    <none>        Debian GNU/Linux 13 (trixie)   7.0.0-1021-aws   containerd://2.3.4
+shop-worker          NotReady   <none>          9s    v1.35.8   172.18.0.2    <none>        Debian GNU/Linux 13 (trixie)   7.0.0-1021-aws   containerd://2.3.4
+shop-worker2         NotReady   <none>          9s    v1.35.8   172.18.0.3    <none>        Debian GNU/Linux 13 (trixie)   7.0.0-1021-aws   containerd://2.3.4
+cluster built	56	Kubernetes v1.35.8, 3 machines
+
+=== 23:28:29 load balancer addresses
+ipaddresspool.metallb.io/pool created
+l2advertisement.metallb.io/pool created
+
+=== 23:28:53 certificates and passwords, made for this trial only
+
+=== 23:28:56 the shop and its test copy
+namespace/shop created
+configmap/code created
+secret/shop-tls created
+secret/admin-users created
+deployment.apps/shop created
+poddisruptionbudget.policy/shop created
+service/shop created
+namespace/shop-copy created
+configmap/code created
+secret/shop-tls created
+secret/admin-users created
+deployment.apps/shop created
+poddisruptionbudget.policy/shop created
+service/shop created
+
+=== 23:28:57 Ingress NGINX
+STATUS: deployed
+ingress.networking.k8s.io/shop created
+ingress.networking.k8s.io/old-catalog created
+ingress.networking.k8s.io/api created
+ingress.networking.k8s.io/upload created
+ingress.networking.k8s.io/quick created
+ingress.networking.k8s.io/reports created
+ingress.networking.k8s.io/admin created
+ingress.networking.k8s.io/cart created
+ingress.networking.k8s.io/help created
+deployment "shop" successfully rolled out
+ingress.networking.k8s.io/shop created
+ingress.networking.k8s.io/old-catalog created
+ingress.networking.k8s.io/api created
+ingress.networking.k8s.io/upload created
+ingress.networking.k8s.io/quick created
+ingress.networking.k8s.io/reports created
+ingress.networking.k8s.io/admin created
+ingress.networking.k8s.io/cart created
+ingress.networking.k8s.io/help created
+deployment "shop" successfully rolled out
+shop, test copy and Ingress NGINX ready	31	registry.k8s.io/ingress-nginx/controller:v1.15.1
+
+=== 23:29:27 name server
+1798414167.533953591	shop.test now points to 172.18.250.10
+1798414167.584393436	shop-copy.test now points to 172.18.250.10
+shop.test 172.18.250.10 30 200
+shop-copy.test 172.18.250.10 30 200
+NAMESPACE            NAME                                         READY   STATUS    RESTARTS   AGE   IP           NODE                 NOMINATED NODE   READINESS GATES
+ingress-nginx        ingress-nginx-controller-7745d988cf-b6vdj    1/1     Running   0          23s   10.244.2.7   shop-worker2         <none>           <none>
+ingress-nginx        ingress-nginx-controller-7745d988cf-hf5wd    1/1     Running   0          23s   10.244.1.5   shop-worker          <none>           <none>
+metallb-system       metallb-controller-b45ff8995-jjlbp           1/1     Running   0          58s   10.244.1.2   shop-worker          <none>           <none>
+metallb-system       metallb-speaker-2hfkn                        1/1     Running   0          56s   172.18.0.2   shop-worker          <none>           <none>
+metallb-system       metallb-speaker-dbs5k                        1/1     Running   0          55s   172.18.0.3   shop-worker2         <none>           <none>
+metallb-system       metallb-speaker-p64gt                        1/1     Running   0          58s   172.18.0.4   shop-control-plane   <none>           <none>
+shop-copy            shop-5bc67c66b6-2ml4h                        1/1     Running   0          33s   10.244.1.4   shop-worker          <none>           <none>
+shop-copy            shop-5bc67c66b6-9xgpv                        1/1     Running   0          33s   10.244.2.4   shop-worker2         <none>           <none>
+shop-copy            shop-5bc67c66b6-pvrgm                        1/1     Running   0          33s   10.244.2.5   shop-worker2         <none>           <none>
+shop                 shop-7f89fbc576-bnmsp                        1/1     Running   0          33s   10.244.2.2   shop-worker2         <none>           <none>
+shop                 shop-7f89fbc576-jfztz                        1/1     Running   0          33s   10.244.1.3   shop-worker          <none>           <none>
+shop                 shop-7f89fbc576-lstz8                        1/1     Running   0          33s   10.244.2.3   shop-worker2         <none>           <none>
+NAMESPACE   NAME          CLASS   HOSTS                 ADDRESS   PORTS     AGE
+shop-copy   admin         nginx   shop-copy.test                  80, 443   2s
+shop-copy   api           nginx   shop-copy.test                  80, 443   2s
+shop-copy   cart          nginx   shop-copy.test                  80, 443   2s
+shop-copy   help          nginx   help.shop-copy.test             80, 443   2s
+shop-copy   old-catalog   nginx   shop-copy.test                  80, 443   2s
+shop-copy   quick         nginx   shop-copy.test                  80, 443   2s
+shop-copy   reports       nginx   shop-copy.test                  80, 443   2s
+shop-copy   shop          nginx   shop-copy.test                  80, 443   2s
+shop-copy   upload        nginx   shop-copy.test                  80, 443   2s
+shop        admin         nginx   shop.test                       80, 443   2s
+shop        api           nginx   shop.test                       80, 443   2s
+shop        cart          nginx   shop.test                       80, 443   2s
+shop        help          nginx   help.shop.test                  80, 443   2s
+shop        old-catalog   nginx   shop.test                       80, 443   2s
+shop        quick         nginx   shop.test                       80, 443   2s
+shop        reports       nginx   shop.test                       80, 443   2s
+shop        shop          nginx   shop.test                       80, 443   2s
+shop        upload        nginx   shop.test                       80, 443   2s
+
+=== 23:29:29 Envoy Gateway 1.10.1 beside Ingress NGINX
+STATUS: deployed
+namespace/edge created
+envoyproxy.gateway.envoyproxy.io/edge created
+gatewayclass.gateway.networking.k8s.io/edge created
+gateway.gateway.networking.k8s.io/edge created
+clienttrafficpolicy.gateway.envoyproxy.io/edge created
+secret/admin-users-new created
+referencegrant.gateway.networking.k8s.io/edge-certificate created
+httproute.gateway.networking.k8s.io/to-https created
+httproute.gateway.networking.k8s.io/www created
+httproute.gateway.networking.k8s.io/help created
+httproute.gateway.networking.k8s.io/shop created
+httproutefilter.gateway.envoyproxy.io/api created
+securitypolicy.gateway.envoyproxy.io/admin created
+backendtrafficpolicy.gateway.envoyproxy.io/defaults created
+backendtrafficpolicy.gateway.envoyproxy.io/upload created
+backendtrafficpolicy.gateway.envoyproxy.io/quick created
+backendtrafficpolicy.gateway.envoyproxy.io/reports created
+backendtrafficpolicy.gateway.envoyproxy.io/live created
+secret/admin-users-new created
+referencegrant.gateway.networking.k8s.io/edge-certificate created
+httproute.gateway.networking.k8s.io/to-https created
+httproute.gateway.networking.k8s.io/www created
+httproute.gateway.networking.k8s.io/help created
+httproute.gateway.networking.k8s.io/shop created
+httproutefilter.gateway.envoyproxy.io/api created
+securitypolicy.gateway.envoyproxy.io/admin created
+backendtrafficpolicy.gateway.envoyproxy.io/defaults created
+backendtrafficpolicy.gateway.envoyproxy.io/upload created
+backendtrafficpolicy.gateway.envoyproxy.io/quick created
+backendtrafficpolicy.gateway.envoyproxy.io/reports created
+backendtrafficpolicy.gateway.envoyproxy.io/live created
+gateway.gateway.networking.k8s.io/edge condition met
+Waiting for deployment "envoy-edge-edge-de8ab67e" rollout to finish: 1 of 2 updated replicas are available...
+deployment "envoy-edge-edge-de8ab67e" successfully rolled out
+new gateway ready beside the old one	31	docker.io/envoyproxy/envoy:distroless-v1.40.2@sha256:09ca6f2140a61ad8df11779a4a30d52b48433d444466328494f9188c9c35eded docker.io/envoyproxy/gateway:v1.10.1
+Gateway	http	Programmed	True	Sending translated listener configuration to the data plane
+Gateway	http	Accepted	True	Listener has been successfully translated
+Gateway	http	ResolvedRefs	True	Listener references have been resolved
+Gateway	https	Programmed	True	Sending translated listener configuration to the data plane
+Gateway	https	Accepted	True	Listener has been successfully translated
+Gateway	https	ResolvedRefs	True	Listener references have been resolved
+BackendTrafficPolicy	shop	defaults	Accepted	True	Policy has been accepted.
+BackendTrafficPolicy	shop	defaults	Overridden	True	This policy is being overridden by other backendTrafficPolicy for these route rules: [live quick reports upload]
+BackendTrafficPolicy	shop	live	Accepted	True	Policy has been accepted.
+BackendTrafficPolicy	shop	quick	Accepted	True	Policy has been accepted.
+BackendTrafficPolicy	shop	reports	Accepted	True	Policy has been accepted.
+BackendTrafficPolicy	shop	upload	Accepted	True	Policy has been accepted.
+BackendTrafficPolicy	shop-copy	defaults	Accepted	True	Policy has been accepted.
+BackendTrafficPolicy	shop-copy	defaults	Overridden	True	This policy is being overridden by other backendTrafficPolicy for these route rules: [live quick reports upload]
+BackendTrafficPolicy	shop-copy	live	Accepted	True	Policy has been accepted.
+BackendTrafficPolicy	shop-copy	quick	Accepted	True	Policy has been accepted.
+BackendTrafficPolicy	shop-copy	reports	Accepted	True	Policy has been accepted.
+BackendTrafficPolicy	shop-copy	upload	Accepted	True	Policy has been accepted.
+ClientTrafficPolicy	edge	edge	Accepted	True	Policy has been accepted.
+HTTPRoute	shop	help	Accepted	True	Route is accepted
+HTTPRoute	shop	help	ResolvedRefs	True	Resolved all the Object references for the Route
+HTTPRoute	shop	shop	Accepted	True	Route is accepted
+HTTPRoute	shop	shop	ResolvedRefs	True	Resolved all the Object references for the Route
+HTTPRoute	shop	to-https	Accepted	True	Route is accepted
+HTTPRoute	shop	to-https	ResolvedRefs	True	Resolved all the Object references for the Route
+HTTPRoute	shop	www	Accepted	True	Route is accepted
+HTTPRoute	shop	www	ResolvedRefs	True	Resolved all the Object references for the Route
+HTTPRoute	shop-copy	help	Accepted	True	Route is accepted
+HTTPRoute	shop-copy	help	ResolvedRefs	True	Resolved all the Object references for the Route
+HTTPRoute	shop-copy	shop	Accepted	True	Route is accepted
+HTTPRoute	shop-copy	shop	ResolvedRefs	True	Resolved all the Object references for the Route
+HTTPRoute	shop-copy	to-https	Accepted	True	Route is accepted
+HTTPRoute	shop-copy	to-https	ResolvedRefs	True	Resolved all the Object references for the Route
+HTTPRoute	shop-copy	www	Accepted	True	Route is accepted
+HTTPRoute	shop-copy	www	ResolvedRefs	True	Resolved all the Object references for the Route
+SecurityPolicy	shop	admin	Accepted	True	Policy has been accepted.
+SecurityPolicy	shop-copy	admin	Accepted	True	Policy has been accepted.
+1798414205.625063132	shop.test now points to 172.18.250.11
+1798414205.683056342	shop-copy.test now points to 172.18.250.11
+
+=== 23:31:10 is the old gateway still used?
+requests at the old gateway in its last 30 seconds	0	
+1798414270.854423290	part: old gateway removed
+ingress.networking.k8s.io "admin" deleted from shop namespace
+ingress.networking.k8s.io "api" deleted from shop namespace
+ingress.networking.k8s.io "cart" deleted from shop namespace
+ingress.networking.k8s.io "help" deleted from shop namespace
+ingress.networking.k8s.io "old-catalog" deleted from shop namespace
+ingress.networking.k8s.io "quick" deleted from shop namespace
+ingress.networking.k8s.io "reports" deleted from shop namespace
+ingress.networking.k8s.io "shop" deleted from shop namespace
+ingress.networking.k8s.io "upload" deleted from shop namespace
+secret "admin-users" deleted from shop namespace
+ingress.networking.k8s.io "admin" deleted from shop-copy namespace
+ingress.networking.k8s.io "api" deleted from shop-copy namespace
+ingress.networking.k8s.io "cart" deleted from shop-copy namespace
+ingress.networking.k8s.io "help" deleted from shop-copy namespace
+ingress.networking.k8s.io "old-catalog" deleted from shop-copy namespace
+ingress.networking.k8s.io "quick" deleted from shop-copy namespace
+ingress.networking.k8s.io "reports" deleted from shop-copy namespace
+ingress.networking.k8s.io "shop" deleted from shop-copy namespace
+ingress.networking.k8s.io "upload" deleted from shop-copy namespace
+secret "admin-users" deleted from shop-copy namespace
+release "ingress-nginx" uninstalled
+namespace "ingress-nginx" deleted
+old gateway removed	132	objects left: 0
+61 questions about shop.test through dns: upgrade/results-second/ready/shop.tsv
+61 questions about shop-copy.test through dns: upgrade/results-second/ready/shop-copy.tsv
+61 questions, 61 same, 0 different
+61 questions, 61 same, 0 different
+ready for the next test	389	every answer as at the end of the trial
+61 questions about shop.test through 172.18.250.11: upgrade/results-second/first.tsv
+               total        used        free      shared  buff/cache   available
+Mem:            7775        2414         604          74        5135        5360
+Swap:           3071           0        3071
+1798414463.588092248	part: before
+
+=== 23:34:53 a second cluster on v1.36.4
+1798414493.598177574	part: second cluster built beside the first
+Switched to context "kind-shop".
+Switched to context "kind-next".
+NAME                 STATUS     ROLES           AGE   VERSION
+next-control-plane   Ready      control-plane   23s   v1.36.4
+next-worker          NotReady   <none>          8s    v1.36.4
+next-worker2         NotReady   <none>          8s    v1.36.4
+STATUS: deployed
+Error from server (InternalError): error when creating "STDIN": Internal error occurred: failed calling webhook "ipaddresspoolvalidationwebhook.metallb.io": failed to call webhook: Post "https://metallb-webhook-service.metallb-system.svc:443/validate-metallb-io-v1beta1-ipaddresspool?timeout=10s": dial tcp 10.96.112.123:443: connect: connection refused
+Error from server (InternalError): error when creating "STDIN": Internal error occurred: failed calling webhook "l2advertisementvalidationwebhook.metallb.io": failed to call webhook: Post "https://metallb-webhook-service.metallb-system.svc:443/validate-metallb-io-v1beta1-l2advertisement?timeout=10s": dial tcp 10.96.112.123:443: connect: connection refused
+Error from server (InternalError): error when creating "STDIN": Internal error occurred: failed calling webhook "ipaddresspoolvalidationwebhook.metallb.io": failed to call webhook: Post "https://metallb-webhook-service.metallb-system.svc:443/validate-metallb-io-v1beta1-ipaddresspool?timeout=10s": dial tcp 10.96.112.123:443: connect: connection refused
+Error from server (InternalError): error when creating "STDIN": Internal error occurred: failed calling webhook "l2advertisementvalidationwebhook.metallb.io": failed to call webhook: Post "https://metallb-webhook-service.metallb-system.svc:443/validate-metallb-io-v1beta1-l2advertisement?timeout=10s": dial tcp 10.96.112.123:443: connect: connection refused
+ipaddresspool.metallb.io/pool created
+l2advertisement.metallb.io/pool created
+STATUS: deployed
+namespace/edge created
+envoyproxy.gateway.envoyproxy.io/edge created
+gatewayclass.gateway.networking.k8s.io/edge created
+gateway.gateway.networking.k8s.io/edge created
+clienttrafficpolicy.gateway.envoyproxy.io/edge created
+namespace/shop created
+configmap/code created
+secret/shop-tls created
+secret/admin-users-new created
+deployment.apps/shop created
+poddisruptionbudget.policy/shop created
+service/shop created
+referencegrant.gateway.networking.k8s.io/edge-certificate created
+httproute.gateway.networking.k8s.io/to-https created
+httproute.gateway.networking.k8s.io/www created
+httproute.gateway.networking.k8s.io/help created
+httproute.gateway.networking.k8s.io/shop created
+httproutefilter.gateway.envoyproxy.io/api created
+securitypolicy.gateway.envoyproxy.io/admin created
+backendtrafficpolicy.gateway.envoyproxy.io/defaults created
+backendtrafficpolicy.gateway.envoyproxy.io/upload created
+backendtrafficpolicy.gateway.envoyproxy.io/quick created
+backendtrafficpolicy.gateway.envoyproxy.io/reports created
+backendtrafficpolicy.gateway.envoyproxy.io/live created
+Waiting for deployment "shop" rollout to finish: 0 of 3 updated replicas are available...
+Waiting for deployment "shop" rollout to finish: 1 of 3 updated replicas are available...
+Waiting for deployment "shop" rollout to finish: 2 of 3 updated replicas are available...
+deployment "shop" successfully rolled out
+namespace/shop-copy created
+configmap/code created
+secret/shop-tls created
+secret/admin-users-new created
+deployment.apps/shop created
+poddisruptionbudget.policy/shop created
+service/shop created
+referencegrant.gateway.networking.k8s.io/edge-certificate created
+httproute.gateway.networking.k8s.io/to-https created
+httproute.gateway.networking.k8s.io/www created
+httproute.gateway.networking.k8s.io/help created
+httproute.gateway.networking.k8s.io/shop created
+httproutefilter.gateway.envoyproxy.io/api created
+securitypolicy.gateway.envoyproxy.io/admin created
+backendtrafficpolicy.gateway.envoyproxy.io/defaults created
+backendtrafficpolicy.gateway.envoyproxy.io/upload created
+backendtrafficpolicy.gateway.envoyproxy.io/quick created
+backendtrafficpolicy.gateway.envoyproxy.io/reports created
+backendtrafficpolicy.gateway.envoyproxy.io/live created
+Waiting for deployment "shop" rollout to finish: 0 of 3 updated replicas are available...
+Waiting for deployment "shop" rollout to finish: 1 of 3 updated replicas are available...
+Waiting for deployment "shop" rollout to finish: 2 of 3 updated replicas are available...
+deployment "shop" successfully rolled out
+gateway.gateway.networking.k8s.io/edge condition met
+Waiting for deployment "envoy-edge-edge-de8ab67e" rollout to finish: 1 of 2 updated replicas are available...
+deployment "envoy-edge-edge-de8ab67e" successfully rolled out
+second cluster ready	129	v1.36.4, address 172.18.251.10
+               total        used        free      shared  buff/cache   available
+Mem:            7775        4013         175         102        3994        3762
+Swap:           3071          13        3058
+61 questions about shop.test through 172.18.251.10: upgrade/results-second/second.tsv
+61 questions, 61 same, 0 different
+
+=== 23:37:23 moved to the second cluster
+1798414643.316249191	part: moved to the second cluster
+1798414643.335393892	shop.test now points to 172.18.251.10
+moved to the second cluster: seconds until the last request to the cluster being left	26	addresses remembered for 30 s
+
+=== 23:38:30 way back to the first cluster
+1798414710.195699567	part: way back to the first cluster
+1798414710.207575661	shop.test now points to 172.18.250.11
+way back to the first cluster: seconds until the last request to the cluster being left	25	addresses remembered for 30 s
+
+=== 23:39:35 moved again
+1798414775.042071741	part: moved again
+1798414775.053607261	shop.test now points to 172.18.251.10
+moved again: seconds until the last request to the cluster being left	23	addresses remembered for 30 s
+part	seconds	requests	failed	through old	through new	slowest 1 in 100, ms	slowest, ms	customers with a changed cart
+before	30	600	0	600	0	53	58	0
+second cluster built beside the first	150	2994	0	2994	0	75	120	0
+moved to the second cluster	67	1338	0	312	1026	52	63	30
+way back to the first cluster	65	1298	0	1006	292	52	56	30
+moved again	64	1278	0	292	986	52	61	25
+all	375	7508	0	5204	2304	67	120	30
+whole trial	812	
+programs downloaded	15	
+second cluster ready	129	v1.36.4, address 172.18.251.10
+moved to the second cluster: seconds until the last request to the cluster being left	26	addresses remembered for 30 s
+way back to the first cluster: seconds until the last request to the cluster being left	25	addresses remembered for 30 s
+moved again: seconds until the last request to the cluster being left	23	addresses remembered for 30 s
+whole trial	812	

@@ -1,0 +1,215 @@
+part	seconds	requests	failed	through old	through new	slowest 1 in 100, ms	slowest, ms	customers with a changed cart
+before	60	1200	0	0	1200	52	95	0
+backup	24	488	0	0	488	197	247	0
+control plane upgraded	184	3680	0	0	3680	64	328	0
+machine of the control plane	39	776	0	0	776	72	155	0
+shop-worker upgraded	129	2586	4	0	2586	72	210	26
+shop-worker2 upgraded	108	2160	30	0	2160	96	10011	30
+after the upgrade	52	1045	0	0	1045	56	97	0
+shop-worker back	105	2083	5	0	2083	92	10042	30
+shop-worker2 back	107	2134	34	0	2134	107	10025	30
+control plane from the backup	56	923	327	0	923	10049	10076	30
+after the way back	66	1311	5	0	1311	57	10014	0
+all	931	18386	405	0	18386	10016	10076	30
+
+failed requests
+1798416122.06	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416122.16	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416122.25	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416122.36	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416221.73	cart	new	0	0.211	ConnectionResetError [Errno 104] Connection reset by peer
+1798416222.04	cart	new	0	0.001	ConnectionResetError [Errno 104] Connection reset by peer
+1798416221.84	cart	new	0	0.205	ConnectionResetError [Errno 104] Connection reset by peer
+1798416221.64	cart	new	0	0.419	ConnectionResetError [Errno 104] Connection reset by peer
+1798416222.14	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416222.25	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416222.35	cart	new	0	0.001	ConnectionResetError [Errno 104] Connection reset by peer
+1798416222.46	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416222.55	cart	new	0	0.001	ConnectionResetError [Errno 104] Connection reset by peer
+1798416222.66	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416222.75	cart	new	0	0.002	ConnectionResetError [Errno 104] Connection reset by peer
+1798416222.86	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416222.95	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416223.05	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416223.15	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416223.26	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416223.35	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416223.46	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416223.55	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416223.66	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416223.76	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416223.86	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416223.96	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416224.07	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416224.17	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416224.26	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416224.37	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416224.46	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416224.56	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416221.94	cart	new	0	10.011	TimeoutError The read operation timed out
+1798416370.24	signed in	new	0	10.027	TimeoutError The read operation timed out
+1798416370.27	cart	new	0	10.010	TimeoutError The read operation timed out
+1798416370.46	cart	new	0	10.004	TimeoutError The read operation timed out
+1798416370.94	upload	new	0	10.042	TimeoutError The read operation timed out
+1798416386.57	cart	new	0	0.023	ConnectionResetError [Errno 104] Connection reset by peer
+1798416475.54	catalog	new	0	0.063	status 503
+1798416485.27	cart	new	0	0.001	ConnectionResetError [Errno 104] Connection reset by peer
+1798416485.33	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416485.38	cart	new	0	0.001	ConnectionResetError [Errno 104] Connection reset by peer
+1798416485.14	catalog	new	0	0.271	ConnectionResetError [Errno 104] Connection reset by peer
+1798416485.48	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416485.48	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416485.48	cart	new	0	0.001	ConnectionResetError [Errno 104] Connection reset by peer
+1798416485.58	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416485.75	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416485.85	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416475.98	cart	new	0	10.010	TimeoutError The read operation timed out
+1798416477.06	cart	new	0	8.933	ConnectionResetError [Errno 104] Connection reset by peer
+1798416476.29	cart	new	0	9.899	ConnectionResetError [Errno 104] Connection reset by peer
+1798416477.37	cart	new	0	8.818	ConnectionResetError [Errno 104] Connection reset by peer
+1798416477.16	cart	new	0	9.031	ConnectionResetError [Errno 104] Connection reset by peer
+1798416476.24	home	new	0	10.025	TimeoutError The read operation timed out
+1798416486.27	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416476.44	rewrite	new	0	10.016	TimeoutError The read operation timed out
+1798416486.58	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416476.64	signed in	new	0	10.016	TimeoutError The read operation timed out
+1798416486.67	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416486.77	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416486.88	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416486.97	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416486.98	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416477.04	home	new	0	10.016	TimeoutError The read operation timed out
+1798416487.07	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416487.17	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416477.24	rewrite	new	0	10.016	TimeoutError The read operation timed out
+1798416487.37	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416487.57	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416487.67	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416488.08	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416591.14	not signed in	new	0	10.018	TimeoutError timed out
+1798416591.18	cart	new	0	10.020	TimeoutError timed out
+1798416591.20	cart	new	0	10.029	TimeoutError timed out
+1798416591.21	cart	new	0	10.031	TimeoutError timed out
+1798416591.21	cart	new	0	10.039	TimeoutError timed out
+1798416591.22	cart	new	0	10.041	TimeoutError timed out
+1798416591.21	cart	new	0	10.047	TimeoutError timed out
+1798416591.24	old link	new	0	10.024	TimeoutError timed out
+1798416591.28	cart	new	0	10.026	TimeoutError timed out
+1798416591.34	plain address	new	0	10.010	TimeoutError timed out
+1798416591.44	home	new	0	10.022	TimeoutError timed out
+1798416591.54	catalog	new	0	10.024	TimeoutError timed out
+1798416591.58	cart	new	0	10.021	TimeoutError timed out
+1798416591.64	rewrite	new	0	10.014	TimeoutError timed out
+1798416591.68	cart	new	0	10.014	TimeoutError timed out
+1798416591.74	upload	new	0	10.014	TimeoutError timed out
+1798416591.77	cart	new	0	10.017	TimeoutError timed out
+1798416591.84	signed in	new	0	10.013	TimeoutError timed out
+1798416591.89	cart	new	0	10.013	TimeoutError timed out
+1798416591.94	not signed in	new	0	10.014	TimeoutError timed out
+1798416591.97	cart	new	0	10.014	TimeoutError timed out
+1798416591.99	cart	new	0	10.014	TimeoutError timed out
+1798416592.04	old link	new	0	10.014	TimeoutError timed out
+1798416592.08	cart	new	0	10.016	TimeoutError timed out
+1798416592.14	plain address	new	0	10.010	TimeoutError timed out
+1798416592.18	cart	new	0	10.013	TimeoutError timed out
+1798416592.24	home	new	0	10.019	TimeoutError timed out
+1798416592.34	catalog	new	0	10.021	TimeoutError timed out
+1798416592.38	cart	new	0	10.019	TimeoutError timed out
+1798416592.44	rewrite	new	0	10.025	TimeoutError timed out
+1798416592.54	upload	new	0	10.045	TimeoutError timed out
+1798416592.58	cart	new	0	10.057	TimeoutError timed out
+1798416592.64	signed in	new	0	10.029	TimeoutError timed out
+1798416592.68	cart	new	0	10.031	TimeoutError timed out
+1798416592.74	not signed in	new	0	10.022	TimeoutError timed out
+1798416592.84	old link	new	0	10.022	TimeoutError timed out
+1798416592.94	plain address	new	0	10.011	TimeoutError timed out
+1798416593.04	home	new	0	10.018	TimeoutError timed out
+1798416593.09	cart	new	0	10.019	TimeoutError timed out
+1798416593.14	catalog	new	0	10.015	TimeoutError timed out
+1798416593.24	rewrite	new	0	10.019	TimeoutError timed out
+1798416593.27	cart	new	0	10.024	TimeoutError timed out
+1798416593.34	upload	new	0	10.022	TimeoutError timed out
+1798416593.34	cart	new	0	10.046	TimeoutError timed out
+1798416593.39	cart	new	0	10.035	TimeoutError timed out
+1798416593.44	signed in	new	0	10.028	TimeoutError timed out
+1798416593.48	cart	new	0	10.021	TimeoutError timed out
+1798416593.49	cart	new	0	10.034	TimeoutError timed out
+1798416593.50	cart	new	0	10.033	TimeoutError timed out
+1798416593.54	not signed in	new	0	10.033	TimeoutError timed out
+1798416593.59	cart	new	0	10.024	TimeoutError timed out
+1798416593.64	old link	new	0	10.025	TimeoutError timed out
+1798416593.74	plain address	new	0	10.011	TimeoutError timed out
+1798416593.76	cart	new	0	10.043	TimeoutError timed out
+1798416593.84	home	new	0	10.076	TimeoutError timed out
+1798416593.86	cart	new	0	10.064	TimeoutError timed out
+1798416593.94	catalog	new	0	10.038	TimeoutError timed out
+1798416594.00	cart	new	0	10.044	TimeoutError timed out
+1798416594.01	cart	new	0	10.048	TimeoutError timed out
+1798416594.04	rewrite	new	0	10.032	TimeoutError timed out
+1798416594.14	upload	new	0	10.028	TimeoutError timed out
+1798416594.24	signed in	new	0	10.026	TimeoutError timed out
+1798416594.34	not signed in	new	0	10.026	TimeoutError timed out
+1798416594.44	old link	new	0	10.024	TimeoutError timed out
+1798416594.54	plain address	new	0	10.010	TimeoutError timed out
+1798416594.64	home	new	0	10.027	TimeoutError timed out
+1798416594.74	catalog	new	0	10.024	TimeoutError timed out
+1798416594.84	rewrite	new	0	10.018	TimeoutError timed out
+1798416594.94	upload	new	0	10.027	TimeoutError timed out
+1798416595.04	signed in	new	0	10.021	TimeoutError timed out
+1798416595.14	not signed in	new	0	10.035	TimeoutError timed out
+1798416595.24	old link	new	0	10.045	TimeoutError timed out
+1798416595.34	plain address	new	0	10.010	TimeoutError timed out
+1798416595.44	home	new	0	10.052	TimeoutError timed out
+1798416595.54	catalog	new	0	10.037	TimeoutError timed out
+1798416595.64	rewrite	new	0	10.061	TimeoutError timed out
+1798416595.74	upload	new	0	10.027	TimeoutError timed out
+1798416595.84	signed in	new	0	10.031	TimeoutError timed out
+1798416595.94	not signed in	new	0	10.018	TimeoutError timed out
+1798416596.04	old link	new	0	10.034	TimeoutError timed out
+1798416596.14	plain address	new	0	10.010	TimeoutError timed out
+1798416596.24	home	new	0	10.018	TimeoutError timed out
+1798416596.34	catalog	new	0	10.035	TimeoutError timed out
+1798416596.44	rewrite	new	0	10.049	TimeoutError timed out
+1798416596.54	upload	new	0	10.028	TimeoutError timed out
+1798416596.64	signed in	new	0	10.050	TimeoutError timed out
+1798416596.74	not signed in	new	0	10.025	TimeoutError timed out
+1798416596.84	old link	new	0	10.027	TimeoutError timed out
+1798416596.94	plain address	new	0	10.009	TimeoutError timed out
+1798416597.04	home	new	0	10.025	TimeoutError timed out
+1798416597.15	catalog	new	0	10.012	TimeoutError timed out
+1798416597.24	rewrite	new	0	10.021	TimeoutError timed out
+1798416597.34	upload	new	0	10.015	TimeoutError timed out
+1798416597.44	signed in	new	0	10.022	TimeoutError timed out
+1798416597.54	not signed in	new	0	10.022	TimeoutError timed out
+1798416597.64	old link	new	0	10.017	TimeoutError timed out
+1798416597.74	plain address	new	0	10.012	TimeoutError timed out
+1798416597.84	home	new	0	10.014	TimeoutError timed out
+1798416597.94	catalog	new	0	10.014	TimeoutError timed out
+1798416598.04	rewrite	new	0	10.018	TimeoutError timed out
+1798416598.14	upload	new	0	10.014	TimeoutError timed out
+1798416598.24	signed in	new	0	10.028	TimeoutError timed out
+1798416598.34	not signed in	new	0	10.027	TimeoutError timed out
+1798416598.44	old link	new	0	10.017	TimeoutError timed out
+1798416598.54	plain address	new	0	10.012	TimeoutError timed out
+1798416598.64	home	new	0	10.016	TimeoutError timed out
+1798416598.74	catalog	new	0	10.014	TimeoutError timed out
+1798416598.84	rewrite	new	0	10.015	TimeoutError timed out
+1798416598.94	upload	new	0	10.015	TimeoutError timed out
+1798416599.04	signed in	new	0	10.016	TimeoutError timed out
+1798416599.14	not signed in	new	0	10.015	TimeoutError timed out
+1798416599.24	old link	new	0	10.021	TimeoutError timed out
+1798416599.34	plain address	new	0	10.010	TimeoutError timed out
+1798416599.44	home	new	0	10.020	TimeoutError timed out
+1798416599.54	catalog	new	0	10.015	TimeoutError timed out
+1798416599.64	rewrite	new	0	10.014	TimeoutError timed out
+1798416599.74	upload	new	0	10.032	TimeoutError timed out
+1798416599.84	signed in	new	0	10.027	TimeoutError timed out
+1798416599.94	not signed in	new	0	10.026	TimeoutError timed out
+1798416600.04	old link	new	0	10.027	TimeoutError timed out
+1798416600.14	plain address	new	0	10.009	TimeoutError timed out
+1798416600.24	home	new	0	10.017	TimeoutError timed out
+1798416600.34	catalog	new	0	10.014	TimeoutError timed out
+1798416600.44	rewrite	new	0	10.014	TimeoutError timed out
+1798416600.54	upload	new	0	10.018	TimeoutError timed out
+1798416600.64	signed in	new	0	10.016	TimeoutError timed out
+1798416600.74	not signed in	new	0	10.016	TimeoutError timed out

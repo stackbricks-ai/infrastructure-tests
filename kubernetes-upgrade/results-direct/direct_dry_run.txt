@@ -1,0 +1,5634 @@
+W1228 00:59:53.826385    6507 constants.go:626] Using dry-run directory /etc/kubernetes/tmp/kubeadm-upgrade-apply-dryrun3247547371. To override it, set the environment variable KUBEADM_UPGRADE_DRYRUN_DIR
+[dryrun] Creating a real client from "/etc/kubernetes/admin.conf"
+[upgrade] Reading configuration from the "kubeadm-config" ConfigMap in namespace "kube-system"...
+[upgrade] Use 'kubeadm init phase upload-config kubeadm --config your-config-file' to re-upload it.
+[dryrun] Would perform action GET on resource "configmaps" in API group "core/v1"
+[dryrun] Resource name "kubeadm-config", namespace "kube-system"
+[dryrun] Attached object:
+apiVersion: v1
+data:
+  ClusterConfiguration: |
+    apiServer:
+      certSANs:
+      - localhost
+      - 127.0.0.1
+      extraArgs:
+      - name: runtime-config
+        value: ""
+    apiVersion: kubeadm.k8s.io/v1beta4
+    caCertificateValidityPeriod: 87600h0m0s
+    certificateValidityPeriod: 8760h0m0s
+    certificatesDir: /etc/kubernetes/pki
+    clusterName: shop
+    controlPlaneEndpoint: shop-control-plane:6443
+    controllerManager:
+      extraArgs:
+      - name: enable-hostpath-provisioner
+        value: "true"
+    dns: {}
+    encryptionAlgorithm: RSA-2048
+    etcd:
+      local:
+        dataDir: /var/lib/etcd
+    imageRepository: registry.k8s.io
+    kind: ClusterConfiguration
+    kubernetesVersion: v1.36.4
+    networking:
+      dnsDomain: cluster.local
+      podSubnet: 10.244.0.0/16
+      serviceSubnet: 10.96.0.0/16
+    proxy: {}
+    scheduler: {}
+kind: ConfigMap
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","data":{"ClusterConfiguration":"apiServer:\n  certSANs:\n  - localhost\n  - 127.0.0.1\n  extraArgs:\n  - name: runtime-config\n    value: ''\napiVersion: kubeadm.k8s.io/v1beta4\ncaCertificateValidityPeriod: 87600h0m0s\ncertificateValidityPeriod: 8760h0m0s\ncertificatesDir: /etc/kubernetes/pki\nclusterName: shop\ncontrolPlaneEndpoint: shop-control-plane:6443\ncontrollerManager:\n  extraArgs:\n  - name: enable-hostpath-provisioner\n    value: 'true'\ndns: {}\nencryptionAlgorithm: RSA-2048\netcd:\n  local:\n    dataDir: /var/lib/etcd\nimageRepository: registry.k8s.io\nkind: ClusterConfiguration\nkubernetesVersion: v1.35.8\nnetworking:\n  dnsDomain: cluster.local\n  podSubnet: 10.244.0.0/16\n  serviceSubnet: 10.96.0.0/16\nproxy: {}\nscheduler:\n  extraArgs: []\n"},"kind":"ConfigMap","metadata":{"annotations":{},"name":"kubeadm-config","namespace":"kube-system"}}
+  creationTimestamp: "2026-12-28T00:40:27Z"
+  managedFields:
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:kubectl.kubernetes.io/last-applied-configuration: {}
+    manager: kubectl-client-side-apply
+    operation: Update
+    time: "2026-12-28T00:48:32Z"
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:data:
+        .: {}
+        f:ClusterConfiguration: {}
+    manager: kubeadm
+    operation: Update
+    time: "2026-12-28T00:55:02Z"
+  name: kubeadm-config
+  namespace: kube-system
+  resourceVersion: "4034"
+  uid: 6a605aed-8f9a-410f-a0ae-162ed7f6b92f
+
+[dryrun] Would perform action GET on resource "configmaps" in API group "core/v1"
+[dryrun] Resource name "kube-proxy", namespace "kube-system"
+[dryrun] Attached object:
+apiVersion: v1
+data:
+  config.conf: |-
+    apiVersion: kubeproxy.config.k8s.io/v1alpha1
+    bindAddress: 0.0.0.0
+    bindAddressHardFail: false
+    clientConnection:
+      acceptContentTypes: ""
+      burst: 0
+      contentType: ""
+      kubeconfig: /var/lib/kube-proxy/kubeconfig.conf
+      qps: 0
+    clusterCIDR: 10.244.0.0/16
+    configSyncPeriod: 0s
+    conntrack:
+      maxPerCore: 0
+      min: null
+      tcpBeLiberal: false
+      tcpCloseWaitTimeout: null
+      tcpEstablishedTimeout: null
+      udpStreamTimeout: 0s
+      udpTimeout: 0s
+    detectLocal:
+      bridgeInterface: ""
+      interfaceNamePrefix: ""
+    detectLocalMode: ""
+    enableProfiling: false
+    healthzBindAddress: ""
+    hostnameOverride: ""
+    iptables:
+      localhostNodePorts: null
+      masqueradeAll: false
+      masqueradeBit: null
+      minSyncPeriod: 1s
+      syncPeriod: 0s
+    ipvs:
+      excludeCIDRs: null
+      minSyncPeriod: 0s
+      scheduler: ""
+      strictARP: false
+      syncPeriod: 0s
+      tcpFinTimeout: 0s
+      tcpTimeout: 0s
+      udpTimeout: 0s
+    kind: KubeProxyConfiguration
+    logging:
+      flushFrequency: 0
+      options:
+        json:
+          infoBufferSize: "0"
+        text:
+          infoBufferSize: "0"
+      verbosity: 0
+    metricsBindAddress: ""
+    mode: iptables
+    nftables:
+      masqueradeAll: false
+      masqueradeBit: null
+      minSyncPeriod: 0s
+      syncPeriod: 0s
+    nodePortAddresses: null
+    oomScoreAdj: null
+    portRange: ""
+    showHiddenMetricsForVersion: ""
+    winkernel:
+      enableDSR: false
+      forwardHealthCheckVip: false
+      networkName: ""
+      rootHnsEndpointName: ""
+      sourceVip: ""
+  kubeconfig.conf: |-
+    apiVersion: v1
+    kind: Config
+    clusters:
+    - cluster:
+        certificate-authority: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+        server: https://shop-control-plane:6443
+      name: default
+    contexts:
+    - context:
+        cluster: default
+        namespace: default
+        user: default
+      name: default
+    current-context: default
+    users:
+    - name: default
+      user:
+        tokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
+kind: ConfigMap
+metadata:
+  creationTimestamp: "2026-12-28T00:40:28Z"
+  labels:
+    app: kube-proxy
+  managedFields:
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:data:
+        .: {}
+        f:config.conf: {}
+        f:kubeconfig.conf: {}
+      f:metadata:
+        f:labels:
+          .: {}
+          f:app: {}
+    manager: kubeadm
+    operation: Update
+    time: "2026-12-28T00:55:06Z"
+  name: kube-proxy
+  namespace: kube-system
+  resourceVersion: "4042"
+  uid: d808c3e7-a290-49d3-83e4-cb93498186b0
+
+[dryrun] Would perform action GET on resource "configmaps" in API group "core/v1"
+[dryrun] Resource name "kubelet-config", namespace "kube-system"
+[dryrun] Attached object:
+apiVersion: v1
+data:
+  kubelet: |
+    apiVersion: kubelet.config.k8s.io/v1beta1
+    authentication:
+      anonymous:
+        enabled: false
+      webhook:
+        cacheTTL: 0s
+        enabled: true
+      x509:
+        clientCAFile: /etc/kubernetes/pki/ca.crt
+    authorization:
+      mode: Webhook
+      webhook:
+        cacheAuthorizedTTL: 0s
+        cacheUnauthorizedTTL: 0s
+    cgroupDriver: systemd
+    cgroupRoot: /kubelet
+    clusterDNS:
+    - 10.96.0.10
+    clusterDomain: cluster.local
+    containerRuntimeEndpoint: ""
+    cpuManagerReconcilePeriod: 0s
+    crashLoopBackOff: {}
+    evictionHard:
+      imagefs.available: 0%
+      nodefs.available: 0%
+      nodefs.inodesFree: 0%
+    evictionPressureTransitionPeriod: 0s
+    failSwapOn: false
+    fileCheckFrequency: 0s
+    healthzBindAddress: 127.0.0.1
+    healthzPort: 10248
+    httpCheckFrequency: 0s
+    imageGCHighThresholdPercent: 100
+    imageMaximumGCAge: 0s
+    imageMinimumGCAge: 0s
+    kind: KubeletConfiguration
+    logging:
+      flushFrequency: 0
+      options:
+        json:
+          infoBufferSize: "0"
+        text:
+          infoBufferSize: "0"
+      verbosity: 0
+    memorySwap: {}
+    nodeStatusReportFrequency: 0s
+    nodeStatusUpdateFrequency: 0s
+    rotateCertificates: true
+    runtimeRequestTimeout: 0s
+    shutdownGracePeriod: 0s
+    shutdownGracePeriodCriticalPods: 0s
+    staticPodPath: /etc/kubernetes/manifests
+    streamingConnectionIdleTimeout: 0s
+    syncFrequency: 0s
+    volumeStatsAggPeriod: 0s
+kind: ConfigMap
+metadata:
+  creationTimestamp: "2026-12-28T00:40:27Z"
+  managedFields:
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:data:
+        .: {}
+        f:kubelet: {}
+    manager: kubeadm
+    operation: Update
+    time: "2026-12-28T00:55:02Z"
+  name: kubelet-config
+  namespace: kube-system
+  resourceVersion: "4035"
+  uid: 6863adeb-ecd8-41fa-afda-5262749f16fb
+
+[dryrun] Would perform action GET on resource "nodes" in API group "core/v1"
+[dryrun] Resource name "shop-control-plane", namespace ""
+[dryrun] Attached object:
+apiVersion: v1
+kind: Node
+metadata:
+  annotations:
+    node.alpha.kubernetes.io/ttl: "0"
+    volumes.kubernetes.io/controller-managed-attach-detach: "true"
+  creationTimestamp: "2026-12-28T00:40:26Z"
+  labels:
+    beta.kubernetes.io/arch: amd64
+    beta.kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+    kubernetes.io/hostname: shop-control-plane
+    kubernetes.io/os: linux
+    node-role.kubernetes.io/control-plane: ""
+    node.kubernetes.io/exclude-from-external-load-balancers: ""
+  managedFields:
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:volumes.kubernetes.io/controller-managed-attach-detach: {}
+        f:labels:
+          .: {}
+          f:beta.kubernetes.io/arch: {}
+          f:beta.kubernetes.io/os: {}
+          f:kubernetes.io/arch: {}
+          f:kubernetes.io/hostname: {}
+          f:kubernetes.io/os: {}
+      f:spec:
+        f:providerID: {}
+    manager: kubelet
+    operation: Update
+    time: "2026-12-28T00:40:25Z"
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:labels:
+          f:node-role.kubernetes.io/control-plane: {}
+          f:node.kubernetes.io/exclude-from-external-load-balancers: {}
+    manager: kubeadm
+    operation: Update
+    time: "2026-12-28T00:40:27Z"
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          f:node.alpha.kubernetes.io/ttl: {}
+      f:spec:
+        f:podCIDR: {}
+        f:podCIDRs:
+          .: {}
+          v:"10.244.0.0/24": {}
+        f:taints: {}
+    manager: kube-controller-manager
+    operation: Update
+    time: "2026-12-28T00:55:58Z"
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"DiskPressure"}:
+            f:lastHeartbeatTime: {}
+          k:{"type":"MemoryPressure"}:
+            f:lastHeartbeatTime: {}
+          k:{"type":"PIDPressure"}:
+            f:lastHeartbeatTime: {}
+          k:{"type":"Ready"}:
+            f:lastHeartbeatTime: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+        f:declaredFeatures: {}
+        f:images: {}
+        f:nodeInfo:
+          f:kubeletVersion: {}
+    manager: kubelet
+    operation: Update
+    subresource: status
+    time: "2026-12-28T00:59:14Z"
+  name: shop-control-plane
+  resourceVersion: "6066"
+  uid: 481a5644-952e-4b91-a814-c6273efe8d80
+spec:
+  podCIDR: 10.244.0.0/24
+  podCIDRs:
+  - 10.244.0.0/24
+  providerID: kind://docker/shop/shop-control-plane
+  taints:
+  - effect: NoSchedule
+    key: node-role.kubernetes.io/control-plane
+status:
+  addresses:
+  - address: 172.18.0.2
+    type: InternalIP
+  - address: shop-control-plane
+    type: Hostname
+  allocatable:
+    cpu: "2"
+    ephemeral-storage: 75076664Ki
+    hugepages-1Gi: "0"
+    hugepages-2Mi: "0"
+    memory: 8122060Ki
+    pods: "110"
+  capacity:
+    cpu: "2"
+    ephemeral-storage: 75076664Ki
+    hugepages-1Gi: "0"
+    hugepages-2Mi: "0"
+    memory: 8122060Ki
+    pods: "110"
+  conditions:
+  - lastHeartbeatTime: "2026-12-28T00:59:14Z"
+    lastTransitionTime: "2026-12-28T00:40:24Z"
+    message: kubelet has sufficient memory available
+    reason: KubeletHasSufficientMemory
+    status: "False"
+    type: MemoryPressure
+  - lastHeartbeatTime: "2026-12-28T00:59:14Z"
+    lastTransitionTime: "2026-12-28T00:40:24Z"
+    message: kubelet has no disk pressure
+    reason: KubeletHasNoDiskPressure
+    status: "False"
+    type: DiskPressure
+  - lastHeartbeatTime: "2026-12-28T00:59:14Z"
+    lastTransitionTime: "2026-12-28T00:40:24Z"
+    message: kubelet has sufficient PID available
+    reason: KubeletHasSufficientPID
+    status: "False"
+    type: PIDPressure
+  - lastHeartbeatTime: "2026-12-28T00:59:14Z"
+    lastTransitionTime: "2026-12-28T00:40:46Z"
+    message: kubelet is posting ready status
+    reason: KubeletReady
+    status: "True"
+    type: Ready
+  daemonEndpoints:
+    kubeletEndpoint:
+      Port: 10250
+  declaredFeatures:
+  - ExtendWebSocketsToKubelet
+  - InPlacePodLevelResourcesVerticalScaling
+  - InPlacePodVerticalScalingInitContainers
+  - RestartAllContainersOnContainerExits
+  features:
+    supplementalGroupsPolicy: true
+  images:
+  - names:
+    - docker.io/library/import-2026-08-26@sha256:8e41799cf8c3df55aa00caa3e0fca38e93616e3932cb027b84b49d668d5c5b3e
+    - registry.k8s.io/kube-apiserver-amd64:v1.35.8
+    - registry.k8s.io/kube-apiserver:v1.35.8
+    sizeBytes: 91943668
+  - names:
+    - docker.io/library/import-2026-08-26@sha256:3b3bc928a8522c7040c80d274cddb996c3124bfcc495c459d2fc66c92e724c32
+    - registry.k8s.io/kube-controller-manager-amd64:v1.35.8
+    - registry.k8s.io/kube-controller-manager:v1.35.8
+    sizeBytes: 78144099
+  - names:
+    - docker.io/library/import-2026-08-26@sha256:99be5d534042fb1cf7b3af607208f8b9f0cf8590c1880b13e7187d1057298f05
+    - registry.k8s.io/kube-proxy-amd64:v1.35.8
+    - registry.k8s.io/kube-proxy:v1.35.8
+    sizeBytes: 74959426
+  - names:
+    - quay.io/metallb/speaker@sha256:01666518b091a6651d68891c802db84b2219495d7e0e41c2e61c46f9976be231
+    - quay.io/metallb/speaker:v0.16.2
+    sizeBytes: 73609176
+  - names:
+    - docker.io/library/import-2026-08-26@sha256:00bacfc19b31811cdccd46c2c8d29e18eb849629db7132727cedb9b6be692d23
+    - registry.k8s.io/kube-scheduler-amd64:v1.35.8
+    - registry.k8s.io/kube-scheduler:v1.35.8
+    sizeBytes: 53559516
+  - names:
+    - docker.io/kindest/kindnetd:v20260820-69b56db7
+    sizeBytes: 39744255
+  - names:
+    - registry.k8s.io/kube-proxy@sha256:b33fcdd8319290736e566f5fc2225ca07d3c2dfc025fb006342791aa31be4603
+    - registry.k8s.io/kube-proxy:v1.36.4
+    sizeBytes: 30054777
+  - names:
+    - registry.k8s.io/kube-apiserver@sha256:cfcdb01653308b975d589b528bfafe54011dfae925d85059177d95963a622748
+    - registry.k8s.io/kube-apiserver:v1.36.4
+    sizeBytes: 29805876
+  - names:
+    - registry.k8s.io/kube-controller-manager@sha256:232878d552ad5395562c8a9091a6c963f897ffbcf08f39be8f57ba8776bb3821
+    - registry.k8s.io/kube-controller-manager:v1.36.4
+    sizeBytes: 26474235
+  - names:
+    - registry.k8s.io/etcd:3.6.6-0
+    sizeBytes: 23641797
+  - names:
+    - registry.k8s.io/coredns/coredns:v1.13.1
+    sizeBytes: 23553139
+  - names:
+    - registry.k8s.io/coredns/coredns@sha256:e7e6440cfd1e919280958f5b5a6ab2b184d385bba774c12ad2a9e1e4183f90d9
+    - registry.k8s.io/coredns/coredns:v1.14.2
+    sizeBytes: 23257541
+  - names:
+    - registry.k8s.io/etcd@sha256:397189418d1a00e500c0605ad18d1baf3b541a1004d768448c367e48071622e5
+    - registry.k8s.io/etcd:3.6.8-0
+    sizeBytes: 22885795
+  - names:
+    - registry.k8s.io/kube-scheduler@sha256:7d84d58f091f16399673c87ccf579de50ac6ede39a2d6b82946c2dd5d7838ffc
+    - registry.k8s.io/kube-scheduler:v1.36.4
+    sizeBytes: 20498048
+  - names:
+    - docker.io/kindest/local-path-provisioner:v20260820-69b56db7
+    sizeBytes: 15868133
+  - names:
+    - docker.io/kindest/local-path-helper:v20260131-7181c60a
+    sizeBytes: 2872608
+  - names:
+    - registry.k8s.io/pause@sha256:f548e0e8e3dc1896ca956272154dde3314e8cc4fde0a57577ee9fa1c63f5baf4
+    - registry.k8s.io/pause:3.10.2
+    sizeBytes: 320805
+  - names:
+    - registry.k8s.io/pause:3.10
+    sizeBytes: 320368
+  nodeInfo:
+    architecture: amd64
+    bootID: c4b87bf8-d3e0-4554-9176-e938c1ea1af2
+    containerRuntimeVersion: containerd://2.3.4
+    kernelVersion: 7.0.0-1024-azure
+    kubeProxyVersion: ""
+    kubeletVersion: v1.36.4
+    machineID: 39898d3837e842bdb8d4e63947da85d1
+    operatingSystem: linux
+    osImage: Debian GNU/Linux 13 (trixie)
+    swap:
+      capacity: 3221221376
+    systemUUID: 0774f81e-4a3b-46be-9d13-5eab02bc2917
+  runtimeHandlers:
+  - features:
+      recursiveReadOnlyMounts: true
+      userNamespaces: true
+    name: ""
+  - features:
+      recursiveReadOnlyMounts: true
+      userNamespaces: true
+    name: runc
+  - features:
+      recursiveReadOnlyMounts: true
+      userNamespaces: true
+    name: test-handler
+
+[dryrun] Would perform action LIST on resource "pods" in API group "core/v1"
+[dryrun] Attached object:
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      kubeadm.kubernetes.io/kube-apiserver.advertise-address.endpoint: 172.18.0.2:6443
+      kubernetes.io/config.hash: a51f670fbc4335148aff244415a0eb71
+      kubernetes.io/config.mirror: a51f670fbc4335148aff244415a0eb71
+      kubernetes.io/config.seen: "2026-12-28T00:55:29.418363032Z"
+      kubernetes.io/config.source: file
+    creationTimestamp: "2026-12-28T00:55:31Z"
+    generation: 1
+    labels:
+      component: kube-apiserver
+      tier: control-plane
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:kubeadm.kubernetes.io/kube-apiserver.advertise-address.endpoint: {}
+            f:kubernetes.io/config.hash: {}
+            f:kubernetes.io/config.mirror: {}
+            f:kubernetes.io/config.seen: {}
+            f:kubernetes.io/config.source: {}
+          f:labels:
+            .: {}
+            f:component: {}
+            f:tier: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"481a5644-952e-4b91-a814-c6273efe8d80"}: {}
+        f:spec:
+          f:containers:
+            k:{"name":"kube-apiserver"}:
+              .: {}
+              f:command: {}
+              f:image: {}
+              f:imagePullPolicy: {}
+              f:livenessProbe:
+                .: {}
+                f:failureThreshold: {}
+                f:httpGet:
+                  .: {}
+                  f:host: {}
+                  f:path: {}
+                  f:port: {}
+                  f:scheme: {}
+                f:initialDelaySeconds: {}
+                f:periodSeconds: {}
+                f:successThreshold: {}
+                f:timeoutSeconds: {}
+              f:name: {}
+              f:ports:
+                .: {}
+                k:{"containerPort":6443,"protocol":"TCP"}:
+                  .: {}
+                  f:containerPort: {}
+                  f:hostPort: {}
+                  f:name: {}
+                  f:protocol: {}
+              f:readinessProbe:
+                .: {}
+                f:failureThreshold: {}
+                f:httpGet:
+                  .: {}
+                  f:host: {}
+                  f:path: {}
+                  f:port: {}
+                  f:scheme: {}
+                f:periodSeconds: {}
+                f:successThreshold: {}
+                f:timeoutSeconds: {}
+              f:resources:
+                .: {}
+                f:requests:
+                  .: {}
+                  f:cpu: {}
+              f:startupProbe:
+                .: {}
+                f:failureThreshold: {}
+                f:httpGet:
+                  .: {}
+                  f:host: {}
+                  f:path: {}
+                  f:port: {}
+                  f:scheme: {}
+                f:initialDelaySeconds: {}
+                f:periodSeconds: {}
+                f:successThreshold: {}
+                f:timeoutSeconds: {}
+              f:terminationMessagePath: {}
+              f:terminationMessagePolicy: {}
+              f:volumeMounts:
+                .: {}
+                k:{"mountPath":"/etc/ca-certificates"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                  f:readOnly: {}
+                k:{"mountPath":"/etc/kubernetes/pki"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                  f:readOnly: {}
+                k:{"mountPath":"/etc/ssl/certs"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                  f:readOnly: {}
+                k:{"mountPath":"/usr/local/share/ca-certificates"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                  f:readOnly: {}
+                k:{"mountPath":"/usr/share/ca-certificates"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                  f:readOnly: {}
+          f:dnsPolicy: {}
+          f:enableServiceLinks: {}
+          f:hostNetwork: {}
+          f:nodeName: {}
+          f:priority: {}
+          f:priorityClassName: {}
+          f:restartPolicy: {}
+          f:schedulerName: {}
+          f:securityContext:
+            .: {}
+            f:seccompProfile:
+              .: {}
+              f:type: {}
+          f:terminationGracePeriodSeconds: {}
+          f:tolerations: {}
+          f:volumes:
+            .: {}
+            k:{"name":"ca-certs"}:
+              .: {}
+              f:hostPath:
+                .: {}
+                f:path: {}
+                f:type: {}
+              f:name: {}
+            k:{"name":"etc-ca-certificates"}:
+              .: {}
+              f:hostPath:
+                .: {}
+                f:path: {}
+                f:type: {}
+              f:name: {}
+            k:{"name":"k8s-certs"}:
+              .: {}
+              f:hostPath:
+                .: {}
+                f:path: {}
+                f:type: {}
+              f:name: {}
+            k:{"name":"usr-local-share-ca-certificates"}:
+              .: {}
+              f:hostPath:
+                .: {}
+                f:path: {}
+                f:type: {}
+              f:name: {}
+            k:{"name":"usr-share-ca-certificates"}:
+              .: {}
+              f:hostPath:
+                .: {}
+                f:path: {}
+                f:type: {}
+              f:name: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-28T00:55:31Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          f:allocatedResources:
+            .: {}
+            f:cpu: {}
+          f:conditions:
+            .: {}
+            k:{"type":"ContainersReady"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"Initialized"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"PodReadyToStartContainers"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"PodScheduled"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"Ready"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:status: {}
+              f:type: {}
+          f:containerStatuses: {}
+          f:hostIP: {}
+          f:hostIPs: {}
+          f:phase: {}
+          f:podIP: {}
+          f:podIPs:
+            .: {}
+            k:{"ip":"172.18.0.2"}:
+              .: {}
+              f:ip: {}
+          f:resources:
+            .: {}
+            f:requests:
+              .: {}
+              f:cpu: {}
+          f:startTime: {}
+      manager: kubelet
+      operation: Update
+      subresource: status
+      time: "2026-12-28T00:55:46Z"
+    name: kube-apiserver-shop-control-plane
+    namespace: kube-system
+    ownerReferences:
+    - apiVersion: v1
+      controller: true
+      kind: Node
+      name: shop-control-plane
+      uid: 481a5644-952e-4b91-a814-c6273efe8d80
+    resourceVersion: "4359"
+    uid: c7431e6b-251e-4425-85ea-2601996682db
+  spec:
+    containers:
+    - command:
+      - kube-apiserver
+      - --advertise-address=172.18.0.2
+      - --allow-privileged=true
+      - --authorization-mode=Node,RBAC
+      - --client-ca-file=/etc/kubernetes/pki/ca.crt
+      - --enable-admission-plugins=NodeRestriction
+      - --enable-bootstrap-token-auth=true
+      - --etcd-cafile=/etc/kubernetes/pki/etcd/ca.crt
+      - --etcd-certfile=/etc/kubernetes/pki/apiserver-etcd-client.crt
+      - --etcd-keyfile=/etc/kubernetes/pki/apiserver-etcd-client.key
+      - --etcd-servers=https://127.0.0.1:2379
+      - --kubelet-client-certificate=/etc/kubernetes/pki/apiserver-kubelet-client.crt
+      - --kubelet-client-key=/etc/kubernetes/pki/apiserver-kubelet-client.key
+      - --kubelet-preferred-address-types=InternalIP,ExternalIP,Hostname
+      - --proxy-client-cert-file=/etc/kubernetes/pki/front-proxy-client.crt
+      - --proxy-client-key-file=/etc/kubernetes/pki/front-proxy-client.key
+      - --requestheader-allowed-names=front-proxy-client
+      - --requestheader-client-ca-file=/etc/kubernetes/pki/front-proxy-ca.crt
+      - --requestheader-extra-headers-prefix=X-Remote-Extra-
+      - --requestheader-group-headers=X-Remote-Group
+      - --requestheader-username-headers=X-Remote-User
+      - --secure-port=6443
+      - --service-account-issuer=https://kubernetes.default.svc.cluster.local
+      - --service-account-key-file=/etc/kubernetes/pki/sa.pub
+      - --service-account-signing-key-file=/etc/kubernetes/pki/sa.key
+      - --service-cluster-ip-range=10.96.0.0/16
+      - --tls-cert-file=/etc/kubernetes/pki/apiserver.crt
+      - --tls-private-key-file=/etc/kubernetes/pki/apiserver.key
+      - --runtime-config=
+      image: registry.k8s.io/kube-apiserver:v1.36.4
+      imagePullPolicy: IfNotPresent
+      livenessProbe:
+        failureThreshold: 8
+        httpGet:
+          host: 172.18.0.2
+          path: /livez
+          port: probe-port
+          scheme: HTTPS
+        initialDelaySeconds: 10
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 15
+      name: kube-apiserver
+      ports:
+      - containerPort: 6443
+        hostPort: 6443
+        name: probe-port
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 3
+        httpGet:
+          host: 172.18.0.2
+          path: /readyz
+          port: probe-port
+          scheme: HTTPS
+        periodSeconds: 1
+        successThreshold: 1
+        timeoutSeconds: 15
+      resources:
+        requests:
+          cpu: 250m
+      startupProbe:
+        failureThreshold: 24
+        httpGet:
+          host: 172.18.0.2
+          path: /livez
+          port: probe-port
+          scheme: HTTPS
+        initialDelaySeconds: 10
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 15
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /etc/ssl/certs
+        name: ca-certs
+        readOnly: true
+      - mountPath: /etc/ca-certificates
+        name: etc-ca-certificates
+        readOnly: true
+      - mountPath: /etc/kubernetes/pki
+        name: k8s-certs
+        readOnly: true
+      - mountPath: /usr/local/share/ca-certificates
+        name: usr-local-share-ca-certificates
+        readOnly: true
+      - mountPath: /usr/share/ca-certificates
+        name: usr-share-ca-certificates
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostNetwork: true
+    nodeName: shop-control-plane
+    preemptionPolicy: PreemptLowerPriority
+    priority: 2000001000
+    priorityClassName: system-node-critical
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext:
+      seccompProfile:
+        type: RuntimeDefault
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      operator: Exists
+    volumes:
+    - hostPath:
+        path: /etc/ssl/certs
+        type: DirectoryOrCreate
+      name: ca-certs
+    - hostPath:
+        path: /etc/ca-certificates
+        type: DirectoryOrCreate
+      name: etc-ca-certificates
+    - hostPath:
+        path: /etc/kubernetes/pki
+        type: DirectoryOrCreate
+      name: k8s-certs
+    - hostPath:
+        path: /usr/local/share/ca-certificates
+        type: DirectoryOrCreate
+      name: usr-local-share-ca-certificates
+    - hostPath:
+        path: /usr/share/ca-certificates
+        type: DirectoryOrCreate
+      name: usr-share-ca-certificates
+  status:
+    allocatedResources:
+      cpu: 250m
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-28T00:55:30Z"
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-28T00:55:29Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-28T00:55:46Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-28T00:55:46Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-28T00:55:29Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 250m
+      containerID: containerd://cebff580ab081423a16ca86be0bc011f64a1ccce262b53e6bdb67d439d5f766a
+      image: registry.k8s.io/kube-apiserver:v1.36.4
+      imageID: registry.k8s.io/kube-apiserver@sha256:cfcdb01653308b975d589b528bfafe54011dfae925d85059177d95963a622748
+      lastState:
+        terminated:
+          containerID: containerd://380e4ed0d3cb49cc5eb4082adc115ea94db1a279a85bcec00844260819adc457
+          exitCode: 1
+          finishedAt: "2026-12-28T00:55:31Z"
+          reason: Error
+          startedAt: "2026-12-28T00:55:30Z"
+      name: kube-apiserver
+      ready: true
+      resources:
+        requests:
+          cpu: 250m
+      restartCount: 1
+      started: true
+      state:
+        running:
+          startedAt: "2026-12-28T00:55:33Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          uid: 0
+      volumeMounts:
+      - mountPath: /etc/ssl/certs
+        name: ca-certs
+        readOnly: true
+        recursiveReadOnly: Disabled
+      - mountPath: /etc/ca-certificates
+        name: etc-ca-certificates
+        readOnly: true
+        recursiveReadOnly: Disabled
+      - mountPath: /etc/kubernetes/pki
+        name: k8s-certs
+        readOnly: true
+        recursiveReadOnly: Disabled
+      - mountPath: /usr/local/share/ca-certificates
+        name: usr-local-share-ca-certificates
+        readOnly: true
+        recursiveReadOnly: Disabled
+      - mountPath: /usr/share/ca-certificates
+        name: usr-share-ca-certificates
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 172.18.0.2
+    hostIPs:
+    - ip: 172.18.0.2
+    phase: Running
+    podIP: 172.18.0.2
+    podIPs:
+    - ip: 172.18.0.2
+    qosClass: Burstable
+    resources:
+      requests:
+        cpu: 250m
+    startTime: "2026-12-28T00:55:29Z"
+kind: PodList
+metadata:
+  resourceVersion: "6205"
+
+[upgrade/preflight] Running preflight checks
+	[WARNING SystemVerification]: failed to parse kernel config: unable to load kernel module: "configs", output: "modprobe: FATAL: Module configs not found in directory /lib/modules/7.0.0-1024-azure\n", err: exit status 1
+[preflight] The system verification failed. Printing the output from the verification:
+[0;37mKERNEL_VERSION[0m: [0;32m7.0.0-1024-azure[0m
+[0;37mOS[0m: [0;32mLinux[0m
+[0;37mCGROUPS_CPU[0m: [0;32menabled[0m
+[0;37mCGROUPS_CPUSET[0m: [0;32menabled[0m
+[0;37mCGROUPS_DEVICES[0m: [0;32menabled[0m
+[0;37mCGROUPS_FREEZER[0m: [0;32menabled[0m
+[0;37mCGROUPS_MEMORY[0m: [0;32menabled[0m
+[0;37mCGROUPS_PIDS[0m: [0;32menabled[0m
+[0;37mCGROUPS_HUGETLB[0m: [0;32menabled[0m
+[0;37mCGROUPS_IO[0m: [0;32menabled[0m
+[dryrun] Would perform action GET on resource "configmaps" in API group "core/v1"
+[dryrun] Resource name "coredns", namespace "kube-system"
+[dryrun] Attached object:
+apiVersion: v1
+data:
+  Corefile: |
+    .:53 {
+        errors
+        health {
+           lameduck 5s
+        }
+        ready
+        kubernetes cluster.local in-addr.arpa ip6.arpa {
+           pods insecure
+           fallthrough in-addr.arpa ip6.arpa
+           ttl 30
+        }
+        prometheus :9153
+        forward . /etc/resolv.conf {
+           max_concurrent 1000
+        }
+        cache 30 {
+           disable success cluster.local
+           disable denial cluster.local
+        }
+        loop
+        reload
+        loadbalance
+    }
+kind: ConfigMap
+metadata:
+  creationTimestamp: "2026-12-28T00:40:28Z"
+  managedFields:
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:data:
+        .: {}
+        f:Corefile: {}
+    manager: kubeadm
+    operation: Update
+    time: "2026-12-28T00:40:28Z"
+  name: coredns
+  namespace: kube-system
+  resourceVersion: "226"
+  uid: 040c5684-bf87-4f0d-8c0b-d19379f202b6
+
+[dryrun] Would perform action LIST on resource "deployments" in API group "apps/v1"
+[dryrun] Attached object:
+apiVersion: apps/v1
+items:
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "2"
+    creationTimestamp: "2026-12-28T00:40:28Z"
+    generation: 2
+    labels:
+      k8s-app: kube-dns
+    managedFields:
+    - apiVersion: apps/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:labels:
+            .: {}
+            f:k8s-app: {}
+        f:spec:
+          f:progressDeadlineSeconds: {}
+          f:replicas: {}
+          f:revisionHistoryLimit: {}
+          f:selector: {}
+          f:strategy:
+            f:rollingUpdate:
+              .: {}
+              f:maxSurge: {}
+              f:maxUnavailable: {}
+            f:type: {}
+          f:template:
+            f:metadata:
+              f:labels:
+                .: {}
+                f:k8s-app: {}
+            f:spec:
+              f:affinity:
+                .: {}
+                f:podAntiAffinity:
+                  .: {}
+                  f:preferredDuringSchedulingIgnoredDuringExecution: {}
+              f:containers:
+                k:{"name":"coredns"}:
+                  .: {}
+                  f:args: {}
+                  f:image: {}
+                  f:imagePullPolicy: {}
+                  f:livenessProbe:
+                    .: {}
+                    f:failureThreshold: {}
+                    f:httpGet:
+                      .: {}
+                      f:path: {}
+                      f:port: {}
+                      f:scheme: {}
+                    f:initialDelaySeconds: {}
+                    f:periodSeconds: {}
+                    f:successThreshold: {}
+                    f:timeoutSeconds: {}
+                  f:name: {}
+                  f:ports:
+                    .: {}
+                    k:{"containerPort":53,"protocol":"TCP"}:
+                      .: {}
+                      f:containerPort: {}
+                      f:name: {}
+                      f:protocol: {}
+                    k:{"containerPort":53,"protocol":"UDP"}:
+                      .: {}
+                      f:containerPort: {}
+                      f:name: {}
+                      f:protocol: {}
+                    k:{"containerPort":8080,"protocol":"TCP"}:
+                      .: {}
+                      f:containerPort: {}
+                      f:name: {}
+                      f:protocol: {}
+                    k:{"containerPort":8181,"protocol":"TCP"}:
+                      .: {}
+                      f:containerPort: {}
+                      f:name: {}
+                      f:protocol: {}
+                    k:{"containerPort":9153,"protocol":"TCP"}:
+                      .: {}
+                      f:containerPort: {}
+                      f:name: {}
+                      f:protocol: {}
+                  f:readinessProbe:
+                    .: {}
+                    f:failureThreshold: {}
+                    f:httpGet:
+                      .: {}
+                      f:path: {}
+                      f:port: {}
+                      f:scheme: {}
+                    f:periodSeconds: {}
+                    f:successThreshold: {}
+                    f:timeoutSeconds: {}
+                  f:resources:
+                    .: {}
+                    f:limits:
+                      .: {}
+                      f:memory: {}
+                    f:requests:
+                      .: {}
+                      f:cpu: {}
+                      f:memory: {}
+                  f:securityContext:
+                    .: {}
+                    f:allowPrivilegeEscalation: {}
+                    f:capabilities:
+                      .: {}
+                      f:add: {}
+                      f:drop: {}
+                    f:readOnlyRootFilesystem: {}
+                  f:terminationMessagePath: {}
+                  f:terminationMessagePolicy: {}
+                  f:volumeMounts:
+                    .: {}
+                    k:{"mountPath":"/etc/coredns"}:
+                      .: {}
+                      f:mountPath: {}
+                      f:name: {}
+                      f:readOnly: {}
+              f:dnsPolicy: {}
+              f:nodeSelector: {}
+              f:priorityClassName: {}
+              f:restartPolicy: {}
+              f:schedulerName: {}
+              f:securityContext: {}
+              f:serviceAccount: {}
+              f:serviceAccountName: {}
+              f:terminationGracePeriodSeconds: {}
+              f:tolerations: {}
+              f:volumes:
+                .: {}
+                k:{"name":"config-volume"}:
+                  .: {}
+                  f:configMap:
+                    .: {}
+                    f:defaultMode: {}
+                    f:items: {}
+                    f:name: {}
+                  f:name: {}
+      manager: kubeadm
+      operation: Update
+      time: "2026-12-28T00:55:06Z"
+    - apiVersion: apps/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:deployment.kubernetes.io/revision: {}
+        f:status:
+          f:availableReplicas: {}
+          f:conditions:
+            .: {}
+            k:{"type":"Available"}:
+              .: {}
+              f:lastTransitionTime: {}
+              f:lastUpdateTime: {}
+              f:message: {}
+              f:reason: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"Progressing"}:
+              .: {}
+              f:lastTransitionTime: {}
+              f:lastUpdateTime: {}
+              f:message: {}
+              f:reason: {}
+              f:status: {}
+              f:type: {}
+          f:observedGeneration: {}
+          f:readyReplicas: {}
+          f:replicas: {}
+          f:terminatingReplicas: {}
+          f:updatedReplicas: {}
+      manager: kube-controller-manager
+      operation: Update
+      subresource: status
+      time: "2026-12-28T00:57:36Z"
+    name: coredns
+    namespace: kube-system
+    resourceVersion: "5423"
+    uid: 246c2d89-e72c-4cbc-9d8e-2783585296ff
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 2
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        k8s-app: kube-dns
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 1
+      type: RollingUpdate
+    template:
+      metadata:
+        labels:
+          k8s-app: kube-dns
+      spec:
+        affinity:
+          podAntiAffinity:
+            preferredDuringSchedulingIgnoredDuringExecution:
+            - podAffinityTerm:
+                labelSelector:
+                  matchExpressions:
+                  - key: k8s-app
+                    operator: In
+                    values:
+                    - kube-dns
+                topologyKey: kubernetes.io/hostname
+              weight: 100
+        containers:
+        - args:
+          - -conf
+          - /etc/coredns/Corefile
+          image: registry.k8s.io/coredns/coredns:v1.14.2
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 5
+            httpGet:
+              path: /health
+              port: liveness-probe
+              scheme: HTTP
+            initialDelaySeconds: 60
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 5
+          name: coredns
+          ports:
+          - containerPort: 53
+            name: dns
+            protocol: UDP
+          - containerPort: 53
+            name: dns-tcp
+            protocol: TCP
+          - containerPort: 9153
+            name: metrics
+            protocol: TCP
+          - containerPort: 8080
+            name: liveness-probe
+            protocol: TCP
+          - containerPort: 8181
+            name: readiness-probe
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /ready
+              port: readiness-probe
+              scheme: HTTP
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources:
+            limits:
+              memory: 170Mi
+            requests:
+              cpu: 100m
+              memory: 70Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              add:
+              - NET_BIND_SERVICE
+              drop:
+              - ALL
+            readOnlyRootFilesystem: true
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /etc/coredns
+            name: config-volume
+            readOnly: true
+        dnsPolicy: Default
+        nodeSelector:
+          kubernetes.io/os: linux
+        priorityClassName: system-cluster-critical
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: coredns
+        serviceAccountName: coredns
+        terminationGracePeriodSeconds: 30
+        tolerations:
+        - key: CriticalAddonsOnly
+          operator: Exists
+        - effect: NoSchedule
+          key: node-role.kubernetes.io/control-plane
+        volumes:
+        - configMap:
+            defaultMode: 420
+            items:
+            - key: Corefile
+              path: Corefile
+            name: coredns
+          name: config-volume
+  status:
+    availableReplicas: 2
+    conditions:
+    - lastTransitionTime: "2026-12-28T00:40:53Z"
+      lastUpdateTime: "2026-12-28T00:40:53Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-28T00:40:34Z"
+      lastUpdateTime: "2026-12-28T00:55:16Z"
+      message: ReplicaSet "coredns-589f44dc88" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 2
+    readyReplicas: 2
+    replicas: 2
+    terminatingReplicas: 0
+    updatedReplicas: 2
+kind: DeploymentList
+metadata:
+  resourceVersion: "6205"
+
+[dryrun] Would perform action GET on resource "configmaps" in API group "core/v1"
+[dryrun] Resource name "coredns", namespace "kube-system"
+	[WARNING CoreDNSUnsupportedPlugins]: start version '1.14.2' not supported
+[dryrun] Attached object:
+apiVersion: v1
+data:
+  Corefile: |
+    .:53 {
+        errors
+        health {
+           lameduck 5s
+        }
+        ready
+        kubernetes cluster.local in-addr.arpa ip6.arpa {
+           pods insecure
+           fallthrough in-addr.arpa ip6.arpa
+           ttl 30
+        }
+        prometheus :9153
+        forward . /etc/resolv.conf {
+           max_concurrent 1000
+        }
+        cache 30 {
+           disable success cluster.local
+           disable denial cluster.local
+        }
+        loop
+        reload
+        loadbalance
+    }
+kind: ConfigMap
+metadata:
+  creationTimestamp: "2026-12-28T00:40:28Z"
+  managedFields:
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:data:
+        .: {}
+        f:Corefile: {}
+    manager: kubeadm
+    operation: Update
+    time: "2026-12-28T00:40:28Z"
+  name: coredns
+  namespace: kube-system
+  resourceVersion: "226"
+  uid: 040c5684-bf87-4f0d-8c0b-d19379f202b6
+
+[dryrun] Would perform action LIST on resource "deployments" in API group "apps/v1"
+[dryrun] Attached object:
+apiVersion: apps/v1
+items:
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "2"
+    creationTimestamp: "2026-12-28T00:40:28Z"
+    generation: 2
+    labels:
+      k8s-app: kube-dns
+    managedFields:
+    - apiVersion: apps/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:labels:
+            .: {}
+            f:k8s-app: {}
+        f:spec:
+          f:progressDeadlineSeconds: {}
+          f:replicas: {}
+          f:revisionHistoryLimit: {}
+          f:selector: {}
+          f:strategy:
+            f:rollingUpdate:
+              .: {}
+              f:maxSurge: {}
+              f:maxUnavailable: {}
+            f:type: {}
+          f:template:
+            f:metadata:
+              f:labels:
+                .: {}
+                f:k8s-app: {}
+            f:spec:
+              f:affinity:
+                .: {}
+                f:podAntiAffinity:
+                  .: {}
+                  f:preferredDuringSchedulingIgnoredDuringExecution: {}
+              f:containers:
+                k:{"name":"coredns"}:
+                  .: {}
+                  f:args: {}
+                  f:image: {}
+                  f:imagePullPolicy: {}
+                  f:livenessProbe:
+                    .: {}
+                    f:failureThreshold: {}
+                    f:httpGet:
+                      .: {}
+                      f:path: {}
+                      f:port: {}
+                      f:scheme: {}
+                    f:initialDelaySeconds: {}
+                    f:periodSeconds: {}
+                    f:successThreshold: {}
+                    f:timeoutSeconds: {}
+                  f:name: {}
+                  f:ports:
+                    .: {}
+                    k:{"containerPort":53,"protocol":"TCP"}:
+                      .: {}
+                      f:containerPort: {}
+                      f:name: {}
+                      f:protocol: {}
+                    k:{"containerPort":53,"protocol":"UDP"}:
+                      .: {}
+                      f:containerPort: {}
+                      f:name: {}
+                      f:protocol: {}
+                    k:{"containerPort":8080,"protocol":"TCP"}:
+                      .: {}
+                      f:containerPort: {}
+                      f:name: {}
+                      f:protocol: {}
+                    k:{"containerPort":8181,"protocol":"TCP"}:
+                      .: {}
+                      f:containerPort: {}
+                      f:name: {}
+                      f:protocol: {}
+                    k:{"containerPort":9153,"protocol":"TCP"}:
+                      .: {}
+                      f:containerPort: {}
+                      f:name: {}
+                      f:protocol: {}
+                  f:readinessProbe:
+                    .: {}
+                    f:failureThreshold: {}
+                    f:httpGet:
+                      .: {}
+                      f:path: {}
+                      f:port: {}
+                      f:scheme: {}
+                    f:periodSeconds: {}
+                    f:successThreshold: {}
+                    f:timeoutSeconds: {}
+                  f:resources:
+                    .: {}
+                    f:limits:
+                      .: {}
+                      f:memory: {}
+                    f:requests:
+                      .: {}
+                      f:cpu: {}
+                      f:memory: {}
+                  f:securityContext:
+                    .: {}
+                    f:allowPrivilegeEscalation: {}
+                    f:capabilities:
+                      .: {}
+                      f:add: {}
+                      f:drop: {}
+                    f:readOnlyRootFilesystem: {}
+                  f:terminationMessagePath: {}
+                  f:terminationMessagePolicy: {}
+                  f:volumeMounts:
+                    .: {}
+                    k:{"mountPath":"/etc/coredns"}:
+                      .: {}
+                      f:mountPath: {}
+                      f:name: {}
+                      f:readOnly: {}
+              f:dnsPolicy: {}
+              f:nodeSelector: {}
+              f:priorityClassName: {}
+              f:restartPolicy: {}
+              f:schedulerName: {}
+              f:securityContext: {}
+              f:serviceAccount: {}
+              f:serviceAccountName: {}
+              f:terminationGracePeriodSeconds: {}
+              f:tolerations: {}
+              f:volumes:
+                .: {}
+                k:{"name":"config-volume"}:
+                  .: {}
+                  f:configMap:
+                    .: {}
+                    f:defaultMode: {}
+                    f:items: {}
+                    f:name: {}
+                  f:name: {}
+      manager: kubeadm
+      operation: Update
+      time: "2026-12-28T00:55:06Z"
+    - apiVersion: apps/v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:deployment.kubernetes.io/revision: {}
+        f:status:
+          f:availableReplicas: {}
+          f:conditions:
+            .: {}
+            k:{"type":"Available"}:
+              .: {}
+              f:lastTransitionTime: {}
+              f:lastUpdateTime: {}
+              f:message: {}
+              f:reason: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"Progressing"}:
+              .: {}
+              f:lastTransitionTime: {}
+              f:lastUpdateTime: {}
+              f:message: {}
+              f:reason: {}
+              f:status: {}
+              f:type: {}
+          f:observedGeneration: {}
+          f:readyReplicas: {}
+          f:replicas: {}
+          f:terminatingReplicas: {}
+          f:updatedReplicas: {}
+      manager: kube-controller-manager
+      operation: Update
+      subresource: status
+      time: "2026-12-28T00:57:36Z"
+    name: coredns
+    namespace: kube-system
+    resourceVersion: "5423"
+    uid: 246c2d89-e72c-4cbc-9d8e-2783585296ff
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 2
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        k8s-app: kube-dns
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 1
+      type: RollingUpdate
+    template:
+      metadata:
+        labels:
+          k8s-app: kube-dns
+      spec:
+        affinity:
+          podAntiAffinity:
+            preferredDuringSchedulingIgnoredDuringExecution:
+            - podAffinityTerm:
+                labelSelector:
+                  matchExpressions:
+                  - key: k8s-app
+                    operator: In
+                    values:
+                    - kube-dns
+                topologyKey: kubernetes.io/hostname
+              weight: 100
+        containers:
+        - args:
+          - -conf
+          - /etc/coredns/Corefile
+          image: registry.k8s.io/coredns/coredns:v1.14.2
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 5
+            httpGet:
+              path: /health
+              port: liveness-probe
+              scheme: HTTP
+            initialDelaySeconds: 60
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 5
+          name: coredns
+          ports:
+          - containerPort: 53
+            name: dns
+            protocol: UDP
+          - containerPort: 53
+            name: dns-tcp
+            protocol: TCP
+          - containerPort: 9153
+            name: metrics
+            protocol: TCP
+          - containerPort: 8080
+            name: liveness-probe
+            protocol: TCP
+          - containerPort: 8181
+            name: readiness-probe
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /ready
+              port: readiness-probe
+              scheme: HTTP
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources:
+            limits:
+              memory: 170Mi
+            requests:
+              cpu: 100m
+              memory: 70Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              add:
+              - NET_BIND_SERVICE
+              drop:
+              - ALL
+            readOnlyRootFilesystem: true
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /etc/coredns
+            name: config-volume
+            readOnly: true
+        dnsPolicy: Default
+        nodeSelector:
+          kubernetes.io/os: linux
+        priorityClassName: system-cluster-critical
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: coredns
+        serviceAccountName: coredns
+        terminationGracePeriodSeconds: 30
+        tolerations:
+        - key: CriticalAddonsOnly
+          operator: Exists
+        - effect: NoSchedule
+          key: node-role.kubernetes.io/control-plane
+        volumes:
+        - configMap:
+            defaultMode: 420
+            items:
+            - key: Corefile
+              path: Corefile
+            name: coredns
+          name: config-volume
+  status:
+    availableReplicas: 2
+    conditions:
+    - lastTransitionTime: "2026-12-28T00:40:53Z"
+      lastUpdateTime: "2026-12-28T00:40:53Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-28T00:40:34Z"
+      lastUpdateTime: "2026-12-28T00:55:16Z"
+      message: ReplicaSet "coredns-589f44dc88" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 2
+    readyReplicas: 2
+    replicas: 2
+    terminatingReplicas: 0
+    updatedReplicas: 2
+kind: DeploymentList
+metadata:
+  resourceVersion: "6206"
+
+[upgrade] Running cluster health checks
+[dryrun] Would perform action LIST on resource "nodes" in API group "core/v1"
+	[WARNING CoreDNSMigration]: CoreDNS will not be upgraded: start version '1.14.2' not supported
+[dryrun] Attached object:
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Node
+  metadata:
+    annotations:
+      node.alpha.kubernetes.io/ttl: "0"
+      volumes.kubernetes.io/controller-managed-attach-detach: "true"
+    creationTimestamp: "2026-12-28T00:40:26Z"
+    labels:
+      beta.kubernetes.io/arch: amd64
+      beta.kubernetes.io/os: linux
+      kubernetes.io/arch: amd64
+      kubernetes.io/hostname: shop-control-plane
+      kubernetes.io/os: linux
+      node-role.kubernetes.io/control-plane: ""
+      node.kubernetes.io/exclude-from-external-load-balancers: ""
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:volumes.kubernetes.io/controller-managed-attach-detach: {}
+          f:labels:
+            .: {}
+            f:beta.kubernetes.io/arch: {}
+            f:beta.kubernetes.io/os: {}
+            f:kubernetes.io/arch: {}
+            f:kubernetes.io/hostname: {}
+            f:kubernetes.io/os: {}
+        f:spec:
+          f:providerID: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-28T00:40:25Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:labels:
+            f:node-role.kubernetes.io/control-plane: {}
+            f:node.kubernetes.io/exclude-from-external-load-balancers: {}
+      manager: kubeadm
+      operation: Update
+      time: "2026-12-28T00:40:27Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            f:node.alpha.kubernetes.io/ttl: {}
+        f:spec:
+          f:podCIDR: {}
+          f:podCIDRs:
+            .: {}
+            v:"10.244.0.0/24": {}
+          f:taints: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-28T00:55:58Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          f:conditions:
+            k:{"type":"DiskPressure"}:
+              f:lastHeartbeatTime: {}
+            k:{"type":"MemoryPressure"}:
+              f:lastHeartbeatTime: {}
+            k:{"type":"PIDPressure"}:
+              f:lastHeartbeatTime: {}
+            k:{"type":"Ready"}:
+              f:lastHeartbeatTime: {}
+              f:lastTransitionTime: {}
+              f:message: {}
+              f:reason: {}
+              f:status: {}
+          f:declaredFeatures: {}
+          f:images: {}
+          f:nodeInfo:
+            f:kubeletVersion: {}
+      manager: kubelet
+      operation: Update
+      subresource: status
+      time: "2026-12-28T00:59:14Z"
+    name: shop-control-plane
+    resourceVersion: "6066"
+    uid: 481a5644-952e-4b91-a814-c6273efe8d80
+  spec:
+    podCIDR: 10.244.0.0/24
+    podCIDRs:
+    - 10.244.0.0/24
+    providerID: kind://docker/shop/shop-control-plane
+    taints:
+    - effect: NoSchedule
+      key: node-role.kubernetes.io/control-plane
+  status:
+    addresses:
+    - address: 172.18.0.2
+      type: InternalIP
+    - address: shop-control-plane
+      type: Hostname
+    allocatable:
+      cpu: "2"
+      ephemeral-storage: 75076664Ki
+      hugepages-1Gi: "0"
+      hugepages-2Mi: "0"
+      memory: 8122060Ki
+      pods: "110"
+    capacity:
+      cpu: "2"
+      ephemeral-storage: 75076664Ki
+      hugepages-1Gi: "0"
+      hugepages-2Mi: "0"
+      memory: 8122060Ki
+      pods: "110"
+    conditions:
+    - lastHeartbeatTime: "2026-12-28T00:59:14Z"
+      lastTransitionTime: "2026-12-28T00:40:24Z"
+      message: kubelet has sufficient memory available
+      reason: KubeletHasSufficientMemory
+      status: "False"
+      type: MemoryPressure
+    - lastHeartbeatTime: "2026-12-28T00:59:14Z"
+      lastTransitionTime: "2026-12-28T00:40:24Z"
+      message: kubelet has no disk pressure
+      reason: KubeletHasNoDiskPressure
+      status: "False"
+      type: DiskPressure
+    - lastHeartbeatTime: "2026-12-28T00:59:14Z"
+      lastTransitionTime: "2026-12-28T00:40:24Z"
+      message: kubelet has sufficient PID available
+      reason: KubeletHasSufficientPID
+      status: "False"
+      type: PIDPressure
+    - lastHeartbeatTime: "2026-12-28T00:59:14Z"
+      lastTransitionTime: "2026-12-28T00:40:46Z"
+      message: kubelet is posting ready status
+      reason: KubeletReady
+      status: "True"
+      type: Ready
+    daemonEndpoints:
+      kubeletEndpoint:
+        Port: 10250
+    declaredFeatures:
+    - ExtendWebSocketsToKubelet
+    - InPlacePodLevelResourcesVerticalScaling
+    - InPlacePodVerticalScalingInitContainers
+    - RestartAllContainersOnContainerExits
+    features:
+      supplementalGroupsPolicy: true
+    images:
+    - names:
+      - docker.io/library/import-2026-08-26@sha256:8e41799cf8c3df55aa00caa3e0fca38e93616e3932cb027b84b49d668d5c5b3e
+      - registry.k8s.io/kube-apiserver-amd64:v1.35.8
+      - registry.k8s.io/kube-apiserver:v1.35.8
+      sizeBytes: 91943668
+    - names:
+      - docker.io/library/import-2026-08-26@sha256:3b3bc928a8522c7040c80d274cddb996c3124bfcc495c459d2fc66c92e724c32
+      - registry.k8s.io/kube-controller-manager-amd64:v1.35.8
+      - registry.k8s.io/kube-controller-manager:v1.35.8
+      sizeBytes: 78144099
+    - names:
+      - docker.io/library/import-2026-08-26@sha256:99be5d534042fb1cf7b3af607208f8b9f0cf8590c1880b13e7187d1057298f05
+      - registry.k8s.io/kube-proxy-amd64:v1.35.8
+      - registry.k8s.io/kube-proxy:v1.35.8
+      sizeBytes: 74959426
+    - names:
+      - quay.io/metallb/speaker@sha256:01666518b091a6651d68891c802db84b2219495d7e0e41c2e61c46f9976be231
+      - quay.io/metallb/speaker:v0.16.2
+      sizeBytes: 73609176
+    - names:
+      - docker.io/library/import-2026-08-26@sha256:00bacfc19b31811cdccd46c2c8d29e18eb849629db7132727cedb9b6be692d23
+      - registry.k8s.io/kube-scheduler-amd64:v1.35.8
+      - registry.k8s.io/kube-scheduler:v1.35.8
+      sizeBytes: 53559516
+    - names:
+      - docker.io/kindest/kindnetd:v20260820-69b56db7
+      sizeBytes: 39744255
+    - names:
+      - registry.k8s.io/kube-proxy@sha256:b33fcdd8319290736e566f5fc2225ca07d3c2dfc025fb006342791aa31be4603
+      - registry.k8s.io/kube-proxy:v1.36.4
+      sizeBytes: 30054777
+    - names:
+      - registry.k8s.io/kube-apiserver@sha256:cfcdb01653308b975d589b528bfafe54011dfae925d85059177d95963a622748
+      - registry.k8s.io/kube-apiserver:v1.36.4
+      sizeBytes: 29805876
+    - names:
+      - registry.k8s.io/kube-controller-manager@sha256:232878d552ad5395562c8a9091a6c963f897ffbcf08f39be8f57ba8776bb3821
+      - registry.k8s.io/kube-controller-manager:v1.36.4
+      sizeBytes: 26474235
+    - names:
+      - registry.k8s.io/etcd:3.6.6-0
+      sizeBytes: 23641797
+    - names:
+      - registry.k8s.io/coredns/coredns:v1.13.1
+      sizeBytes: 23553139
+    - names:
+      - registry.k8s.io/coredns/coredns@sha256:e7e6440cfd1e919280958f5b5a6ab2b184d385bba774c12ad2a9e1e4183f90d9
+      - registry.k8s.io/coredns/coredns:v1.14.2
+      sizeBytes: 23257541
+    - names:
+      - registry.k8s.io/etcd@sha256:397189418d1a00e500c0605ad18d1baf3b541a1004d768448c367e48071622e5
+      - registry.k8s.io/etcd:3.6.8-0
+      sizeBytes: 22885795
+    - names:
+      - registry.k8s.io/kube-scheduler@sha256:7d84d58f091f16399673c87ccf579de50ac6ede39a2d6b82946c2dd5d7838ffc
+      - registry.k8s.io/kube-scheduler:v1.36.4
+      sizeBytes: 20498048
+    - names:
+      - docker.io/kindest/local-path-provisioner:v20260820-69b56db7
+      sizeBytes: 15868133
+    - names:
+      - docker.io/kindest/local-path-helper:v20260131-7181c60a
+      sizeBytes: 2872608
+    - names:
+      - registry.k8s.io/pause@sha256:f548e0e8e3dc1896ca956272154dde3314e8cc4fde0a57577ee9fa1c63f5baf4
+      - registry.k8s.io/pause:3.10.2
+      sizeBytes: 320805
+    - names:
+      - registry.k8s.io/pause:3.10
+      sizeBytes: 320368
+    nodeInfo:
+      architecture: amd64
+      bootID: c4b87bf8-d3e0-4554-9176-e938c1ea1af2
+      containerRuntimeVersion: containerd://2.3.4
+      kernelVersion: 7.0.0-1024-azure
+      kubeProxyVersion: ""
+      kubeletVersion: v1.36.4
+      machineID: 39898d3837e842bdb8d4e63947da85d1
+      operatingSystem: linux
+      osImage: Debian GNU/Linux 13 (trixie)
+      swap:
+        capacity: 3221221376
+      systemUUID: 0774f81e-4a3b-46be-9d13-5eab02bc2917
+    runtimeHandlers:
+    - features:
+        recursiveReadOnlyMounts: true
+        userNamespaces: true
+      name: ""
+    - features:
+        recursiveReadOnlyMounts: true
+        userNamespaces: true
+      name: runc
+    - features:
+        recursiveReadOnlyMounts: true
+        userNamespaces: true
+      name: test-handler
+- apiVersion: v1
+  kind: Node
+  metadata:
+    annotations:
+      node.alpha.kubernetes.io/ttl: "0"
+      volumes.kubernetes.io/controller-managed-attach-detach: "true"
+    creationTimestamp: "2026-12-28T00:40:36Z"
+    labels:
+      beta.kubernetes.io/arch: amd64
+      beta.kubernetes.io/os: linux
+      kubernetes.io/arch: amd64
+      kubernetes.io/hostname: shop-worker
+      kubernetes.io/os: linux
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:volumes.kubernetes.io/controller-managed-attach-detach: {}
+          f:labels:
+            .: {}
+            f:beta.kubernetes.io/arch: {}
+            f:beta.kubernetes.io/os: {}
+            f:kubernetes.io/arch: {}
+            f:kubernetes.io/hostname: {}
+            f:kubernetes.io/os: {}
+        f:spec:
+          f:providerID: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-28T00:40:36Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            f:node.alpha.kubernetes.io/ttl: {}
+        f:spec:
+          f:podCIDR: {}
+          f:podCIDRs:
+            .: {}
+            v:"10.244.1.0/24": {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-28T00:55:58Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          f:conditions:
+            k:{"type":"DiskPressure"}:
+              f:lastHeartbeatTime: {}
+            k:{"type":"MemoryPressure"}:
+              f:lastHeartbeatTime: {}
+            k:{"type":"PIDPressure"}:
+              f:lastHeartbeatTime: {}
+            k:{"type":"Ready"}:
+              f:lastHeartbeatTime: {}
+              f:lastTransitionTime: {}
+              f:message: {}
+              f:reason: {}
+              f:status: {}
+          f:declaredFeatures: {}
+          f:images: {}
+          f:nodeInfo:
+            f:kubeletVersion: {}
+      manager: kubelet
+      operation: Update
+      subresource: status
+      time: "2026-12-28T00:58:00Z"
+    name: shop-worker
+    resourceVersion: "5863"
+    uid: 290d0d25-16cd-4f34-8171-2aea8f30bc8f
+  spec:
+    podCIDR: 10.244.1.0/24
+    podCIDRs:
+    - 10.244.1.0/24
+    providerID: kind://docker/shop/shop-worker
+  status:
+    addresses:
+    - address: 172.18.0.3
+      type: InternalIP
+    - address: shop-worker
+      type: Hostname
+    allocatable:
+      cpu: "2"
+      ephemeral-storage: 75076664Ki
+      hugepages-1Gi: "0"
+      hugepages-2Mi: "0"
+      memory: 8122060Ki
+      pods: "110"
+    capacity:
+      cpu: "2"
+      ephemeral-storage: 75076664Ki
+      hugepages-1Gi: "0"
+      hugepages-2Mi: "0"
+      memory: 8122060Ki
+      pods: "110"
+    conditions:
+    - lastHeartbeatTime: "2026-12-28T00:58:00Z"
+      lastTransitionTime: "2026-12-28T00:40:36Z"
+      message: kubelet has sufficient memory available
+      reason: KubeletHasSufficientMemory
+      status: "False"
+      type: MemoryPressure
+    - lastHeartbeatTime: "2026-12-28T00:58:00Z"
+      lastTransitionTime: "2026-12-28T00:40:36Z"
+      message: kubelet has no disk pressure
+      reason: KubeletHasNoDiskPressure
+      status: "False"
+      type: DiskPressure
+    - lastHeartbeatTime: "2026-12-28T00:58:00Z"
+      lastTransitionTime: "2026-12-28T00:40:36Z"
+      message: kubelet has sufficient PID available
+      reason: KubeletHasSufficientPID
+      status: "False"
+      type: PIDPressure
+    - lastHeartbeatTime: "2026-12-28T00:58:00Z"
+      lastTransitionTime: "2026-12-28T00:40:52Z"
+      message: kubelet is posting ready status
+      reason: KubeletReady
+      status: "True"
+      type: Ready
+    daemonEndpoints:
+      kubeletEndpoint:
+        Port: 10250
+    declaredFeatures:
+    - ExtendWebSocketsToKubelet
+    - InPlacePodLevelResourcesVerticalScaling
+    - InPlacePodVerticalScalingInitContainers
+    - RestartAllContainersOnContainerExits
+    features:
+      supplementalGroupsPolicy: true
+    images:
+    - names:
+      - registry.k8s.io/ingress-nginx/controller@sha256:594ceea76b01c592858f803f9ff4d2cb40542cae2060410b2c95f75907d659e1
+      sizeBytes: 115975561
+    - names:
+      - docker.io/library/import-2026-08-26@sha256:8e41799cf8c3df55aa00caa3e0fca38e93616e3932cb027b84b49d668d5c5b3e
+      - registry.k8s.io/kube-apiserver-amd64:v1.35.8
+      - registry.k8s.io/kube-apiserver:v1.35.8
+      sizeBytes: 91943668
+    - names:
+      - docker.io/library/import-2026-08-26@sha256:3b3bc928a8522c7040c80d274cddb996c3124bfcc495c459d2fc66c92e724c32
+      - registry.k8s.io/kube-controller-manager-amd64:v1.35.8
+      - registry.k8s.io/kube-controller-manager:v1.35.8
+      sizeBytes: 78143708
+    - names:
+      - docker.io/envoyproxy/gateway@sha256:2a44052a88f02ae07e693543b19f88a8b800e6487433b9ec63d3eefff05cf9fd
+      - docker.io/envoyproxy/gateway:v1.10.1
+      sizeBytes: 77606980
+    - names:
+      - docker.io/library/import-2026-08-26@sha256:99be5d534042fb1cf7b3af607208f8b9f0cf8590c1880b13e7187d1057298f05
+      - registry.k8s.io/kube-proxy-amd64:v1.35.8
+      - registry.k8s.io/kube-proxy:v1.35.8
+      sizeBytes: 74959426
+    - names:
+      - quay.io/metallb/speaker@sha256:01666518b091a6651d68891c802db84b2219495d7e0e41c2e61c46f9976be231
+      - quay.io/metallb/speaker:v0.16.2
+      sizeBytes: 73609176
+    - names:
+      - docker.io/library/import-2026-08-26@sha256:00bacfc19b31811cdccd46c2c8d29e18eb849629db7132727cedb9b6be692d23
+      - registry.k8s.io/kube-scheduler-amd64:v1.35.8
+      - registry.k8s.io/kube-scheduler:v1.35.8
+      sizeBytes: 53559898
+    - names:
+      - docker.io/envoyproxy/envoy@sha256:09ca6f2140a61ad8df11779a4a30d52b48433d444466328494f9188c9c35eded
+      sizeBytes: 44052228
+    - names:
+      - docker.io/kindest/kindnetd:v20260820-69b56db7
+      sizeBytes: 39744255
+    - names:
+      - quay.io/metallb/controller@sha256:34a6f107f29c4fc6e9d084a7f3bdb781aae7b5ee2b534195a2775ab68c09c503
+      - quay.io/metallb/controller:v0.16.2
+      sizeBytes: 38295865
+    - names:
+      - docker.io/alpine/git@sha256:c0280cf9572316299b08544065d3bf35db65043d5e3963982ec50647d2746e26
+      - docker.io/alpine/git:v2.49.1
+      sizeBytes: 35923066
+    - names:
+      - registry.k8s.io/kube-proxy@sha256:b33fcdd8319290736e566f5fc2225ca07d3c2dfc025fb006342791aa31be4603
+      - registry.k8s.io/kube-proxy:v1.36.4
+      sizeBytes: 30054777
+    - names:
+      - registry.k8s.io/ingress-nginx/kube-webhook-certgen@sha256:01038e7de14b78d702d2849c3aad72fd25903c4765af63cf16aa3398f5d5f2dd
+      sizeBytes: 26543532
+    - names:
+      - quay.io/jetstack/cert-manager-controller@sha256:797e6681925f16de9db1661c1aa59404ee47588e0a0a2ab2223a5747bc81a287
+      - quay.io/jetstack/cert-manager-controller:v1.21.4
+      sizeBytes: 24987712
+    - names:
+      - quay.io/jetstack/cert-manager-controller@sha256:62df7490e10bc668edc34d4083a5439b4b684073eb78ddadf58cf35e655d8298
+      - quay.io/jetstack/cert-manager-controller:v1.20.5
+      sizeBytes: 23950958
+    - names:
+      - registry.k8s.io/etcd:3.6.6-0
+      sizeBytes: 23641797
+    - names:
+      - registry.k8s.io/coredns/coredns:v1.13.1
+      sizeBytes: 23553139
+    - names:
+      - registry.k8s.io/coredns/coredns@sha256:e7e6440cfd1e919280958f5b5a6ab2b184d385bba774c12ad2a9e1e4183f90d9
+      - registry.k8s.io/coredns/coredns:v1.14.2
+      sizeBytes: 23257541
+    - names:
+      - quay.io/jetstack/cert-manager-webhook@sha256:28d1af89de94754473c10924624a9089cf6eaaf5881e119ec2ea89a53ce71924
+      - quay.io/jetstack/cert-manager-webhook:v1.21.4
+      sizeBytes: 19931441
+    - names:
+      - quay.io/jetstack/cert-manager-webhook@sha256:85367b4b5a6662e5a05c0f2465815e2dd9e4eb1957a2123be2b20f9de5135252
+      - quay.io/jetstack/cert-manager-webhook:v1.20.5
+      sizeBytes: 19860668
+    - names:
+      - docker.io/library/python@sha256:2dafa4c95926379dcc636436837cce19e084c7c42cf65f141e011529febca06e
+      - docker.io/library/python:3.13-alpine
+      sizeBytes: 16992882
+    - names:
+      - quay.io/jetstack/cert-manager-cainjector@sha256:d08d2695ad3714ba42a04c07f3a15fef6e1accd02716a5ac66ba1fa8f99afca6
+      - quay.io/jetstack/cert-manager-cainjector:v1.20.5
+      sizeBytes: 16653337
+    - names:
+      - docker.io/kindest/local-path-provisioner:v20260820-69b56db7
+      sizeBytes: 15868133
+    - names:
+      - quay.io/jetstack/cert-manager-startupapicheck@sha256:edbbd82da8e9110bc2f2ee8b4a6ef0155cbc097c0dbc0b85f8b6cd2f8c96edb3
+      - quay.io/jetstack/cert-manager-startupapicheck:v1.20.5
+      sizeBytes: 14740406
+    - names:
+      - quay.io/jetstack/cert-manager-cainjector@sha256:453ca3e493397081a3331ae22109eda02c37cda0f6798d6117c2645f3127f520
+      - quay.io/jetstack/cert-manager-cainjector:v1.21.4
+      sizeBytes: 12587364
+    - names:
+      - docker.io/kindest/local-path-helper:v20260131-7181c60a
+      sizeBytes: 2872608
+    - names:
+      - registry.k8s.io/pause@sha256:f548e0e8e3dc1896ca956272154dde3314e8cc4fde0a57577ee9fa1c63f5baf4
+      - registry.k8s.io/pause:3.10.2
+      sizeBytes: 320805
+    - names:
+      - registry.k8s.io/pause:3.10
+      sizeBytes: 320368
+    nodeInfo:
+      architecture: amd64
+      bootID: c4b87bf8-d3e0-4554-9176-e938c1ea1af2
+      containerRuntimeVersion: containerd://2.3.4
+      kernelVersion: 7.0.0-1024-azure
+      kubeProxyVersion: ""
+      kubeletVersion: v1.36.4
+      machineID: 66ab5901c4ee4e759c8d6c7a92b3923f
+      operatingSystem: linux
+      osImage: Debian GNU/Linux 13 (trixie)
+      swap:
+        capacity: 3221221376
+      systemUUID: 26bccf8b-95de-4146-ba42-70d8c1038eb8
+    runtimeHandlers:
+    - features:
+        recursiveReadOnlyMounts: true
+        userNamespaces: true
+      name: ""
+    - features:
+        recursiveReadOnlyMounts: true
+        userNamespaces: true
+      name: runc
+    - features:
+        recursiveReadOnlyMounts: true
+        userNamespaces: true
+      name: test-handler
+- apiVersion: v1
+  kind: Node
+  metadata:
+    annotations:
+      node.alpha.kubernetes.io/ttl: "0"
+      volumes.kubernetes.io/controller-managed-attach-detach: "true"
+    creationTimestamp: "2026-12-28T00:40:36Z"
+    labels:
+      beta.kubernetes.io/arch: amd64
+      beta.kubernetes.io/os: linux
+      kubernetes.io/arch: amd64
+      kubernetes.io/hostname: shop-worker2
+      kubernetes.io/os: linux
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:volumes.kubernetes.io/controller-managed-attach-detach: {}
+          f:labels:
+            .: {}
+            f:beta.kubernetes.io/arch: {}
+            f:beta.kubernetes.io/os: {}
+            f:kubernetes.io/arch: {}
+            f:kubernetes.io/hostname: {}
+            f:kubernetes.io/os: {}
+        f:spec:
+          f:providerID: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-28T00:40:36Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            f:node.alpha.kubernetes.io/ttl: {}
+        f:spec:
+          f:podCIDR: {}
+          f:podCIDRs:
+            .: {}
+            v:"10.244.2.0/24": {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-28T00:57:27Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          f:conditions:
+            k:{"type":"DiskPressure"}:
+              f:lastHeartbeatTime: {}
+            k:{"type":"MemoryPressure"}:
+              f:lastHeartbeatTime: {}
+            k:{"type":"PIDPressure"}:
+              f:lastHeartbeatTime: {}
+            k:{"type":"Ready"}:
+              f:lastHeartbeatTime: {}
+              f:lastTransitionTime: {}
+              f:message: {}
+              f:reason: {}
+              f:status: {}
+          f:declaredFeatures: {}
+          f:images: {}
+          f:nodeInfo:
+            f:kubeletVersion: {}
+      manager: kubelet
+      operation: Update
+      subresource: status
+      time: "2026-12-28T00:58:46Z"
+    name: shop-worker2
+    resourceVersion: "6005"
+    uid: 064b5f0b-b0c7-4126-bfda-c6ddc682e72b
+  spec:
+    podCIDR: 10.244.2.0/24
+    podCIDRs:
+    - 10.244.2.0/24
+    providerID: kind://docker/shop/shop-worker2
+  status:
+    addresses:
+    - address: 172.18.0.4
+      type: InternalIP
+    - address: shop-worker2
+      type: Hostname
+    allocatable:
+      cpu: "2"
+      ephemeral-storage: 75076664Ki
+      hugepages-1Gi: "0"
+      hugepages-2Mi: "0"
+      memory: 8122060Ki
+      pods: "110"
+    capacity:
+      cpu: "2"
+      ephemeral-storage: 75076664Ki
+      hugepages-1Gi: "0"
+      hugepages-2Mi: "0"
+      memory: 8122060Ki
+      pods: "110"
+    conditions:
+    - lastHeartbeatTime: "2026-12-28T00:58:46Z"
+      lastTransitionTime: "2026-12-28T00:40:36Z"
+      message: kubelet has sufficient memory available
+      reason: KubeletHasSufficientMemory
+      status: "False"
+      type: MemoryPressure
+    - lastHeartbeatTime: "2026-12-28T00:58:46Z"
+      lastTransitionTime: "2026-12-28T00:40:36Z"
+      message: kubelet has no disk pressure
+      reason: KubeletHasNoDiskPressure
+      status: "False"
+      type: DiskPressure
+    - lastHeartbeatTime: "2026-12-28T00:58:46Z"
+      lastTransitionTime: "2026-12-28T00:40:36Z"
+      message: kubelet has sufficient PID available
+      reason: KubeletHasSufficientPID
+      status: "False"
+      type: PIDPressure
+    - lastHeartbeatTime: "2026-12-28T00:58:46Z"
+      lastTransitionTime: "2026-12-28T00:40:52Z"
+      message: kubelet is posting ready status
+      reason: KubeletReady
+      status: "True"
+      type: Ready
+    daemonEndpoints:
+      kubeletEndpoint:
+        Port: 10250
+    declaredFeatures:
+    - ExtendWebSocketsToKubelet
+    - InPlacePodLevelResourcesVerticalScaling
+    - InPlacePodVerticalScalingInitContainers
+    - RestartAllContainersOnContainerExits
+    features:
+      supplementalGroupsPolicy: true
+    images:
+    - names:
+      - registry.k8s.io/ingress-nginx/controller@sha256:594ceea76b01c592858f803f9ff4d2cb40542cae2060410b2c95f75907d659e1
+      sizeBytes: 115975561
+    - names:
+      - docker.io/library/import-2026-08-26@sha256:8e41799cf8c3df55aa00caa3e0fca38e93616e3932cb027b84b49d668d5c5b3e
+      - registry.k8s.io/kube-apiserver-amd64:v1.35.8
+      - registry.k8s.io/kube-apiserver:v1.35.8
+      sizeBytes: 91943286
+    - names:
+      - docker.io/library/import-2026-08-26@sha256:3b3bc928a8522c7040c80d274cddb996c3124bfcc495c459d2fc66c92e724c32
+      - registry.k8s.io/kube-controller-manager-amd64:v1.35.8
+      - registry.k8s.io/kube-controller-manager:v1.35.8
+      sizeBytes: 78143708
+    - names:
+      - docker.io/envoyproxy/gateway@sha256:2a44052a88f02ae07e693543b19f88a8b800e6487433b9ec63d3eefff05cf9fd
+      - docker.io/envoyproxy/gateway:v1.10.1
+      sizeBytes: 77606980
+    - names:
+      - docker.io/library/import-2026-08-26@sha256:99be5d534042fb1cf7b3af607208f8b9f0cf8590c1880b13e7187d1057298f05
+      - registry.k8s.io/kube-proxy-amd64:v1.35.8
+      - registry.k8s.io/kube-proxy:v1.35.8
+      sizeBytes: 74959049
+    - names:
+      - quay.io/metallb/speaker@sha256:01666518b091a6651d68891c802db84b2219495d7e0e41c2e61c46f9976be231
+      - quay.io/metallb/speaker:v0.16.2
+      sizeBytes: 73609176
+    - names:
+      - docker.io/library/import-2026-08-26@sha256:00bacfc19b31811cdccd46c2c8d29e18eb849629db7132727cedb9b6be692d23
+      - registry.k8s.io/kube-scheduler-amd64:v1.35.8
+      - registry.k8s.io/kube-scheduler:v1.35.8
+      sizeBytes: 53559516
+    - names:
+      - docker.io/envoyproxy/envoy@sha256:09ca6f2140a61ad8df11779a4a30d52b48433d444466328494f9188c9c35eded
+      sizeBytes: 44052228
+    - names:
+      - docker.io/kindest/kindnetd:v20260820-69b56db7
+      sizeBytes: 39744255
+    - names:
+      - quay.io/metallb/controller@sha256:34a6f107f29c4fc6e9d084a7f3bdb781aae7b5ee2b534195a2775ab68c09c503
+      - quay.io/metallb/controller:v0.16.2
+      sizeBytes: 38295865
+    - names:
+      - docker.io/alpine/git@sha256:c0280cf9572316299b08544065d3bf35db65043d5e3963982ec50647d2746e26
+      - docker.io/alpine/git:v2.49.1
+      sizeBytes: 35923066
+    - names:
+      - registry.k8s.io/kube-proxy@sha256:b33fcdd8319290736e566f5fc2225ca07d3c2dfc025fb006342791aa31be4603
+      - registry.k8s.io/kube-proxy:v1.36.4
+      sizeBytes: 30054777
+    - names:
+      - registry.k8s.io/ingress-nginx/kube-webhook-certgen@sha256:01038e7de14b78d702d2849c3aad72fd25903c4765af63cf16aa3398f5d5f2dd
+      sizeBytes: 26543532
+    - names:
+      - quay.io/jetstack/cert-manager-controller@sha256:797e6681925f16de9db1661c1aa59404ee47588e0a0a2ab2223a5747bc81a287
+      - quay.io/jetstack/cert-manager-controller:v1.21.4
+      sizeBytes: 24987712
+    - names:
+      - registry.k8s.io/etcd:3.6.6-0
+      sizeBytes: 23641797
+    - names:
+      - registry.k8s.io/coredns/coredns:v1.13.1
+      sizeBytes: 23553139
+    - names:
+      - registry.k8s.io/coredns/coredns@sha256:e7e6440cfd1e919280958f5b5a6ab2b184d385bba774c12ad2a9e1e4183f90d9
+      - registry.k8s.io/coredns/coredns:v1.14.2
+      sizeBytes: 23257541
+    - names:
+      - quay.io/jetstack/cert-manager-webhook@sha256:28d1af89de94754473c10924624a9089cf6eaaf5881e119ec2ea89a53ce71924
+      - quay.io/jetstack/cert-manager-webhook:v1.21.4
+      sizeBytes: 19931441
+    - names:
+      - docker.io/library/python@sha256:2dafa4c95926379dcc636436837cce19e084c7c42cf65f141e011529febca06e
+      - docker.io/library/python:3.13-alpine
+      sizeBytes: 16992882
+    - names:
+      - docker.io/kindest/local-path-provisioner:v20260820-69b56db7
+      sizeBytes: 15868133
+    - names:
+      - quay.io/jetstack/cert-manager-cainjector@sha256:453ca3e493397081a3331ae22109eda02c37cda0f6798d6117c2645f3127f520
+      - quay.io/jetstack/cert-manager-cainjector:v1.21.4
+      sizeBytes: 12587364
+    - names:
+      - docker.io/kindest/local-path-helper:v20260131-7181c60a
+      sizeBytes: 2872608
+    - names:
+      - registry.k8s.io/pause:3.10
+      sizeBytes: 320368
+    nodeInfo:
+      architecture: amd64
+      bootID: c4b87bf8-d3e0-4554-9176-e938c1ea1af2
+      containerRuntimeVersion: containerd://2.3.4
+      kernelVersion: 7.0.0-1024-azure
+      kubeProxyVersion: ""
+      kubeletVersion: v1.36.4
+      machineID: 620d44a0e5e34584bdbfb8f14beec200
+      operatingSystem: linux
+      osImage: Debian GNU/Linux 13 (trixie)
+      swap:
+        capacity: 3221221376
+      systemUUID: f18d6ea0-cad4-44c5-88d2-5a4dcc36d2d5
+    runtimeHandlers:
+    - features:
+        recursiveReadOnlyMounts: true
+        userNamespaces: true
+      name: ""
+    - features:
+        recursiveReadOnlyMounts: true
+        userNamespaces: true
+      name: runc
+    - features:
+        recursiveReadOnlyMounts: true
+        userNamespaces: true
+      name: test-handler
+kind: NodeList
+metadata:
+  resourceVersion: "6206"
+
+[dryrun] Would perform action CREATE on resource "jobs" in API group "batch/v1"
+[dryrun] Attached object:
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: upgrade-health-check-1798419594054
+  namespace: kube-system
+spec:
+  activeDeadlineSeconds: 20
+  backoffLimit: 0
+  template:
+    metadata: {}
+    spec:
+      containers:
+      - args:
+        - -v
+        image: registry.k8s.io/pause:3.10.1
+        name: upgrade-health-check
+        resources: {}
+      restartPolicy: Never
+      securityContext:
+        runAsGroup: 999
+        runAsNonRoot: true
+        runAsUser: 999
+      tolerations:
+      - effect: NoSchedule
+        key: node-role.kubernetes.io/control-plane
+  ttlSecondsAfterFinished: 20
+status: {}
+
+[dryrun] Would perform action GET on resource "jobs" in API group "batch/v1"
+[dryrun] Resource name "upgrade-health-check-1798419594054", namespace "kube-system"
+[dryrun] Attached object:
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: kube-system
+  namespace: upgrade-health-check-1798419594054
+spec:
+  template:
+    metadata: {}
+    spec:
+      containers: null
+status:
+  conditions:
+  - lastProbeTime: null
+    lastTransitionTime: null
+    status: ""
+    type: Complete
+
+[dryrun] Would perform action LIST on resource "nodes" in API group "core/v1"
+[dryrun] Attached object:
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Node
+  metadata:
+    annotations:
+      node.alpha.kubernetes.io/ttl: "0"
+      volumes.kubernetes.io/controller-managed-attach-detach: "true"
+    creationTimestamp: "2026-12-28T00:40:26Z"
+    labels:
+      beta.kubernetes.io/arch: amd64
+      beta.kubernetes.io/os: linux
+      kubernetes.io/arch: amd64
+      kubernetes.io/hostname: shop-control-plane
+      kubernetes.io/os: linux
+      node-role.kubernetes.io/control-plane: ""
+      node.kubernetes.io/exclude-from-external-load-balancers: ""
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:volumes.kubernetes.io/controller-managed-attach-detach: {}
+          f:labels:
+            .: {}
+            f:beta.kubernetes.io/arch: {}
+            f:beta.kubernetes.io/os: {}
+            f:kubernetes.io/arch: {}
+            f:kubernetes.io/hostname: {}
+            f:kubernetes.io/os: {}
+        f:spec:
+          f:providerID: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-28T00:40:25Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:labels:
+            f:node-role.kubernetes.io/control-plane: {}
+            f:node.kubernetes.io/exclude-from-external-load-balancers: {}
+      manager: kubeadm
+      operation: Update
+      time: "2026-12-28T00:40:27Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            f:node.alpha.kubernetes.io/ttl: {}
+        f:spec:
+          f:podCIDR: {}
+          f:podCIDRs:
+            .: {}
+            v:"10.244.0.0/24": {}
+          f:taints: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-28T00:55:58Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          f:conditions:
+            k:{"type":"DiskPressure"}:
+              f:lastHeartbeatTime: {}
+            k:{"type":"MemoryPressure"}:
+              f:lastHeartbeatTime: {}
+            k:{"type":"PIDPressure"}:
+              f:lastHeartbeatTime: {}
+            k:{"type":"Ready"}:
+              f:lastHeartbeatTime: {}
+              f:lastTransitionTime: {}
+              f:message: {}
+              f:reason: {}
+              f:status: {}
+          f:declaredFeatures: {}
+          f:images: {}
+          f:nodeInfo:
+            f:kubeletVersion: {}
+      manager: kubelet
+      operation: Update
+      subresource: status
+      time: "2026-12-28T00:59:14Z"
+    name: shop-control-plane
+    resourceVersion: "6066"
+    uid: 481a5644-952e-4b91-a814-c6273efe8d80
+  spec:
+    podCIDR: 10.244.0.0/24
+    podCIDRs:
+    - 10.244.0.0/24
+    providerID: kind://docker/shop/shop-control-plane
+    taints:
+    - effect: NoSchedule
+      key: node-role.kubernetes.io/control-plane
+  status:
+    addresses:
+    - address: 172.18.0.2
+      type: InternalIP
+    - address: shop-control-plane
+      type: Hostname
+    allocatable:
+      cpu: "2"
+      ephemeral-storage: 75076664Ki
+      hugepages-1Gi: "0"
+      hugepages-2Mi: "0"
+      memory: 8122060Ki
+      pods: "110"
+    capacity:
+      cpu: "2"
+      ephemeral-storage: 75076664Ki
+      hugepages-1Gi: "0"
+      hugepages-2Mi: "0"
+      memory: 8122060Ki
+      pods: "110"
+    conditions:
+    - lastHeartbeatTime: "2026-12-28T00:59:14Z"
+      lastTransitionTime: "2026-12-28T00:40:24Z"
+      message: kubelet has sufficient memory available
+      reason: KubeletHasSufficientMemory
+      status: "False"
+      type: MemoryPressure
+    - lastHeartbeatTime: "2026-12-28T00:59:14Z"
+      lastTransitionTime: "2026-12-28T00:40:24Z"
+      message: kubelet has no disk pressure
+      reason: KubeletHasNoDiskPressure
+      status: "False"
+      type: DiskPressure
+    - lastHeartbeatTime: "2026-12-28T00:59:14Z"
+      lastTransitionTime: "2026-12-28T00:40:24Z"
+      message: kubelet has sufficient PID available
+      reason: KubeletHasSufficientPID
+      status: "False"
+      type: PIDPressure
+    - lastHeartbeatTime: "2026-12-28T00:59:14Z"
+      lastTransitionTime: "2026-12-28T00:40:46Z"
+      message: kubelet is posting ready status
+      reason: KubeletReady
+      status: "True"
+      type: Ready
+    daemonEndpoints:
+      kubeletEndpoint:
+        Port: 10250
+    declaredFeatures:
+    - ExtendWebSocketsToKubelet
+    - InPlacePodLevelResourcesVerticalScaling
+    - InPlacePodVerticalScalingInitContainers
+    - RestartAllContainersOnContainerExits
+    features:
+      supplementalGroupsPolicy: true
+    images:
+    - names:
+      - docker.io/library/import-2026-08-26@sha256:8e41799cf8c3df55aa00caa3e0fca38e93616e3932cb027b84b49d668d5c5b3e
+      - registry.k8s.io/kube-apiserver-amd64:v1.35.8
+      - registry.k8s.io/kube-apiserver:v1.35.8
+      sizeBytes: 91943668
+    - names:
+      - docker.io/library/import-2026-08-26@sha256:3b3bc928a8522c7040c80d274cddb996c3124bfcc495c459d2fc66c92e724c32
+      - registry.k8s.io/kube-controller-manager-amd64:v1.35.8
+      - registry.k8s.io/kube-controller-manager:v1.35.8
+      sizeBytes: 78144099
+    - names:
+      - docker.io/library/import-2026-08-26@sha256:99be5d534042fb1cf7b3af607208f8b9f0cf8590c1880b13e7187d1057298f05
+      - registry.k8s.io/kube-proxy-amd64:v1.35.8
+      - registry.k8s.io/kube-proxy:v1.35.8
+      sizeBytes: 74959426
+    - names:
+      - quay.io/metallb/speaker@sha256:01666518b091a6651d68891c802db84b2219495d7e0e41c2e61c46f9976be231
+      - quay.io/metallb/speaker:v0.16.2
+      sizeBytes: 73609176
+    - names:
+      - docker.io/library/import-2026-08-26@sha256:00bacfc19b31811cdccd46c2c8d29e18eb849629db7132727cedb9b6be692d23
+      - registry.k8s.io/kube-scheduler-amd64:v1.35.8
+      - registry.k8s.io/kube-scheduler:v1.35.8
+      sizeBytes: 53559516
+    - names:
+      - docker.io/kindest/kindnetd:v20260820-69b56db7
+      sizeBytes: 39744255
+    - names:
+      - registry.k8s.io/kube-proxy@sha256:b33fcdd8319290736e566f5fc2225ca07d3c2dfc025fb006342791aa31be4603
+      - registry.k8s.io/kube-proxy:v1.36.4
+      sizeBytes: 30054777
+    - names:
+      - registry.k8s.io/kube-apiserver@sha256:cfcdb01653308b975d589b528bfafe54011dfae925d85059177d95963a622748
+      - registry.k8s.io/kube-apiserver:v1.36.4
+      sizeBytes: 29805876
+    - names:
+      - registry.k8s.io/kube-controller-manager@sha256:232878d552ad5395562c8a9091a6c963f897ffbcf08f39be8f57ba8776bb3821
+      - registry.k8s.io/kube-controller-manager:v1.36.4
+      sizeBytes: 26474235
+    - names:
+      - registry.k8s.io/etcd:3.6.6-0
+      sizeBytes: 23641797
+    - names:
+      - registry.k8s.io/coredns/coredns:v1.13.1
+      sizeBytes: 23553139
+    - names:
+      - registry.k8s.io/coredns/coredns@sha256:e7e6440cfd1e919280958f5b5a6ab2b184d385bba774c12ad2a9e1e4183f90d9
+      - registry.k8s.io/coredns/coredns:v1.14.2
+      sizeBytes: 23257541
+    - names:
+      - registry.k8s.io/etcd@sha256:397189418d1a00e500c0605ad18d1baf3b541a1004d768448c367e48071622e5
+      - registry.k8s.io/etcd:3.6.8-0
+      sizeBytes: 22885795
+    - names:
+      - registry.k8s.io/kube-scheduler@sha256:7d84d58f091f16399673c87ccf579de50ac6ede39a2d6b82946c2dd5d7838ffc
+      - registry.k8s.io/kube-scheduler:v1.36.4
+      sizeBytes: 20498048
+    - names:
+      - docker.io/kindest/local-path-provisioner:v20260820-69b56db7
+      sizeBytes: 15868133
+    - names:
+      - docker.io/kindest/local-path-helper:v20260131-7181c60a
+      sizeBytes: 2872608
+    - names:
+      - registry.k8s.io/pause@sha256:f548e0e8e3dc1896ca956272154dde3314e8cc4fde0a57577ee9fa1c63f5baf4
+      - registry.k8s.io/pause:3.10.2
+      sizeBytes: 320805
+    - names:
+      - registry.k8s.io/pause:3.10
+      sizeBytes: 320368
+    nodeInfo:
+      architecture: amd64
+      bootID: c4b87bf8-d3e0-4554-9176-e938c1ea1af2
+      containerRuntimeVersion: containerd://2.3.4
+      kernelVersion: 7.0.0-1024-azure
+      kubeProxyVersion: ""
+      kubeletVersion: v1.36.4
+      machineID: 39898d3837e842bdb8d4e63947da85d1
+      operatingSystem: linux
+      osImage: Debian GNU/Linux 13 (trixie)
+      swap:
+        capacity: 3221221376
+      systemUUID: 0774f81e-4a3b-46be-9d13-5eab02bc2917
+    runtimeHandlers:
+    - features:
+        recursiveReadOnlyMounts: true
+        userNamespaces: true
+      name: ""
+    - features:
+        recursiveReadOnlyMounts: true
+        userNamespaces: true
+      name: runc
+    - features:
+        recursiveReadOnlyMounts: true
+        userNamespaces: true
+      name: test-handler
+kind: NodeList
+metadata:
+  resourceVersion: "6206"
+
+[dryrun] would check if /etc/kubernetes/manifests/kube-apiserver.yaml exists
+[dryrun] would check if /etc/kubernetes/manifests/kube-controller-manager.yaml exists
+[dryrun] would check if /etc/kubernetes/manifests/kube-scheduler.yaml exists
+[upgrade/preflight] You have chosen to upgrade the cluster version to "v1.35.8"
+[upgrade/versions] Cluster version: v1.36.4
+[upgrade/versions] kubeadm version: v1.35.8
+[dryrun] Would perform action LIST on resource "nodes" in API group "core/v1"
+[dryrun] Attached object:
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Node
+  metadata:
+    annotations:
+      node.alpha.kubernetes.io/ttl: "0"
+      volumes.kubernetes.io/controller-managed-attach-detach: "true"
+    creationTimestamp: "2026-12-28T00:40:26Z"
+    labels:
+      beta.kubernetes.io/arch: amd64
+      beta.kubernetes.io/os: linux
+      kubernetes.io/arch: amd64
+      kubernetes.io/hostname: shop-control-plane
+      kubernetes.io/os: linux
+      node-role.kubernetes.io/control-plane: ""
+      node.kubernetes.io/exclude-from-external-load-balancers: ""
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:volumes.kubernetes.io/controller-managed-attach-detach: {}
+          f:labels:
+            .: {}
+            f:beta.kubernetes.io/arch: {}
+            f:beta.kubernetes.io/os: {}
+            f:kubernetes.io/arch: {}
+            f:kubernetes.io/hostname: {}
+            f:kubernetes.io/os: {}
+        f:spec:
+          f:providerID: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-28T00:40:25Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:labels:
+            f:node-role.kubernetes.io/control-plane: {}
+            f:node.kubernetes.io/exclude-from-external-load-balancers: {}
+      manager: kubeadm
+      operation: Update
+      time: "2026-12-28T00:40:27Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            f:node.alpha.kubernetes.io/ttl: {}
+        f:spec:
+          f:podCIDR: {}
+          f:podCIDRs:
+            .: {}
+            v:"10.244.0.0/24": {}
+          f:taints: {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-28T00:55:58Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          f:conditions:
+            k:{"type":"DiskPressure"}:
+              f:lastHeartbeatTime: {}
+            k:{"type":"MemoryPressure"}:
+              f:lastHeartbeatTime: {}
+            k:{"type":"PIDPressure"}:
+              f:lastHeartbeatTime: {}
+            k:{"type":"Ready"}:
+              f:lastHeartbeatTime: {}
+              f:lastTransitionTime: {}
+              f:message: {}
+              f:reason: {}
+              f:status: {}
+          f:declaredFeatures: {}
+          f:images: {}
+          f:nodeInfo:
+            f:kubeletVersion: {}
+      manager: kubelet
+      operation: Update
+      subresource: status
+      time: "2026-12-28T00:59:14Z"
+    name: shop-control-plane
+    resourceVersion: "6066"
+    uid: 481a5644-952e-4b91-a814-c6273efe8d80
+  spec:
+    podCIDR: 10.244.0.0/24
+    podCIDRs:
+    - 10.244.0.0/24
+    providerID: kind://docker/shop/shop-control-plane
+    taints:
+    - effect: NoSchedule
+      key: node-role.kubernetes.io/control-plane
+  status:
+    addresses:
+    - address: 172.18.0.2
+      type: InternalIP
+    - address: shop-control-plane
+      type: Hostname
+    allocatable:
+      cpu: "2"
+      ephemeral-storage: 75076664Ki
+      hugepages-1Gi: "0"
+      hugepages-2Mi: "0"
+      memory: 8122060Ki
+      pods: "110"
+    capacity:
+      cpu: "2"
+      ephemeral-storage: 75076664Ki
+      hugepages-1Gi: "0"
+      hugepages-2Mi: "0"
+      memory: 8122060Ki
+      pods: "110"
+    conditions:
+    - lastHeartbeatTime: "2026-12-28T00:59:14Z"
+      lastTransitionTime: "2026-12-28T00:40:24Z"
+      message: kubelet has sufficient memory available
+      reason: KubeletHasSufficientMemory
+      status: "False"
+      type: MemoryPressure
+    - lastHeartbeatTime: "2026-12-28T00:59:14Z"
+      lastTransitionTime: "2026-12-28T00:40:24Z"
+      message: kubelet has no disk pressure
+      reason: KubeletHasNoDiskPressure
+      status: "False"
+      type: DiskPressure
+    - lastHeartbeatTime: "2026-12-28T00:59:14Z"
+      lastTransitionTime: "2026-12-28T00:40:24Z"
+      message: kubelet has sufficient PID available
+      reason: KubeletHasSufficientPID
+      status: "False"
+      type: PIDPressure
+    - lastHeartbeatTime: "2026-12-28T00:59:14Z"
+      lastTransitionTime: "2026-12-28T00:40:46Z"
+      message: kubelet is posting ready status
+      reason: KubeletReady
+      status: "True"
+      type: Ready
+    daemonEndpoints:
+      kubeletEndpoint:
+        Port: 10250
+    declaredFeatures:
+    - ExtendWebSocketsToKubelet
+    - InPlacePodLevelResourcesVerticalScaling
+    - InPlacePodVerticalScalingInitContainers
+    - RestartAllContainersOnContainerExits
+    features:
+      supplementalGroupsPolicy: true
+    images:
+    - names:
+      - docker.io/library/import-2026-08-26@sha256:8e41799cf8c3df55aa00caa3e0fca38e93616e3932cb027b84b49d668d5c5b3e
+      - registry.k8s.io/kube-apiserver-amd64:v1.35.8
+      - registry.k8s.io/kube-apiserver:v1.35.8
+      sizeBytes: 91943668
+    - names:
+      - docker.io/library/import-2026-08-26@sha256:3b3bc928a8522c7040c80d274cddb996c3124bfcc495c459d2fc66c92e724c32
+      - registry.k8s.io/kube-controller-manager-amd64:v1.35.8
+      - registry.k8s.io/kube-controller-manager:v1.35.8
+      sizeBytes: 78144099
+    - names:
+      - docker.io/library/import-2026-08-26@sha256:99be5d534042fb1cf7b3af607208f8b9f0cf8590c1880b13e7187d1057298f05
+      - registry.k8s.io/kube-proxy-amd64:v1.35.8
+      - registry.k8s.io/kube-proxy:v1.35.8
+      sizeBytes: 74959426
+    - names:
+      - quay.io/metallb/speaker@sha256:01666518b091a6651d68891c802db84b2219495d7e0e41c2e61c46f9976be231
+      - quay.io/metallb/speaker:v0.16.2
+      sizeBytes: 73609176
+    - names:
+      - docker.io/library/import-2026-08-26@sha256:00bacfc19b31811cdccd46c2c8d29e18eb849629db7132727cedb9b6be692d23
+      - registry.k8s.io/kube-scheduler-amd64:v1.35.8
+      - registry.k8s.io/kube-scheduler:v1.35.8
+      sizeBytes: 53559516
+    - names:
+      - docker.io/kindest/kindnetd:v20260820-69b56db7
+      sizeBytes: 39744255
+    - names:
+      - registry.k8s.io/kube-proxy@sha256:b33fcdd8319290736e566f5fc2225ca07d3c2dfc025fb006342791aa31be4603
+      - registry.k8s.io/kube-proxy:v1.36.4
+      sizeBytes: 30054777
+    - names:
+      - registry.k8s.io/kube-apiserver@sha256:cfcdb01653308b975d589b528bfafe54011dfae925d85059177d95963a622748
+      - registry.k8s.io/kube-apiserver:v1.36.4
+      sizeBytes: 29805876
+    - names:
+      - registry.k8s.io/kube-controller-manager@sha256:232878d552ad5395562c8a9091a6c963f897ffbcf08f39be8f57ba8776bb3821
+      - registry.k8s.io/kube-controller-manager:v1.36.4
+      sizeBytes: 26474235
+    - names:
+      - registry.k8s.io/etcd:3.6.6-0
+      sizeBytes: 23641797
+    - names:
+      - registry.k8s.io/coredns/coredns:v1.13.1
+      sizeBytes: 23553139
+    - names:
+      - registry.k8s.io/coredns/coredns@sha256:e7e6440cfd1e919280958f5b5a6ab2b184d385bba774c12ad2a9e1e4183f90d9
+      - registry.k8s.io/coredns/coredns:v1.14.2
+      sizeBytes: 23257541
+    - names:
+      - registry.k8s.io/etcd@sha256:397189418d1a00e500c0605ad18d1baf3b541a1004d768448c367e48071622e5
+      - registry.k8s.io/etcd:3.6.8-0
+      sizeBytes: 22885795
+    - names:
+      - registry.k8s.io/kube-scheduler@sha256:7d84d58f091f16399673c87ccf579de50ac6ede39a2d6b82946c2dd5d7838ffc
+      - registry.k8s.io/kube-scheduler:v1.36.4
+      sizeBytes: 20498048
+    - names:
+      - docker.io/kindest/local-path-provisioner:v20260820-69b56db7
+      sizeBytes: 15868133
+    - names:
+      - docker.io/kindest/local-path-helper:v20260131-7181c60a
+      sizeBytes: 2872608
+    - names:
+      - registry.k8s.io/pause@sha256:f548e0e8e3dc1896ca956272154dde3314e8cc4fde0a57577ee9fa1c63f5baf4
+      - registry.k8s.io/pause:3.10.2
+      sizeBytes: 320805
+    - names:
+      - registry.k8s.io/pause:3.10
+      sizeBytes: 320368
+    nodeInfo:
+      architecture: amd64
+      bootID: c4b87bf8-d3e0-4554-9176-e938c1ea1af2
+      containerRuntimeVersion: containerd://2.3.4
+      kernelVersion: 7.0.0-1024-azure
+      kubeProxyVersion: ""
+      kubeletVersion: v1.36.4
+      machineID: 39898d3837e842bdb8d4e63947da85d1
+      operatingSystem: linux
+      osImage: Debian GNU/Linux 13 (trixie)
+      swap:
+        capacity: 3221221376
+      systemUUID: 0774f81e-4a3b-46be-9d13-5eab02bc2917
+    runtimeHandlers:
+    - features:
+        recursiveReadOnlyMounts: true
+        userNamespaces: true
+      name: ""
+    - features:
+        recursiveReadOnlyMounts: true
+        userNamespaces: true
+      name: runc
+    - features:
+        recursiveReadOnlyMounts: true
+        userNamespaces: true
+      name: test-handler
+- apiVersion: v1
+  kind: Node
+  metadata:
+    annotations:
+      node.alpha.kubernetes.io/ttl: "0"
+      volumes.kubernetes.io/controller-managed-attach-detach: "true"
+    creationTimestamp: "2026-12-28T00:40:36Z"
+    labels:
+      beta.kubernetes.io/arch: amd64
+      beta.kubernetes.io/os: linux
+      kubernetes.io/arch: amd64
+      kubernetes.io/hostname: shop-worker
+      kubernetes.io/os: linux
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:volumes.kubernetes.io/controller-managed-attach-detach: {}
+          f:labels:
+            .: {}
+            f:beta.kubernetes.io/arch: {}
+            f:beta.kubernetes.io/os: {}
+            f:kubernetes.io/arch: {}
+            f:kubernetes.io/hostname: {}
+            f:kubernetes.io/os: {}
+        f:spec:
+          f:providerID: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-28T00:40:36Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            f:node.alpha.kubernetes.io/ttl: {}
+        f:spec:
+          f:podCIDR: {}
+          f:podCIDRs:
+            .: {}
+            v:"10.244.1.0/24": {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-28T00:55:58Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          f:conditions:
+            k:{"type":"DiskPressure"}:
+              f:lastHeartbeatTime: {}
+            k:{"type":"MemoryPressure"}:
+              f:lastHeartbeatTime: {}
+            k:{"type":"PIDPressure"}:
+              f:lastHeartbeatTime: {}
+            k:{"type":"Ready"}:
+              f:lastHeartbeatTime: {}
+              f:lastTransitionTime: {}
+              f:message: {}
+              f:reason: {}
+              f:status: {}
+          f:declaredFeatures: {}
+          f:images: {}
+          f:nodeInfo:
+            f:kubeletVersion: {}
+      manager: kubelet
+      operation: Update
+      subresource: status
+      time: "2026-12-28T00:58:00Z"
+    name: shop-worker
+    resourceVersion: "5863"
+    uid: 290d0d25-16cd-4f34-8171-2aea8f30bc8f
+  spec:
+    podCIDR: 10.244.1.0/24
+    podCIDRs:
+    - 10.244.1.0/24
+    providerID: kind://docker/shop/shop-worker
+  status:
+    addresses:
+    - address: 172.18.0.3
+      type: InternalIP
+    - address: shop-worker
+      type: Hostname
+    allocatable:
+      cpu: "2"
+      ephemeral-storage: 75076664Ki
+      hugepages-1Gi: "0"
+      hugepages-2Mi: "0"
+      memory: 8122060Ki
+      pods: "110"
+    capacity:
+      cpu: "2"
+      ephemeral-storage: 75076664Ki
+      hugepages-1Gi: "0"
+      hugepages-2Mi: "0"
+      memory: 8122060Ki
+      pods: "110"
+    conditions:
+    - lastHeartbeatTime: "2026-12-28T00:58:00Z"
+      lastTransitionTime: "2026-12-28T00:40:36Z"
+      message: kubelet has sufficient memory available
+      reason: KubeletHasSufficientMemory
+      status: "False"
+      type: MemoryPressure
+    - lastHeartbeatTime: "2026-12-28T00:58:00Z"
+      lastTransitionTime: "2026-12-28T00:40:36Z"
+      message: kubelet has no disk pressure
+      reason: KubeletHasNoDiskPressure
+      status: "False"
+      type: DiskPressure
+    - lastHeartbeatTime: "2026-12-28T00:58:00Z"
+      lastTransitionTime: "2026-12-28T00:40:36Z"
+      message: kubelet has sufficient PID available
+      reason: KubeletHasSufficientPID
+      status: "False"
+      type: PIDPressure
+    - lastHeartbeatTime: "2026-12-28T00:58:00Z"
+      lastTransitionTime: "2026-12-28T00:40:52Z"
+      message: kubelet is posting ready status
+      reason: KubeletReady
+      status: "True"
+      type: Ready
+    daemonEndpoints:
+      kubeletEndpoint:
+        Port: 10250
+    declaredFeatures:
+    - ExtendWebSocketsToKubelet
+    - InPlacePodLevelResourcesVerticalScaling
+    - InPlacePodVerticalScalingInitContainers
+    - RestartAllContainersOnContainerExits
+    features:
+      supplementalGroupsPolicy: true
+    images:
+    - names:
+      - registry.k8s.io/ingress-nginx/controller@sha256:594ceea76b01c592858f803f9ff4d2cb40542cae2060410b2c95f75907d659e1
+      sizeBytes: 115975561
+    - names:
+      - docker.io/library/import-2026-08-26@sha256:8e41799cf8c3df55aa00caa3e0fca38e93616e3932cb027b84b49d668d5c5b3e
+      - registry.k8s.io/kube-apiserver-amd64:v1.35.8
+      - registry.k8s.io/kube-apiserver:v1.35.8
+      sizeBytes: 91943668
+    - names:
+      - docker.io/library/import-2026-08-26@sha256:3b3bc928a8522c7040c80d274cddb996c3124bfcc495c459d2fc66c92e724c32
+      - registry.k8s.io/kube-controller-manager-amd64:v1.35.8
+      - registry.k8s.io/kube-controller-manager:v1.35.8
+      sizeBytes: 78143708
+    - names:
+      - docker.io/envoyproxy/gateway@sha256:2a44052a88f02ae07e693543b19f88a8b800e6487433b9ec63d3eefff05cf9fd
+      - docker.io/envoyproxy/gateway:v1.10.1
+      sizeBytes: 77606980
+    - names:
+      - docker.io/library/import-2026-08-26@sha256:99be5d534042fb1cf7b3af607208f8b9f0cf8590c1880b13e7187d1057298f05
+      - registry.k8s.io/kube-proxy-amd64:v1.35.8
+      - registry.k8s.io/kube-proxy:v1.35.8
+      sizeBytes: 74959426
+    - names:
+      - quay.io/metallb/speaker@sha256:01666518b091a6651d68891c802db84b2219495d7e0e41c2e61c46f9976be231
+      - quay.io/metallb/speaker:v0.16.2
+      sizeBytes: 73609176
+    - names:
+      - docker.io/library/import-2026-08-26@sha256:00bacfc19b31811cdccd46c2c8d29e18eb849629db7132727cedb9b6be692d23
+      - registry.k8s.io/kube-scheduler-amd64:v1.35.8
+      - registry.k8s.io/kube-scheduler:v1.35.8
+      sizeBytes: 53559898
+    - names:
+      - docker.io/envoyproxy/envoy@sha256:09ca6f2140a61ad8df11779a4a30d52b48433d444466328494f9188c9c35eded
+      sizeBytes: 44052228
+    - names:
+      - docker.io/kindest/kindnetd:v20260820-69b56db7
+      sizeBytes: 39744255
+    - names:
+      - quay.io/metallb/controller@sha256:34a6f107f29c4fc6e9d084a7f3bdb781aae7b5ee2b534195a2775ab68c09c503
+      - quay.io/metallb/controller:v0.16.2
+      sizeBytes: 38295865
+    - names:
+      - docker.io/alpine/git@sha256:c0280cf9572316299b08544065d3bf35db65043d5e3963982ec50647d2746e26
+      - docker.io/alpine/git:v2.49.1
+      sizeBytes: 35923066
+    - names:
+      - registry.k8s.io/kube-proxy@sha256:b33fcdd8319290736e566f5fc2225ca07d3c2dfc025fb006342791aa31be4603
+      - registry.k8s.io/kube-proxy:v1.36.4
+      sizeBytes: 30054777
+    - names:
+      - registry.k8s.io/ingress-nginx/kube-webhook-certgen@sha256:01038e7de14b78d702d2849c3aad72fd25903c4765af63cf16aa3398f5d5f2dd
+      sizeBytes: 26543532
+    - names:
+      - quay.io/jetstack/cert-manager-controller@sha256:797e6681925f16de9db1661c1aa59404ee47588e0a0a2ab2223a5747bc81a287
+      - quay.io/jetstack/cert-manager-controller:v1.21.4
+      sizeBytes: 24987712
+    - names:
+      - quay.io/jetstack/cert-manager-controller@sha256:62df7490e10bc668edc34d4083a5439b4b684073eb78ddadf58cf35e655d8298
+      - quay.io/jetstack/cert-manager-controller:v1.20.5
+      sizeBytes: 23950958
+    - names:
+      - registry.k8s.io/etcd:3.6.6-0
+      sizeBytes: 23641797
+    - names:
+      - registry.k8s.io/coredns/coredns:v1.13.1
+      sizeBytes: 23553139
+    - names:
+      - registry.k8s.io/coredns/coredns@sha256:e7e6440cfd1e919280958f5b5a6ab2b184d385bba774c12ad2a9e1e4183f90d9
+      - registry.k8s.io/coredns/coredns:v1.14.2
+      sizeBytes: 23257541
+    - names:
+      - quay.io/jetstack/cert-manager-webhook@sha256:28d1af89de94754473c10924624a9089cf6eaaf5881e119ec2ea89a53ce71924
+      - quay.io/jetstack/cert-manager-webhook:v1.21.4
+      sizeBytes: 19931441
+    - names:
+      - quay.io/jetstack/cert-manager-webhook@sha256:85367b4b5a6662e5a05c0f2465815e2dd9e4eb1957a2123be2b20f9de5135252
+      - quay.io/jetstack/cert-manager-webhook:v1.20.5
+      sizeBytes: 19860668
+    - names:
+      - docker.io/library/python@sha256:2dafa4c95926379dcc636436837cce19e084c7c42cf65f141e011529febca06e
+      - docker.io/library/python:3.13-alpine
+      sizeBytes: 16992882
+    - names:
+      - quay.io/jetstack/cert-manager-cainjector@sha256:d08d2695ad3714ba42a04c07f3a15fef6e1accd02716a5ac66ba1fa8f99afca6
+      - quay.io/jetstack/cert-manager-cainjector:v1.20.5
+      sizeBytes: 16653337
+    - names:
+      - docker.io/kindest/local-path-provisioner:v20260820-69b56db7
+      sizeBytes: 15868133
+    - names:
+      - quay.io/jetstack/cert-manager-startupapicheck@sha256:edbbd82da8e9110bc2f2ee8b4a6ef0155cbc097c0dbc0b85f8b6cd2f8c96edb3
+      - quay.io/jetstack/cert-manager-startupapicheck:v1.20.5
+      sizeBytes: 14740406
+    - names:
+      - quay.io/jetstack/cert-manager-cainjector@sha256:453ca3e493397081a3331ae22109eda02c37cda0f6798d6117c2645f3127f520
+      - quay.io/jetstack/cert-manager-cainjector:v1.21.4
+      sizeBytes: 12587364
+    - names:
+      - docker.io/kindest/local-path-helper:v20260131-7181c60a
+      sizeBytes: 2872608
+    - names:
+      - registry.k8s.io/pause@sha256:f548e0e8e3dc1896ca956272154dde3314e8cc4fde0a57577ee9fa1c63f5baf4
+      - registry.k8s.io/pause:3.10.2
+      sizeBytes: 320805
+    - names:
+      - registry.k8s.io/pause:3.10
+      sizeBytes: 320368
+    nodeInfo:
+      architecture: amd64
+      bootID: c4b87bf8-d3e0-4554-9176-e938c1ea1af2
+      containerRuntimeVersion: containerd://2.3.4
+      kernelVersion: 7.0.0-1024-azure
+      kubeProxyVersion: ""
+      kubeletVersion: v1.36.4
+      machineID: 66ab5901c4ee4e759c8d6c7a92b3923f
+      operatingSystem: linux
+      osImage: Debian GNU/Linux 13 (trixie)
+      swap:
+        capacity: 3221221376
+      systemUUID: 26bccf8b-95de-4146-ba42-70d8c1038eb8
+    runtimeHandlers:
+    - features:
+        recursiveReadOnlyMounts: true
+        userNamespaces: true
+      name: ""
+    - features:
+        recursiveReadOnlyMounts: true
+        userNamespaces: true
+      name: runc
+    - features:
+        recursiveReadOnlyMounts: true
+        userNamespaces: true
+      name: test-handler
+- apiVersion: v1
+  kind: Node
+  metadata:
+    annotations:
+      node.alpha.kubernetes.io/ttl: "0"
+      volumes.kubernetes.io/controller-managed-attach-detach: "true"
+    creationTimestamp: "2026-12-28T00:40:36Z"
+    labels:
+      beta.kubernetes.io/arch: amd64
+      beta.kubernetes.io/os: linux
+      kubernetes.io/arch: amd64
+      kubernetes.io/hostname: shop-worker2
+      kubernetes.io/os: linux
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:volumes.kubernetes.io/controller-managed-attach-detach: {}
+          f:labels:
+            .: {}
+            f:beta.kubernetes.io/arch: {}
+            f:beta.kubernetes.io/os: {}
+            f:kubernetes.io/arch: {}
+            f:kubernetes.io/hostname: {}
+            f:kubernetes.io/os: {}
+        f:spec:
+          f:providerID: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-28T00:40:36Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            f:node.alpha.kubernetes.io/ttl: {}
+        f:spec:
+          f:podCIDR: {}
+          f:podCIDRs:
+            .: {}
+            v:"10.244.2.0/24": {}
+      manager: kube-controller-manager
+      operation: Update
+      time: "2026-12-28T00:57:27Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          f:conditions:
+            k:{"type":"DiskPressure"}:
+              f:lastHeartbeatTime: {}
+            k:{"type":"MemoryPressure"}:
+              f:lastHeartbeatTime: {}
+            k:{"type":"PIDPressure"}:
+              f:lastHeartbeatTime: {}
+            k:{"type":"Ready"}:
+              f:lastHeartbeatTime: {}
+              f:lastTransitionTime: {}
+              f:message: {}
+              f:reason: {}
+              f:status: {}
+          f:declaredFeatures: {}
+          f:images: {}
+          f:nodeInfo:
+            f:kubeletVersion: {}
+      manager: kubelet
+      operation: Update
+      subresource: status
+      time: "2026-12-28T00:58:46Z"
+    name: shop-worker2
+    resourceVersion: "6005"
+    uid: 064b5f0b-b0c7-4126-bfda-c6ddc682e72b
+  spec:
+    podCIDR: 10.244.2.0/24
+    podCIDRs:
+    - 10.244.2.0/24
+    providerID: kind://docker/shop/shop-worker2
+  status:
+    addresses:
+    - address: 172.18.0.4
+      type: InternalIP
+    - address: shop-worker2
+      type: Hostname
+    allocatable:
+      cpu: "2"
+      ephemeral-storage: 75076664Ki
+      hugepages-1Gi: "0"
+      hugepages-2Mi: "0"
+      memory: 8122060Ki
+      pods: "110"
+    capacity:
+      cpu: "2"
+      ephemeral-storage: 75076664Ki
+      hugepages-1Gi: "0"
+      hugepages-2Mi: "0"
+      memory: 8122060Ki
+      pods: "110"
+    conditions:
+    - lastHeartbeatTime: "2026-12-28T00:58:46Z"
+      lastTransitionTime: "2026-12-28T00:40:36Z"
+      message: kubelet has sufficient memory available
+      reason: KubeletHasSufficientMemory
+      status: "False"
+      type: MemoryPressure
+    - lastHeartbeatTime: "2026-12-28T00:58:46Z"
+      lastTransitionTime: "2026-12-28T00:40:36Z"
+      message: kubelet has no disk pressure
+      reason: KubeletHasNoDiskPressure
+      status: "False"
+      type: DiskPressure
+    - lastHeartbeatTime: "2026-12-28T00:58:46Z"
+      lastTransitionTime: "2026-12-28T00:40:36Z"
+      message: kubelet has sufficient PID available
+      reason: KubeletHasSufficientPID
+      status: "False"
+      type: PIDPressure
+    - lastHeartbeatTime: "2026-12-28T00:58:46Z"
+      lastTransitionTime: "2026-12-28T00:40:52Z"
+      message: kubelet is posting ready status
+      reason: KubeletReady
+      status: "True"
+      type: Ready
+    daemonEndpoints:
+      kubeletEndpoint:
+        Port: 10250
+    declaredFeatures:
+    - ExtendWebSocketsToKubelet
+    - InPlacePodLevelResourcesVerticalScaling
+    - InPlacePodVerticalScalingInitContainers
+    - RestartAllContainersOnContainerExits
+    features:
+      supplementalGroupsPolicy: true
+    images:
+    - names:
+      - registry.k8s.io/ingress-nginx/controller@sha256:594ceea76b01c592858f803f9ff4d2cb40542cae2060410b2c95f75907d659e1
+      sizeBytes: 115975561
+    - names:
+      - docker.io/library/import-2026-08-26@sha256:8e41799cf8c3df55aa00caa3e0fca38e93616e3932cb027b84b49d668d5c5b3e
+      - registry.k8s.io/kube-apiserver-amd64:v1.35.8
+      - registry.k8s.io/kube-apiserver:v1.35.8
+      sizeBytes: 91943286
+    - names:
+      - docker.io/library/import-2026-08-26@sha256:3b3bc928a8522c7040c80d274cddb996c3124bfcc495c459d2fc66c92e724c32
+      - registry.k8s.io/kube-controller-manager-amd64:v1.35.8
+      - registry.k8s.io/kube-controller-manager:v1.35.8
+      sizeBytes: 78143708
+    - names:
+      - docker.io/envoyproxy/gateway@sha256:2a44052a88f02ae07e693543b19f88a8b800e6487433b9ec63d3eefff05cf9fd
+      - docker.io/envoyproxy/gateway:v1.10.1
+      sizeBytes: 77606980
+    - names:
+      - docker.io/library/import-2026-08-26@sha256:99be5d534042fb1cf7b3af607208f8b9f0cf8590c1880b13e7187d1057298f05
+      - registry.k8s.io/kube-proxy-amd64:v1.35.8
+      - registry.k8s.io/kube-proxy:v1.35.8
+      sizeBytes: 74959049
+    - names:
+      - quay.io/metallb/speaker@sha256:01666518b091a6651d68891c802db84b2219495d7e0e41c2e61c46f9976be231
+      - quay.io/metallb/speaker:v0.16.2
+      sizeBytes: 73609176
+    - names:
+      - docker.io/library/import-2026-08-26@sha256:00bacfc19b31811cdccd46c2c8d29e18eb849629db7132727cedb9b6be692d23
+      - registry.k8s.io/kube-scheduler-amd64:v1.35.8
+      - registry.k8s.io/kube-scheduler:v1.35.8
+      sizeBytes: 53559516
+    - names:
+      - docker.io/envoyproxy/envoy@sha256:09ca6f2140a61ad8df11779a4a30d52b48433d444466328494f9188c9c35eded
+      sizeBytes: 44052228
+    - names:
+      - docker.io/kindest/kindnetd:v20260820-69b56db7
+      sizeBytes: 39744255
+    - names:
+      - quay.io/metallb/controller@sha256:34a6f107f29c4fc6e9d084a7f3bdb781aae7b5ee2b534195a2775ab68c09c503
+      - quay.io/metallb/controller:v0.16.2
+      sizeBytes: 38295865
+    - names:
+      - docker.io/alpine/git@sha256:c0280cf9572316299b08544065d3bf35db65043d5e3963982ec50647d2746e26
+      - docker.io/alpine/git:v2.49.1
+      sizeBytes: 35923066
+    - names:
+      - registry.k8s.io/kube-proxy@sha256:b33fcdd8319290736e566f5fc2225ca07d3c2dfc025fb006342791aa31be4603
+      - registry.k8s.io/kube-proxy:v1.36.4
+      sizeBytes: 30054777
+    - names:
+      - registry.k8s.io/ingress-nginx/kube-webhook-certgen@sha256:01038e7de14b78d702d2849c3aad72fd25903c4765af63cf16aa3398f5d5f2dd
+      sizeBytes: 26543532
+    - names:
+      - quay.io/jetstack/cert-manager-controller@sha256:797e6681925f16de9db1661c1aa59404ee47588e0a0a2ab2223a5747bc81a287
+      - quay.io/jetstack/cert-manager-controller:v1.21.4
+      sizeBytes: 24987712
+    - names:
+      - registry.k8s.io/etcd:3.6.6-0
+      sizeBytes: 23641797
+    - names:
+      - registry.k8s.io/coredns/coredns:v1.13.1
+      sizeBytes: 23553139
+    - names:
+      - registry.k8s.io/coredns/coredns@sha256:e7e6440cfd1e919280958f5b5a6ab2b184d385bba774c12ad2a9e1e4183f90d9
+      - registry.k8s.io/coredns/coredns:v1.14.2
+      sizeBytes: 23257541
+    - names:
+      - quay.io/jetstack/cert-manager-webhook@sha256:28d1af89de94754473c10924624a9089cf6eaaf5881e119ec2ea89a53ce71924
+      - quay.io/jetstack/cert-manager-webhook:v1.21.4
+      sizeBytes: 19931441
+    - names:
+      - docker.io/library/python@sha256:2dafa4c95926379dcc636436837cce19e084c7c42cf65f141e011529febca06e
+      - docker.io/library/python:3.13-alpine
+      sizeBytes: 16992882
+    - names:
+      - docker.io/kindest/local-path-provisioner:v20260820-69b56db7
+      sizeBytes: 15868133
+    - names:
+      - quay.io/jetstack/cert-manager-cainjector@sha256:453ca3e493397081a3331ae22109eda02c37cda0f6798d6117c2645f3127f520
+      - quay.io/jetstack/cert-manager-cainjector:v1.21.4
+      sizeBytes: 12587364
+    - names:
+      - docker.io/kindest/local-path-helper:v20260131-7181c60a
+      sizeBytes: 2872608
+    - names:
+      - registry.k8s.io/pause:3.10
+      sizeBytes: 320368
+    nodeInfo:
+      architecture: amd64
+      bootID: c4b87bf8-d3e0-4554-9176-e938c1ea1af2
+      containerRuntimeVersion: containerd://2.3.4
+      kernelVersion: 7.0.0-1024-azure
+      kubeProxyVersion: ""
+      kubeletVersion: v1.36.4
+      machineID: 620d44a0e5e34584bdbfb8f14beec200
+      operatingSystem: linux
+      osImage: Debian GNU/Linux 13 (trixie)
+      swap:
+        capacity: 3221221376
+      systemUUID: f18d6ea0-cad4-44c5-88d2-5a4dcc36d2d5
+    runtimeHandlers:
+    - features:
+        recursiveReadOnlyMounts: true
+        userNamespaces: true
+      name: ""
+    - features:
+        recursiveReadOnlyMounts: true
+        userNamespaces: true
+      name: runc
+    - features:
+        recursiveReadOnlyMounts: true
+        userNamespaces: true
+      name: test-handler
+kind: NodeList
+metadata:
+  resourceVersion: "6207"
+
+[dryrun] Would pull the required images (like 'kubeadm config images pull')
+[dryrun] Would upgrade your static Pod-hosted control plane to version "v1.35.8"W1228 00:59:54.244919    6507 constants.go:626] Using dry-run directory /etc/kubernetes/tmp/kubeadm-upgrade-dryrun3010151785. To override it, set the environment variable KUBEADM_UPGRADE_DRYRUN_DIR
+[dryrun] Would write file "/etc/kubernetes/manifests/kube-apiserver.yaml" with content:
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    kubeadm.kubernetes.io/kube-apiserver.advertise-address.endpoint: 172.18.0.2:6443
+  labels:
+    component: kube-apiserver
+    tier: control-plane
+  name: kube-apiserver
+  namespace: kube-system
+spec:
+  containers:
+  - command:
+    - kube-apiserver
+    - --advertise-address=172.18.0.2
+    - --allow-privileged=true
+    - --authorization-mode=Node,RBAC
+    - --client-ca-file=/etc/kubernetes/pki/ca.crt
+    - --enable-admission-plugins=NodeRestriction
+    - --enable-bootstrap-token-auth=true
+    - --etcd-cafile=/etc/kubernetes/pki/etcd/ca.crt
+    - --etcd-certfile=/etc/kubernetes/pki/apiserver-etcd-client.crt
+    - --etcd-keyfile=/etc/kubernetes/pki/apiserver-etcd-client.key
+    - --etcd-servers=https://127.0.0.1:2379
+    - --kubelet-client-certificate=/etc/kubernetes/pki/apiserver-kubelet-client.crt
+    - --kubelet-client-key=/etc/kubernetes/pki/apiserver-kubelet-client.key
+    - --kubelet-preferred-address-types=InternalIP,ExternalIP,Hostname
+    - --proxy-client-cert-file=/etc/kubernetes/pki/front-proxy-client.crt
+    - --proxy-client-key-file=/etc/kubernetes/pki/front-proxy-client.key
+    - --requestheader-allowed-names=front-proxy-client
+    - --requestheader-client-ca-file=/etc/kubernetes/pki/front-proxy-ca.crt
+    - --requestheader-extra-headers-prefix=X-Remote-Extra-
+    - --requestheader-group-headers=X-Remote-Group
+    - --requestheader-username-headers=X-Remote-User
+    - --secure-port=6443
+    - --service-account-issuer=https://kubernetes.default.svc.cluster.local
+    - --service-account-key-file=/etc/kubernetes/pki/sa.pub
+    - --service-account-signing-key-file=/etc/kubernetes/pki/sa.key
+    - --service-cluster-ip-range=10.96.0.0/16
+    - --tls-cert-file=/etc/kubernetes/pki/apiserver.crt
+    - --tls-private-key-file=/etc/kubernetes/pki/apiserver.key
+    - --runtime-config=
+    image: registry.k8s.io/kube-apiserver:v1.35.8
+    imagePullPolicy: IfNotPresent
+    livenessProbe:
+      failureThreshold: 8
+      httpGet:
+        host: 172.18.0.2
+        path: /livez
+        port: probe-port
+        scheme: HTTPS
+      initialDelaySeconds: 10
+      periodSeconds: 10
+      timeoutSeconds: 15
+    name: kube-apiserver
+    ports:
+    - containerPort: 6443
+      name: probe-port
+      protocol: TCP
+    readinessProbe:
+      failureThreshold: 3
+      httpGet:
+        host: 172.18.0.2
+        path: /readyz
+        port: probe-port
+        scheme: HTTPS
+      periodSeconds: 1
+      timeoutSeconds: 15
+    resources:
+      requests:
+        cpu: 250m
+    startupProbe:
+      failureThreshold: 24
+      httpGet:
+        host: 172.18.0.2
+        path: /livez
+        port: probe-port
+        scheme: HTTPS
+      initialDelaySeconds: 10
+      periodSeconds: 10
+      timeoutSeconds: 15
+    volumeMounts:
+    - mountPath: /etc/ssl/certs
+      name: ca-certs
+      readOnly: true
+    - mountPath: /etc/ca-certificates
+      name: etc-ca-certificates
+      readOnly: true
+    - mountPath: /etc/kubernetes/pki
+      name: k8s-certs
+      readOnly: true
+    - mountPath: /usr/local/share/ca-certificates
+      name: usr-local-share-ca-certificates
+      readOnly: true
+    - mountPath: /usr/share/ca-certificates
+      name: usr-share-ca-certificates
+      readOnly: true
+  hostNetwork: true
+  priority: 2000001000
+  priorityClassName: system-node-critical
+  securityContext:
+    seccompProfile:
+      type: RuntimeDefault
+  volumes:
+  - hostPath:
+      path: /etc/ssl/certs
+      type: DirectoryOrCreate
+    name: ca-certs
+  - hostPath:
+      path: /etc/ca-certificates
+      type: DirectoryOrCreate
+    name: etc-ca-certificates
+  - hostPath:
+      path: /etc/kubernetes/pki
+      type: DirectoryOrCreate
+    name: k8s-certs
+  - hostPath:
+      path: /usr/local/share/ca-certificates
+      type: DirectoryOrCreate
+    name: usr-local-share-ca-certificates
+  - hostPath:
+      path: /usr/share/ca-certificates
+      type: DirectoryOrCreate
+    name: usr-share-ca-certificates
+status: {}
+[dryrun] Would write file "/etc/kubernetes/manifests/kube-controller-manager.yaml" with content:
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    component: kube-controller-manager
+    tier: control-plane
+  name: kube-controller-manager
+  namespace: kube-system
+spec:
+  containers:
+  - command:
+    - kube-controller-manager
+    - --allocate-node-cidrs=true
+    - --authentication-kubeconfig=/etc/kubernetes/controller-manager.conf
+    - --authorization-kubeconfig=/etc/kubernetes/controller-manager.conf
+    - --bind-address=127.0.0.1
+    - --client-ca-file=/etc/kubernetes/pki/ca.crt
+    - --cluster-cidr=10.244.0.0/16
+    - --cluster-name=shop
+    - --cluster-signing-cert-file=/etc/kubernetes/pki/ca.crt
+    - --cluster-signing-key-file=/etc/kubernetes/pki/ca.key
+    - --controllers=*,bootstrapsigner,tokencleaner
+    - --kubeconfig=/etc/kubernetes/controller-manager.conf
+    - --leader-elect=true
+    - --requestheader-client-ca-file=/etc/kubernetes/pki/front-proxy-ca.crt
+    - --root-ca-file=/etc/kubernetes/pki/ca.crt
+    - --service-account-private-key-file=/etc/kubernetes/pki/sa.key
+    - --service-cluster-ip-range=10.96.0.0/16
+    - --use-service-account-credentials=true
+    - --enable-hostpath-provisioner=true
+    image: registry.k8s.io/kube-controller-manager:v1.35.8
+    imagePullPolicy: IfNotPresent
+    livenessProbe:
+      failureThreshold: 8
+      httpGet:
+        host: 127.0.0.1
+        path: /healthz
+        port: probe-port
+        scheme: HTTPS
+      initialDelaySeconds: 10
+      periodSeconds: 10
+      timeoutSeconds: 15
+    name: kube-controller-manager
+    ports:
+    - containerPort: 10257
+      name: probe-port
+      protocol: TCP
+    resources:
+      requests:
+        cpu: 200m
+    startupProbe:
+      failureThreshold: 24
+      httpGet:
+        host: 127.0.0.1
+        path: /healthz
+        port: probe-port
+        scheme: HTTPS
+      initialDelaySeconds: 10
+      periodSeconds: 10
+      timeoutSeconds: 15
+    volumeMounts:
+    - mountPath: /etc/ssl/certs
+      name: ca-certs
+      readOnly: true
+    - mountPath: /etc/ca-certificates
+      name: etc-ca-certificates
+      readOnly: true
+    - mountPath: /usr/libexec/kubernetes/kubelet-plugins/volume/exec
+      name: flexvolume-dir
+    - mountPath: /etc/kubernetes/pki
+      name: k8s-certs
+      readOnly: true
+    - mountPath: /etc/kubernetes/controller-manager.conf
+      name: kubeconfig
+      readOnly: true
+    - mountPath: /usr/local/share/ca-certificates
+      name: usr-local-share-ca-certificates
+      readOnly: true
+    - mountPath: /usr/share/ca-certificates
+      name: usr-share-ca-certificates
+      readOnly: true
+  hostNetwork: true
+  priority: 2000001000
+  priorityClassName: system-node-critical
+  securityContext:
+    seccompProfile:
+      type: RuntimeDefault
+  volumes:
+  - hostPath:
+      path: /etc/ssl/certs
+      type: DirectoryOrCreate
+    name: ca-certs
+  - hostPath:
+      path: /etc/ca-certificates
+      type: DirectoryOrCreate
+    name: etc-ca-certificates
+  - hostPath:
+      path: /usr/libexec/kubernetes/kubelet-plugins/volume/exec
+      type: DirectoryOrCreate
+    name: flexvolume-dir
+  - hostPath:
+      path: /etc/kubernetes/pki
+      type: DirectoryOrCreate
+    name: k8s-certs
+  - hostPath:
+      path: /etc/kubernetes/controller-manager.conf
+      type: FileOrCreate
+    name: kubeconfig
+  - hostPath:
+      path: /usr/local/share/ca-certificates
+      type: DirectoryOrCreate
+    name: usr-local-share-ca-certificates
+  - hostPath:
+      path: /usr/share/ca-certificates
+      type: DirectoryOrCreate
+    name: usr-share-ca-certificates
+status: {}
+[dryrun] Would write file "/etc/kubernetes/manifests/kube-scheduler.yaml" with content:
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    component: kube-scheduler
+    tier: control-plane
+  name: kube-scheduler
+  namespace: kube-system
+spec:
+  containers:
+  - command:
+    - kube-scheduler
+    - --authentication-kubeconfig=/etc/kubernetes/scheduler.conf
+    - --authorization-kubeconfig=/etc/kubernetes/scheduler.conf
+    - --bind-address=127.0.0.1
+    - --kubeconfig=/etc/kubernetes/scheduler.conf
+    - --leader-elect=true
+    image: registry.k8s.io/kube-scheduler:v1.35.8
+    imagePullPolicy: IfNotPresent
+    livenessProbe:
+      failureThreshold: 8
+      httpGet:
+        host: 127.0.0.1
+        path: /livez
+        port: probe-port
+        scheme: HTTPS
+      initialDelaySeconds: 10
+      periodSeconds: 10
+      timeoutSeconds: 15
+    name: kube-scheduler
+    ports:
+    - containerPort: 10259
+      name: probe-port
+      protocol: TCP
+    readinessProbe:
+      failureThreshold: 3
+      httpGet:
+        host: 127.0.0.1
+        path: /readyz
+        port: probe-port
+        scheme: HTTPS
+      periodSeconds: 1
+      timeoutSeconds: 15
+    resources:
+      requests:
+        cpu: 100m
+    startupProbe:
+      failureThreshold: 24
+      httpGet:
+        host: 127.0.0.1
+        path: /livez
+        port: probe-port
+        scheme: HTTPS
+      initialDelaySeconds: 10
+      periodSeconds: 10
+      timeoutSeconds: 15
+    volumeMounts:
+    - mountPath: /etc/kubernetes/scheduler.conf
+      name: kubeconfig
+      readOnly: true
+  hostNetwork: true
+  priority: 2000001000
+  priorityClassName: system-node-critical
+  securityContext:
+    seccompProfile:
+      type: RuntimeDefault
+  volumes:
+  - hostPath:
+      path: /etc/kubernetes/scheduler.conf
+      type: FileOrCreate
+    name: kubeconfig
+status: {}
+[dryrun] Would upload the kubeadm ClusterConfiguration to a ConfigMap
+[dryrun] Would upload the kubelet configuration to a ConfigMap
+[dryrun] Would write the CRISocket annotation for the control-plane node
+[upgrade/kubeconfig] The kubeconfig files for this node were successfully upgraded!
+[dryrun] Would back up kubelet config file to /etc/kubernetes/tmp/kubeadm-upgrade-apply-dryrun3247547371/tmp/kubeadm-kubelet-config-2026-12-28-00-59-54/config.yaml
+[dryrun] would read the flag --container-runtime-endpoint value from "kubeadm-flags.env", which is missing. Using default socket "unix:///var/run/containerd/containerd.sock" instead[kubelet-start] Writing kubelet configuration to file "/etc/kubernetes/tmp/kubeadm-upgrade-apply-dryrun3247547371/instance-config.yaml"
+[dryrun] Would write file "/var/lib/kubelet/instance-config.yaml" with content:
+containerRuntimeEndpoint: "unix:///var/run/containerd/containerd.sock"
+W1228 00:59:54.247116    6507 postupgrade.go:105] Using temporary directory /etc/kubernetes/tmp/kubeadm-upgrade-apply-dryrun3247547371/tmp/kubeadm-kubelet-config-2026-12-28-00-59-54 for kubelet config. To override it set the environment variable KUBEADM_UPGRADE_DRYRUN_DIR
+[patches] Applied patch of type "application/strategic-merge-patch+json" to target "kubeletconfiguration"
+[kubelet-start] Writing kubelet configuration to file "/etc/kubernetes/tmp/kubeadm-upgrade-apply-dryrun3247547371/config.yaml"
+[dryrun] Would write file "/var/lib/kubelet/config.yaml" with content:
+apiVersion: kubelet.config.k8s.io/v1beta1
+authentication:
+  anonymous:
+    enabled: false
+  webhook:
+    cacheTTL: 0s
+    enabled: true
+  x509:
+    clientCAFile: /etc/kubernetes/pki/ca.crt
+authorization:
+  mode: Webhook
+  webhook:
+    cacheAuthorizedTTL: 0s
+    cacheUnauthorizedTTL: 0s
+cgroupDriver: systemd
+cgroupRoot: /kubelet
+clusterDNS:
+- 10.96.0.10
+clusterDomain: cluster.local
+containerRuntimeEndpoint: unix:///var/run/containerd/containerd.sock
+cpuManagerReconcilePeriod: 0s
+crashLoopBackOff: {}
+evictionHard:
+  imagefs.available: 0%
+  nodefs.available: 0%
+  nodefs.inodesFree: 0%
+evictionPressureTransitionPeriod: 0s
+failSwapOn: false
+fileCheckFrequency: 0s
+healthzBindAddress: 127.0.0.1
+healthzPort: 10248
+httpCheckFrequency: 0s
+imageGCHighThresholdPercent: 100
+imageMaximumGCAge: 0s
+imageMinimumGCAge: 0s
+kind: KubeletConfiguration
+logging:
+  flushFrequency: 0
+  options:
+    json:
+      infoBufferSize: "0"
+    text:
+      infoBufferSize: "0"
+  verbosity: 0
+memorySwap: {}
+nodeStatusReportFrequency: 0s
+nodeStatusUpdateFrequency: 0s
+rotateCertificates: true
+runtimeRequestTimeout: 0s
+shutdownGracePeriod: 0s
+shutdownGracePeriodCriticalPods: 0s
+staticPodPath: /etc/kubernetes/manifests
+streamingConnectionIdleTimeout: 0s
+syncFrequency: 0s
+volumeStatsAggPeriod: 0s
+[dryrun] Would perform action GET on resource "nodes" in API group "core/v1"
+[dryrun] Resource name "shop-control-plane", namespace ""
+[dryrun] Attached object:
+apiVersion: v1
+kind: Node
+metadata:
+  annotations:
+    node.alpha.kubernetes.io/ttl: "0"
+    volumes.kubernetes.io/controller-managed-attach-detach: "true"
+  creationTimestamp: "2026-12-28T00:40:26Z"
+  labels:
+    beta.kubernetes.io/arch: amd64
+    beta.kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+    kubernetes.io/hostname: shop-control-plane
+    kubernetes.io/os: linux
+    node-role.kubernetes.io/control-plane: ""
+    node.kubernetes.io/exclude-from-external-load-balancers: ""
+  managedFields:
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          .: {}
+          f:volumes.kubernetes.io/controller-managed-attach-detach: {}
+        f:labels:
+          .: {}
+          f:beta.kubernetes.io/arch: {}
+          f:beta.kubernetes.io/os: {}
+          f:kubernetes.io/arch: {}
+          f:kubernetes.io/hostname: {}
+          f:kubernetes.io/os: {}
+      f:spec:
+        f:providerID: {}
+    manager: kubelet
+    operation: Update
+    time: "2026-12-28T00:40:25Z"
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:labels:
+          f:node-role.kubernetes.io/control-plane: {}
+          f:node.kubernetes.io/exclude-from-external-load-balancers: {}
+    manager: kubeadm
+    operation: Update
+    time: "2026-12-28T00:40:27Z"
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:annotations:
+          f:node.alpha.kubernetes.io/ttl: {}
+      f:spec:
+        f:podCIDR: {}
+        f:podCIDRs:
+          .: {}
+          v:"10.244.0.0/24": {}
+        f:taints: {}
+    manager: kube-controller-manager
+    operation: Update
+    time: "2026-12-28T00:55:58Z"
+  - apiVersion: v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:conditions:
+          k:{"type":"DiskPressure"}:
+            f:lastHeartbeatTime: {}
+          k:{"type":"MemoryPressure"}:
+            f:lastHeartbeatTime: {}
+          k:{"type":"PIDPressure"}:
+            f:lastHeartbeatTime: {}
+          k:{"type":"Ready"}:
+            f:lastHeartbeatTime: {}
+            f:lastTransitionTime: {}
+            f:message: {}
+            f:reason: {}
+            f:status: {}
+        f:declaredFeatures: {}
+        f:images: {}
+        f:nodeInfo:
+          f:kubeletVersion: {}
+    manager: kubelet
+    operation: Update
+    subresource: status
+    time: "2026-12-28T00:59:14Z"
+  name: shop-control-plane
+  resourceVersion: "6066"
+  uid: 481a5644-952e-4b91-a814-c6273efe8d80
+spec:
+  podCIDR: 10.244.0.0/24
+  podCIDRs:
+  - 10.244.0.0/24
+  providerID: kind://docker/shop/shop-control-plane
+  taints:
+  - effect: NoSchedule
+    key: node-role.kubernetes.io/control-plane
+status:
+  addresses:
+  - address: 172.18.0.2
+    type: InternalIP
+  - address: shop-control-plane
+    type: Hostname
+  allocatable:
+    cpu: "2"
+    ephemeral-storage: 75076664Ki
+    hugepages-1Gi: "0"
+    hugepages-2Mi: "0"
+    memory: 8122060Ki
+    pods: "110"
+  capacity:
+    cpu: "2"
+    ephemeral-storage: 75076664Ki
+    hugepages-1Gi: "0"
+    hugepages-2Mi: "0"
+    memory: 8122060Ki
+    pods: "110"
+  conditions:
+  - lastHeartbeatTime: "2026-12-28T00:59:14Z"
+    lastTransitionTime: "2026-12-28T00:40:24Z"
+    message: kubelet has sufficient memory available
+    reason: KubeletHasSufficientMemory
+    status: "False"
+    type: MemoryPressure
+  - lastHeartbeatTime: "2026-12-28T00:59:14Z"
+    lastTransitionTime: "2026-12-28T00:40:24Z"
+    message: kubelet has no disk pressure
+    reason: KubeletHasNoDiskPressure
+    status: "False"
+    type: DiskPressure
+  - lastHeartbeatTime: "2026-12-28T00:59:14Z"
+    lastTransitionTime: "2026-12-28T00:40:24Z"
+    message: kubelet has sufficient PID available
+    reason: KubeletHasSufficientPID
+    status: "False"
+    type: PIDPressure
+  - lastHeartbeatTime: "2026-12-28T00:59:14Z"
+    lastTransitionTime: "2026-12-28T00:40:46Z"
+    message: kubelet is posting ready status
+    reason: KubeletReady
+    status: "True"
+    type: Ready
+  daemonEndpoints:
+    kubeletEndpoint:
+      Port: 10250
+  declaredFeatures:
+  - ExtendWebSocketsToKubelet
+  - InPlacePodLevelResourcesVerticalScaling
+  - InPlacePodVerticalScalingInitContainers
+  - RestartAllContainersOnContainerExits
+  features:
+    supplementalGroupsPolicy: true
+  images:
+  - names:
+    - docker.io/library/import-2026-08-26@sha256:8e41799cf8c3df55aa00caa3e0fca38e93616e3932cb027b84b49d668d5c5b3e
+    - registry.k8s.io/kube-apiserver-amd64:v1.35.8
+    - registry.k8s.io/kube-apiserver:v1.35.8
+    sizeBytes: 91943668
+  - names:
+    - docker.io/library/import-2026-08-26@sha256:3b3bc928a8522c7040c80d274cddb996c3124bfcc495c459d2fc66c92e724c32
+    - registry.k8s.io/kube-controller-manager-amd64:v1.35.8
+    - registry.k8s.io/kube-controller-manager:v1.35.8
+    sizeBytes: 78144099
+  - names:
+    - docker.io/library/import-2026-08-26@sha256:99be5d534042fb1cf7b3af607208f8b9f0cf8590c1880b13e7187d1057298f05
+    - registry.k8s.io/kube-proxy-amd64:v1.35.8
+    - registry.k8s.io/kube-proxy:v1.35.8
+    sizeBytes: 74959426
+  - names:
+    - quay.io/metallb/speaker@sha256:01666518b091a6651d68891c802db84b2219495d7e0e41c2e61c46f9976be231
+    - quay.io/metallb/speaker:v0.16.2
+    sizeBytes: 73609176
+  - names:
+    - docker.io/library/import-2026-08-26@sha256:00bacfc19b31811cdccd46c2c8d29e18eb849629db7132727cedb9b6be692d23
+    - registry.k8s.io/kube-scheduler-amd64:v1.35.8
+    - registry.k8s.io/kube-scheduler:v1.35.8
+    sizeBytes: 53559516
+  - names:
+    - docker.io/kindest/kindnetd:v20260820-69b56db7
+    sizeBytes: 39744255
+  - names:
+    - registry.k8s.io/kube-proxy@sha256:b33fcdd8319290736e566f5fc2225ca07d3c2dfc025fb006342791aa31be4603
+    - registry.k8s.io/kube-proxy:v1.36.4
+    sizeBytes: 30054777
+  - names:
+    - registry.k8s.io/kube-apiserver@sha256:cfcdb01653308b975d589b528bfafe54011dfae925d85059177d95963a622748
+    - registry.k8s.io/kube-apiserver:v1.36.4
+    sizeBytes: 29805876
+  - names:
+    - registry.k8s.io/kube-controller-manager@sha256:232878d552ad5395562c8a9091a6c963f897ffbcf08f39be8f57ba8776bb3821
+    - registry.k8s.io/kube-controller-manager:v1.36.4
+    sizeBytes: 26474235
+  - names:
+    - registry.k8s.io/etcd:3.6.6-0
+    sizeBytes: 23641797
+  - names:
+    - registry.k8s.io/coredns/coredns:v1.13.1
+    sizeBytes: 23553139
+  - names:
+    - registry.k8s.io/coredns/coredns@sha256:e7e6440cfd1e919280958f5b5a6ab2b184d385bba774c12ad2a9e1e4183f90d9
+    - registry.k8s.io/coredns/coredns:v1.14.2
+    sizeBytes: 23257541
+  - names:
+    - registry.k8s.io/etcd@sha256:397189418d1a00e500c0605ad18d1baf3b541a1004d768448c367e48071622e5
+    - registry.k8s.io/etcd:3.6.8-0
+    sizeBytes: 22885795
+  - names:
+    - registry.k8s.io/kube-scheduler@sha256:7d84d58f091f16399673c87ccf579de50ac6ede39a2d6b82946c2dd5d7838ffc
+    - registry.k8s.io/kube-scheduler:v1.36.4
+    sizeBytes: 20498048
+  - names:
+    - docker.io/kindest/local-path-provisioner:v20260820-69b56db7
+    sizeBytes: 15868133
+  - names:
+    - docker.io/kindest/local-path-helper:v20260131-7181c60a
+    sizeBytes: 2872608
+  - names:
+    - registry.k8s.io/pause@sha256:f548e0e8e3dc1896ca956272154dde3314e8cc4fde0a57577ee9fa1c63f5baf4
+    - registry.k8s.io/pause:3.10.2
+    sizeBytes: 320805
+  - names:
+    - registry.k8s.io/pause:3.10
+    sizeBytes: 320368
+  nodeInfo:
+    architecture: amd64
+    bootID: c4b87bf8-d3e0-4554-9176-e938c1ea1af2
+    containerRuntimeVersion: containerd://2.3.4
+    kernelVersion: 7.0.0-1024-azure
+    kubeProxyVersion: ""
+    kubeletVersion: v1.36.4
+    machineID: 39898d3837e842bdb8d4e63947da85d1
+    operatingSystem: linux
+    osImage: Debian GNU/Linux 13 (trixie)
+    swap:
+      capacity: 3221221376
+    systemUUID: 0774f81e-4a3b-46be-9d13-5eab02bc2917
+  runtimeHandlers:
+  - features:
+      recursiveReadOnlyMounts: true
+      userNamespaces: true
+    name: ""
+  - features:
+      recursiveReadOnlyMounts: true
+      userNamespaces: true
+    name: runc
+  - features:
+      recursiveReadOnlyMounts: true
+      userNamespaces: true
+    name: test-handler
+
+[dryrun] Would perform action PATCH on resource "nodes" in API group "core/v1"
+[dryrun] Resource name "shop-control-plane", namespace ""
+[dryrun] Attached object:
+apiVersion: v1
+kind: Node
+metadata:
+  labels:
+    kubernetes.io/hostname: shop-control-plane
+  name: shop-control-plane
+spec: {}
+status:
+  daemonEndpoints:
+    kubeletEndpoint:
+      Port: 0
+  nodeInfo:
+    architecture: ""
+    bootID: ""
+    containerRuntimeVersion: ""
+    kernelVersion: ""
+    kubeProxyVersion: ""
+    kubeletVersion: ""
+    machineID: ""
+    operatingSystem: ""
+    osImage: ""
+    systemUUID: ""
+
+[upgrade/kubelet-config] The kubelet configuration for this node was successfully upgraded!
+[dryrun] Would configure bootstrap token and cluster-info RBAC rules
+[dryrun] Would perform action LIST on resource "pods" in API group "core/v1"
+[dryrun] Attached object:
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      kubeadm.kubernetes.io/kube-apiserver.advertise-address.endpoint: 172.18.0.2:6443
+      kubernetes.io/config.hash: a51f670fbc4335148aff244415a0eb71
+      kubernetes.io/config.mirror: a51f670fbc4335148aff244415a0eb71
+      kubernetes.io/config.seen: "2026-12-28T00:55:29.418363032Z"
+      kubernetes.io/config.source: file
+    creationTimestamp: "2026-12-28T00:55:31Z"
+    generation: 1
+    labels:
+      component: kube-apiserver
+      tier: control-plane
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:kubeadm.kubernetes.io/kube-apiserver.advertise-address.endpoint: {}
+            f:kubernetes.io/config.hash: {}
+            f:kubernetes.io/config.mirror: {}
+            f:kubernetes.io/config.seen: {}
+            f:kubernetes.io/config.source: {}
+          f:labels:
+            .: {}
+            f:component: {}
+            f:tier: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"481a5644-952e-4b91-a814-c6273efe8d80"}: {}
+        f:spec:
+          f:containers:
+            k:{"name":"kube-apiserver"}:
+              .: {}
+              f:command: {}
+              f:image: {}
+              f:imagePullPolicy: {}
+              f:livenessProbe:
+                .: {}
+                f:failureThreshold: {}
+                f:httpGet:
+                  .: {}
+                  f:host: {}
+                  f:path: {}
+                  f:port: {}
+                  f:scheme: {}
+                f:initialDelaySeconds: {}
+                f:periodSeconds: {}
+                f:successThreshold: {}
+                f:timeoutSeconds: {}
+              f:name: {}
+              f:ports:
+                .: {}
+                k:{"containerPort":6443,"protocol":"TCP"}:
+                  .: {}
+                  f:containerPort: {}
+                  f:hostPort: {}
+                  f:name: {}
+                  f:protocol: {}
+              f:readinessProbe:
+                .: {}
+                f:failureThreshold: {}
+                f:httpGet:
+                  .: {}
+                  f:host: {}
+                  f:path: {}
+                  f:port: {}
+                  f:scheme: {}
+                f:periodSeconds: {}
+                f:successThreshold: {}
+                f:timeoutSeconds: {}
+              f:resources:
+                .: {}
+                f:requests:
+                  .: {}
+                  f:cpu: {}
+              f:startupProbe:
+                .: {}
+                f:failureThreshold: {}
+                f:httpGet:
+                  .: {}
+                  f:host: {}
+                  f:path: {}
+                  f:port: {}
+                  f:scheme: {}
+                f:initialDelaySeconds: {}
+                f:periodSeconds: {}
+                f:successThreshold: {}
+                f:timeoutSeconds: {}
+              f:terminationMessagePath: {}
+              f:terminationMessagePolicy: {}
+              f:volumeMounts:
+                .: {}
+                k:{"mountPath":"/etc/ca-certificates"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                  f:readOnly: {}
+                k:{"mountPath":"/etc/kubernetes/pki"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                  f:readOnly: {}
+                k:{"mountPath":"/etc/ssl/certs"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                  f:readOnly: {}
+                k:{"mountPath":"/usr/local/share/ca-certificates"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                  f:readOnly: {}
+                k:{"mountPath":"/usr/share/ca-certificates"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                  f:readOnly: {}
+          f:dnsPolicy: {}
+          f:enableServiceLinks: {}
+          f:hostNetwork: {}
+          f:nodeName: {}
+          f:priority: {}
+          f:priorityClassName: {}
+          f:restartPolicy: {}
+          f:schedulerName: {}
+          f:securityContext:
+            .: {}
+            f:seccompProfile:
+              .: {}
+              f:type: {}
+          f:terminationGracePeriodSeconds: {}
+          f:tolerations: {}
+          f:volumes:
+            .: {}
+            k:{"name":"ca-certs"}:
+              .: {}
+              f:hostPath:
+                .: {}
+                f:path: {}
+                f:type: {}
+              f:name: {}
+            k:{"name":"etc-ca-certificates"}:
+              .: {}
+              f:hostPath:
+                .: {}
+                f:path: {}
+                f:type: {}
+              f:name: {}
+            k:{"name":"k8s-certs"}:
+              .: {}
+              f:hostPath:
+                .: {}
+                f:path: {}
+                f:type: {}
+              f:name: {}
+            k:{"name":"usr-local-share-ca-certificates"}:
+              .: {}
+              f:hostPath:
+                .: {}
+                f:path: {}
+                f:type: {}
+              f:name: {}
+            k:{"name":"usr-share-ca-certificates"}:
+              .: {}
+              f:hostPath:
+                .: {}
+                f:path: {}
+                f:type: {}
+              f:name: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-28T00:55:31Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          f:allocatedResources:
+            .: {}
+            f:cpu: {}
+          f:conditions:
+            .: {}
+            k:{"type":"ContainersReady"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"Initialized"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"PodReadyToStartContainers"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"PodScheduled"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"Ready"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:status: {}
+              f:type: {}
+          f:containerStatuses: {}
+          f:hostIP: {}
+          f:hostIPs: {}
+          f:phase: {}
+          f:podIP: {}
+          f:podIPs:
+            .: {}
+            k:{"ip":"172.18.0.2"}:
+              .: {}
+              f:ip: {}
+          f:resources:
+            .: {}
+            f:requests:
+              .: {}
+              f:cpu: {}
+          f:startTime: {}
+      manager: kubelet
+      operation: Update
+      subresource: status
+      time: "2026-12-28T00:55:46Z"
+    name: kube-apiserver-shop-control-plane
+    namespace: kube-system
+    ownerReferences:
+    - apiVersion: v1
+      controller: true
+      kind: Node
+      name: shop-control-plane
+      uid: 481a5644-952e-4b91-a814-c6273efe8d80
+    resourceVersion: "4359"
+    uid: c7431e6b-251e-4425-85ea-2601996682db
+  spec:
+    containers:
+    - command:
+      - kube-apiserver
+      - --advertise-address=172.18.0.2
+      - --allow-privileged=true
+      - --authorization-mode=Node,RBAC
+      - --client-ca-file=/etc/kubernetes/pki/ca.crt
+      - --enable-admission-plugins=NodeRestriction
+      - --enable-bootstrap-token-auth=true
+      - --etcd-cafile=/etc/kubernetes/pki/etcd/ca.crt
+      - --etcd-certfile=/etc/kubernetes/pki/apiserver-etcd-client.crt
+      - --etcd-keyfile=/etc/kubernetes/pki/apiserver-etcd-client.key
+      - --etcd-servers=https://127.0.0.1:2379
+      - --kubelet-client-certificate=/etc/kubernetes/pki/apiserver-kubelet-client.crt
+      - --kubelet-client-key=/etc/kubernetes/pki/apiserver-kubelet-client.key
+      - --kubelet-preferred-address-types=InternalIP,ExternalIP,Hostname
+      - --proxy-client-cert-file=/etc/kubernetes/pki/front-proxy-client.crt
+      - --proxy-client-key-file=/etc/kubernetes/pki/front-proxy-client.key
+      - --requestheader-allowed-names=front-proxy-client
+      - --requestheader-client-ca-file=/etc/kubernetes/pki/front-proxy-ca.crt
+      - --requestheader-extra-headers-prefix=X-Remote-Extra-
+      - --requestheader-group-headers=X-Remote-Group
+      - --requestheader-username-headers=X-Remote-User
+      - --secure-port=6443
+      - --service-account-issuer=https://kubernetes.default.svc.cluster.local
+      - --service-account-key-file=/etc/kubernetes/pki/sa.pub
+      - --service-account-signing-key-file=/etc/kubernetes/pki/sa.key
+      - --service-cluster-ip-range=10.96.0.0/16
+      - --tls-cert-file=/etc/kubernetes/pki/apiserver.crt
+      - --tls-private-key-file=/etc/kubernetes/pki/apiserver.key
+      - --runtime-config=
+      image: registry.k8s.io/kube-apiserver:v1.36.4
+      imagePullPolicy: IfNotPresent
+      livenessProbe:
+        failureThreshold: 8
+        httpGet:
+          host: 172.18.0.2
+          path: /livez
+          port: probe-port
+          scheme: HTTPS
+        initialDelaySeconds: 10
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 15
+      name: kube-apiserver
+      ports:
+      - containerPort: 6443
+        hostPort: 6443
+        name: probe-port
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 3
+        httpGet:
+          host: 172.18.0.2
+          path: /readyz
+          port: probe-port
+          scheme: HTTPS
+        periodSeconds: 1
+        successThreshold: 1
+        timeoutSeconds: 15
+      resources:
+        requests:
+          cpu: 250m
+      startupProbe:
+        failureThreshold: 24
+        httpGet:
+          host: 172.18.0.2
+          path: /livez
+          port: probe-port
+          scheme: HTTPS
+        initialDelaySeconds: 10
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 15
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /etc/ssl/certs
+        name: ca-certs
+        readOnly: true
+      - mountPath: /etc/ca-certificates
+        name: etc-ca-certificates
+        readOnly: true
+      - mountPath: /etc/kubernetes/pki
+        name: k8s-certs
+        readOnly: true
+      - mountPath: /usr/local/share/ca-certificates
+        name: usr-local-share-ca-certificates
+        readOnly: true
+      - mountPath: /usr/share/ca-certificates
+        name: usr-share-ca-certificates
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostNetwork: true
+    nodeName: shop-control-plane
+    preemptionPolicy: PreemptLowerPriority
+    priority: 2000001000
+    priorityClassName: system-node-critical
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext:
+      seccompProfile:
+        type: RuntimeDefault
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      operator: Exists
+    volumes:
+    - hostPath:
+        path: /etc/ssl/certs
+        type: DirectoryOrCreate
+      name: ca-certs
+    - hostPath:
+        path: /etc/ca-certificates
+        type: DirectoryOrCreate
+      name: etc-ca-certificates
+    - hostPath:
+        path: /etc/kubernetes/pki
+        type: DirectoryOrCreate
+      name: k8s-certs
+    - hostPath:
+        path: /usr/local/share/ca-certificates
+        type: DirectoryOrCreate
+      name: usr-local-share-ca-certificates
+    - hostPath:
+        path: /usr/share/ca-certificates
+        type: DirectoryOrCreate
+      name: usr-share-ca-certificates
+  status:
+    allocatedResources:
+      cpu: 250m
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-28T00:55:30Z"
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-28T00:55:29Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-28T00:55:46Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-28T00:55:46Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-28T00:55:29Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 250m
+      containerID: containerd://cebff580ab081423a16ca86be0bc011f64a1ccce262b53e6bdb67d439d5f766a
+      image: registry.k8s.io/kube-apiserver:v1.36.4
+      imageID: registry.k8s.io/kube-apiserver@sha256:cfcdb01653308b975d589b528bfafe54011dfae925d85059177d95963a622748
+      lastState:
+        terminated:
+          containerID: containerd://380e4ed0d3cb49cc5eb4082adc115ea94db1a279a85bcec00844260819adc457
+          exitCode: 1
+          finishedAt: "2026-12-28T00:55:31Z"
+          reason: Error
+          startedAt: "2026-12-28T00:55:30Z"
+      name: kube-apiserver
+      ready: true
+      resources:
+        requests:
+          cpu: 250m
+      restartCount: 1
+      started: true
+      state:
+        running:
+          startedAt: "2026-12-28T00:55:33Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          uid: 0
+      volumeMounts:
+      - mountPath: /etc/ssl/certs
+        name: ca-certs
+        readOnly: true
+        recursiveReadOnly: Disabled
+      - mountPath: /etc/ca-certificates
+        name: etc-ca-certificates
+        readOnly: true
+        recursiveReadOnly: Disabled
+      - mountPath: /etc/kubernetes/pki
+        name: k8s-certs
+        readOnly: true
+        recursiveReadOnly: Disabled
+      - mountPath: /usr/local/share/ca-certificates
+        name: usr-local-share-ca-certificates
+        readOnly: true
+        recursiveReadOnly: Disabled
+      - mountPath: /usr/share/ca-certificates
+        name: usr-share-ca-certificates
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 172.18.0.2
+    hostIPs:
+    - ip: 172.18.0.2
+    phase: Running
+    podIP: 172.18.0.2
+    podIPs:
+    - ip: 172.18.0.2
+    qosClass: Burstable
+    resources:
+      requests:
+        cpu: 250m
+    startTime: "2026-12-28T00:55:29Z"
+kind: PodList
+metadata:
+  resourceVersion: "6207"
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: coredns
+  namespace: kube-system
+  labels:
+    k8s-app: kube-dns
+spec:
+  replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
+  selector:
+    matchLabels:
+      k8s-app: kube-dns
+  template:
+    metadata:
+      labels:
+        k8s-app: kube-dns
+    spec:
+      priorityClassName: system-cluster-critical
+      serviceAccountName: coredns
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            podAffinityTerm:
+              labelSelector:
+                matchExpressions:
+                - key: k8s-app
+                  operator: In
+                  values: ["kube-dns"]
+              topologyKey: kubernetes.io/hostname
+      tolerations:
+      - key: CriticalAddonsOnly
+        operator: Exists
+      - key: node-role.kubernetes.io/control-plane
+        effect: NoSchedule
+      nodeSelector:
+        kubernetes.io/os: linux
+      containers:
+      - name: coredns
+        image: registry.k8s.io/coredns/coredns:v1.13.1
+        imagePullPolicy: IfNotPresent
+        resources:
+          limits:
+            memory: 170Mi
+          requests:
+            cpu: 100m
+            memory: 70Mi
+        args: [ "-conf", "/etc/coredns/Corefile" ]
+        volumeMounts:
+        - name: config-volume
+          mountPath: /etc/coredns
+          readOnly: true
+        ports:
+        - containerPort: 53
+          name: dns
+          protocol: UDP
+        - containerPort: 53
+          name: dns-tcp
+          protocol: TCP
+        - containerPort: 9153
+          name: metrics
+          protocol: TCP
+        - containerPort: 8080
+          name: liveness-probe
+          protocol: TCP
+        - containerPort: 8181
+          name: readiness-probe
+          protocol: TCP
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: liveness-probe
+            scheme: HTTP
+          initialDelaySeconds: 60
+          timeoutSeconds: 5
+          successThreshold: 1
+          failureThreshold: 5
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: readiness-probe
+            scheme: HTTP
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            add:
+            - NET_BIND_SERVICE
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+      dnsPolicy: Default
+      volumes:
+        - name: config-volume
+          configMap:
+            name: coredns
+            items:
+            - key: Corefile
+              path: Corefile
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: coredns
+  namespace: kube-system
+data:
+  Corefile: |
+    .:53 {
+        errors
+        health {
+           lameduck 5s
+        }
+        ready
+        kubernetes cluster.local in-addr.arpa ip6.arpa {
+           pods insecure
+           fallthrough in-addr.arpa ip6.arpa
+           ttl 30
+        }
+        prometheus :9153
+        forward . /etc/resolv.conf {
+           max_concurrent 1000
+        }
+        cache 30 {
+           disable success cluster.local
+           disable denial cluster.local
+        }
+        loop
+        reload
+        loadbalance
+    }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    k8s-app: kube-dns
+    kubernetes.io/cluster-service: "true"
+    kubernetes.io/name: "CoreDNS"
+  name: kube-dns
+  namespace: kube-system
+  annotations:
+    prometheus.io/port: "9153"
+    prometheus.io/scrape: "true"
+  # Without this resourceVersion value, an update of the Service between versions will yield:
+  #   Service "kube-dns" is invalid: metadata.resourceVersion: Invalid value: "": must be specified for an update
+  resourceVersion: "0"
+spec:
+  clusterIP: 10.96.0.10
+  ports:
+  - name: dns
+    port: 53
+    protocol: UDP
+    targetPort: 53
+  - name: dns-tcp
+    port: 53
+    protocol: TCP
+    targetPort: 53
+  - name: metrics
+    port: 9153
+    protocol: TCP
+    targetPort: 9153
+  selector:
+    k8s-app: kube-dns
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: system:coredns
+rules:
+- apiGroups:
+  - ""
+  resources:
+  - endpoints
+  - services
+  - pods
+  - namespaces
+  verbs:
+  - list
+  - watch
+- apiGroups:
+  - discovery.k8s.io
+  resources:
+  - endpointslices
+  verbs:
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: system:coredns
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: system:coredns
+subjects:
+- kind: ServiceAccount
+  name: coredns
+  namespace: kube-system
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: coredns
+  namespace: kube-system
+[dryrun] Would perform action LIST on resource "pods" in API group "core/v1"
+[dryrun] Attached object:
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      kubeadm.kubernetes.io/kube-apiserver.advertise-address.endpoint: 172.18.0.2:6443
+      kubernetes.io/config.hash: a51f670fbc4335148aff244415a0eb71
+      kubernetes.io/config.mirror: a51f670fbc4335148aff244415a0eb71
+      kubernetes.io/config.seen: "2026-12-28T00:55:29.418363032Z"
+      kubernetes.io/config.source: file
+    creationTimestamp: "2026-12-28T00:55:31Z"
+    generation: 1
+    labels:
+      component: kube-apiserver
+      tier: control-plane
+    managedFields:
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:kubeadm.kubernetes.io/kube-apiserver.advertise-address.endpoint: {}
+            f:kubernetes.io/config.hash: {}
+            f:kubernetes.io/config.mirror: {}
+            f:kubernetes.io/config.seen: {}
+            f:kubernetes.io/config.source: {}
+          f:labels:
+            .: {}
+            f:component: {}
+            f:tier: {}
+          f:ownerReferences:
+            .: {}
+            k:{"uid":"481a5644-952e-4b91-a814-c6273efe8d80"}: {}
+        f:spec:
+          f:containers:
+            k:{"name":"kube-apiserver"}:
+              .: {}
+              f:command: {}
+              f:image: {}
+              f:imagePullPolicy: {}
+              f:livenessProbe:
+                .: {}
+                f:failureThreshold: {}
+                f:httpGet:
+                  .: {}
+                  f:host: {}
+                  f:path: {}
+                  f:port: {}
+                  f:scheme: {}
+                f:initialDelaySeconds: {}
+                f:periodSeconds: {}
+                f:successThreshold: {}
+                f:timeoutSeconds: {}
+              f:name: {}
+              f:ports:
+                .: {}
+                k:{"containerPort":6443,"protocol":"TCP"}:
+                  .: {}
+                  f:containerPort: {}
+                  f:hostPort: {}
+                  f:name: {}
+                  f:protocol: {}
+              f:readinessProbe:
+                .: {}
+                f:failureThreshold: {}
+                f:httpGet:
+                  .: {}
+                  f:host: {}
+                  f:path: {}
+                  f:port: {}
+                  f:scheme: {}
+                f:periodSeconds: {}
+                f:successThreshold: {}
+                f:timeoutSeconds: {}
+              f:resources:
+                .: {}
+                f:requests:
+                  .: {}
+                  f:cpu: {}
+              f:startupProbe:
+                .: {}
+                f:failureThreshold: {}
+                f:httpGet:
+                  .: {}
+                  f:host: {}
+                  f:path: {}
+                  f:port: {}
+                  f:scheme: {}
+                f:initialDelaySeconds: {}
+                f:periodSeconds: {}
+                f:successThreshold: {}
+                f:timeoutSeconds: {}
+              f:terminationMessagePath: {}
+              f:terminationMessagePolicy: {}
+              f:volumeMounts:
+                .: {}
+                k:{"mountPath":"/etc/ca-certificates"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                  f:readOnly: {}
+                k:{"mountPath":"/etc/kubernetes/pki"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                  f:readOnly: {}
+                k:{"mountPath":"/etc/ssl/certs"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                  f:readOnly: {}
+                k:{"mountPath":"/usr/local/share/ca-certificates"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                  f:readOnly: {}
+                k:{"mountPath":"/usr/share/ca-certificates"}:
+                  .: {}
+                  f:mountPath: {}
+                  f:name: {}
+                  f:readOnly: {}
+          f:dnsPolicy: {}
+          f:enableServiceLinks: {}
+          f:hostNetwork: {}
+          f:nodeName: {}
+          f:priority: {}
+          f:priorityClassName: {}
+          f:restartPolicy: {}
+          f:schedulerName: {}
+          f:securityContext:
+            .: {}
+            f:seccompProfile:
+              .: {}
+              f:type: {}
+          f:terminationGracePeriodSeconds: {}
+          f:tolerations: {}
+          f:volumes:
+            .: {}
+            k:{"name":"ca-certs"}:
+              .: {}
+              f:hostPath:
+                .: {}
+                f:path: {}
+                f:type: {}
+              f:name: {}
+            k:{"name":"etc-ca-certificates"}:
+              .: {}
+              f:hostPath:
+                .: {}
+                f:path: {}
+                f:type: {}
+              f:name: {}
+            k:{"name":"k8s-certs"}:
+              .: {}
+              f:hostPath:
+                .: {}
+                f:path: {}
+                f:type: {}
+              f:name: {}
+            k:{"name":"usr-local-share-ca-certificates"}:
+              .: {}
+              f:hostPath:
+                .: {}
+                f:path: {}
+                f:type: {}
+              f:name: {}
+            k:{"name":"usr-share-ca-certificates"}:
+              .: {}
+              f:hostPath:
+                .: {}
+                f:path: {}
+                f:type: {}
+              f:name: {}
+      manager: kubelet
+      operation: Update
+      time: "2026-12-28T00:55:31Z"
+    - apiVersion: v1
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:status:
+          f:allocatedResources:
+            .: {}
+            f:cpu: {}
+          f:conditions:
+            .: {}
+            k:{"type":"ContainersReady"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"Initialized"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"PodReadyToStartContainers"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"PodScheduled"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"Ready"}:
+              .: {}
+              f:lastProbeTime: {}
+              f:lastTransitionTime: {}
+              f:status: {}
+              f:type: {}
+          f:containerStatuses: {}
+          f:hostIP: {}
+          f:hostIPs: {}
+          f:phase: {}
+          f:podIP: {}
+          f:podIPs:
+            .: {}
+            k:{"ip":"172.18.0.2"}:
+              .: {}
+              f:ip: {}
+          f:resources:
+            .: {}
+            f:requests:
+              .: {}
+              f:cpu: {}
+          f:startTime: {}
+      manager: kubelet
+      operation: Update
+      subresource: status
+      time: "2026-12-28T00:55:46Z"
+    name: kube-apiserver-shop-control-plane
+    namespace: kube-system
+    ownerReferences:
+    - apiVersion: v1
+      controller: true
+      kind: Node
+      name: shop-control-plane
+      uid: 481a5644-952e-4b91-a814-c6273efe8d80
+    resourceVersion: "4359"
+    uid: c7431e6b-251e-4425-85ea-2601996682db
+  spec:
+    containers:
+    - command:
+      - kube-apiserver
+      - --advertise-address=172.18.0.2
+      - --allow-privileged=true
+      - --authorization-mode=Node,RBAC
+      - --client-ca-file=/etc/kubernetes/pki/ca.crt
+      - --enable-admission-plugins=NodeRestriction
+      - --enable-bootstrap-token-auth=true
+      - --etcd-cafile=/etc/kubernetes/pki/etcd/ca.crt
+      - --etcd-certfile=/etc/kubernetes/pki/apiserver-etcd-client.crt
+      - --etcd-keyfile=/etc/kubernetes/pki/apiserver-etcd-client.key
+      - --etcd-servers=https://127.0.0.1:2379
+      - --kubelet-client-certificate=/etc/kubernetes/pki/apiserver-kubelet-client.crt
+      - --kubelet-client-key=/etc/kubernetes/pki/apiserver-kubelet-client.key
+      - --kubelet-preferred-address-types=InternalIP,ExternalIP,Hostname
+      - --proxy-client-cert-file=/etc/kubernetes/pki/front-proxy-client.crt
+      - --proxy-client-key-file=/etc/kubernetes/pki/front-proxy-client.key
+      - --requestheader-allowed-names=front-proxy-client
+      - --requestheader-client-ca-file=/etc/kubernetes/pki/front-proxy-ca.crt
+      - --requestheader-extra-headers-prefix=X-Remote-Extra-
+      - --requestheader-group-headers=X-Remote-Group
+      - --requestheader-username-headers=X-Remote-User
+      - --secure-port=6443
+      - --service-account-issuer=https://kubernetes.default.svc.cluster.local
+      - --service-account-key-file=/etc/kubernetes/pki/sa.pub
+      - --service-account-signing-key-file=/etc/kubernetes/pki/sa.key
+      - --service-cluster-ip-range=10.96.0.0/16
+      - --tls-cert-file=/etc/kubernetes/pki/apiserver.crt
+      - --tls-private-key-file=/etc/kubernetes/pki/apiserver.key
+      - --runtime-config=
+      image: registry.k8s.io/kube-apiserver:v1.36.4
+      imagePullPolicy: IfNotPresent
+      livenessProbe:
+        failureThreshold: 8
+        httpGet:
+          host: 172.18.0.2
+          path: /livez
+          port: probe-port
+          scheme: HTTPS
+        initialDelaySeconds: 10
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 15
+      name: kube-apiserver
+      ports:
+      - containerPort: 6443
+        hostPort: 6443
+        name: probe-port
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 3
+        httpGet:
+          host: 172.18.0.2
+          path: /readyz
+          port: probe-port
+          scheme: HTTPS
+        periodSeconds: 1
+        successThreshold: 1
+        timeoutSeconds: 15
+      resources:
+        requests:
+          cpu: 250m
+      startupProbe:
+        failureThreshold: 24
+        httpGet:
+          host: 172.18.0.2
+          path: /livez
+          port: probe-port
+          scheme: HTTPS
+        initialDelaySeconds: 10
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 15
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /etc/ssl/certs
+        name: ca-certs
+        readOnly: true
+      - mountPath: /etc/ca-certificates
+        name: etc-ca-certificates
+        readOnly: true
+      - mountPath: /etc/kubernetes/pki
+        name: k8s-certs
+        readOnly: true
+      - mountPath: /usr/local/share/ca-certificates
+        name: usr-local-share-ca-certificates
+        readOnly: true
+      - mountPath: /usr/share/ca-certificates
+        name: usr-share-ca-certificates
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostNetwork: true
+    nodeName: shop-control-plane
+    preemptionPolicy: PreemptLowerPriority
+    priority: 2000001000
+    priorityClassName: system-node-critical
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext:
+      seccompProfile:
+        type: RuntimeDefault
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      operator: Exists
+    volumes:
+    - hostPath:
+        path: /etc/ssl/certs
+        type: DirectoryOrCreate
+      name: ca-certs
+    - hostPath:
+        path: /etc/ca-certificates
+        type: DirectoryOrCreate
+      name: etc-ca-certificates
+    - hostPath:
+        path: /etc/kubernetes/pki
+        type: DirectoryOrCreate
+      name: k8s-certs
+    - hostPath:
+        path: /usr/local/share/ca-certificates
+        type: DirectoryOrCreate
+      name: usr-local-share-ca-certificates
+    - hostPath:
+        path: /usr/share/ca-certificates
+        type: DirectoryOrCreate
+      name: usr-share-ca-certificates
+  status:
+    allocatedResources:
+      cpu: 250m
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-28T00:55:30Z"
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-28T00:55:29Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-28T00:55:46Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-28T00:55:46Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-28T00:55:29Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 250m
+      containerID: containerd://cebff580ab081423a16ca86be0bc011f64a1ccce262b53e6bdb67d439d5f766a
+      image: registry.k8s.io/kube-apiserver:v1.36.4
+      imageID: registry.k8s.io/kube-apiserver@sha256:cfcdb01653308b975d589b528bfafe54011dfae925d85059177d95963a622748
+      lastState:
+        terminated:
+          containerID: containerd://380e4ed0d3cb49cc5eb4082adc115ea94db1a279a85bcec00844260819adc457
+          exitCode: 1
+          finishedAt: "2026-12-28T00:55:31Z"
+          reason: Error
+          startedAt: "2026-12-28T00:55:30Z"
+      name: kube-apiserver
+      ready: true
+      resources:
+        requests:
+          cpu: 250m
+      restartCount: 1
+      started: true
+      state:
+        running:
+          startedAt: "2026-12-28T00:55:33Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          uid: 0
+      volumeMounts:
+      - mountPath: /etc/ssl/certs
+        name: ca-certs
+        readOnly: true
+        recursiveReadOnly: Disabled
+      - mountPath: /etc/ca-certificates
+        name: etc-ca-certificates
+        readOnly: true
+        recursiveReadOnly: Disabled
+      - mountPath: /etc/kubernetes/pki
+        name: k8s-certs
+        readOnly: true
+        recursiveReadOnly: Disabled
+      - mountPath: /usr/local/share/ca-certificates
+        name: usr-local-share-ca-certificates
+        readOnly: true
+        recursiveReadOnly: Disabled
+      - mountPath: /usr/share/ca-certificates
+        name: usr-share-ca-certificates
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 172.18.0.2
+    hostIPs:
+    - ip: 172.18.0.2
+    phase: Running
+    podIP: 172.18.0.2
+    podIPs:
+    - ip: 172.18.0.2
+    qosClass: Burstable
+    resources:
+      requests:
+        cpu: 250m
+    startTime: "2026-12-28T00:55:29Z"
+kind: PodList
+metadata:
+  resourceVersion: "6208"
+
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: kube-proxy
+  namespace: kube-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: kubeadm:node-proxier
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: system:node-proxier
+subjects:
+- kind: ServiceAccount
+  name: kube-proxy
+  namespace: kube-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: kube-proxy
+  namespace: kube-system
+rules:
+- apiGroups:
+  - ""
+  resourceNames:
+  - kube-proxy
+  resources:
+  - configmaps
+  verbs:
+  - get
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: kube-proxy
+  namespace: kube-system
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: kube-proxy
+subjects:
+- kind: Group
+  name: system:bootstrappers:kubeadm:default-node-token
+---
+kind: ConfigMap
+apiVersion: v1
+metadata:
+  name: kube-proxy
+  namespace: kube-system
+  labels:
+    app: kube-proxy
+data:
+  kubeconfig.conf: |-
+    apiVersion: v1
+    kind: Config
+    clusters:
+    - cluster:
+        certificate-authority: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+        server: https://shop-control-plane:6443
+      name: default
+    contexts:
+    - context:
+        cluster: default
+        namespace: default
+        user: default
+      name: default
+    current-context: default
+    users:
+    - name: default
+      user:
+        tokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
+  config.conf: |-
+    apiVersion: kubeproxy.config.k8s.io/v1alpha1
+    bindAddress: 0.0.0.0
+    bindAddressHardFail: false
+    clientConnection:
+      acceptContentTypes: ""
+      burst: 0
+      contentType: ""
+      kubeconfig: /var/lib/kube-proxy/kubeconfig.conf
+      qps: 0
+    clusterCIDR: 10.244.0.0/16
+    configSyncPeriod: 0s
+    conntrack:
+      maxPerCore: 0
+      min: null
+      tcpBeLiberal: false
+      tcpCloseWaitTimeout: null
+      tcpEstablishedTimeout: null
+      udpStreamTimeout: 0s
+      udpTimeout: 0s
+    detectLocal:
+      bridgeInterface: ""
+      interfaceNamePrefix: ""
+    detectLocalMode: ""
+    enableProfiling: false
+    healthzBindAddress: ""
+    hostnameOverride: ""
+    iptables:
+      localhostNodePorts: null
+      masqueradeAll: false
+      masqueradeBit: null
+      minSyncPeriod: 1s
+      syncPeriod: 0s
+    ipvs:
+      excludeCIDRs: null
+      minSyncPeriod: 0s
+      scheduler: ""
+      strictARP: false
+      syncPeriod: 0s
+      tcpFinTimeout: 0s
+      tcpTimeout: 0s
+      udpTimeout: 0s
+    kind: KubeProxyConfiguration
+    logging:
+      flushFrequency: 0
+      options:
+        json:
+          infoBufferSize: "0"
+        text:
+          infoBufferSize: "0"
+      verbosity: 0
+    metricsBindAddress: ""
+    mode: iptables
+    nftables:
+      masqueradeAll: false
+      masqueradeBit: null
+      minSyncPeriod: 0s
+      syncPeriod: 0s
+    nodePortAddresses: null
+    oomScoreAdj: null
+    portRange: ""
+    showHiddenMetricsForVersion: ""
+    winkernel:
+      enableDSR: false
+      forwardHealthCheckVip: false
+      networkName: ""
+      rootHnsEndpointName: ""
+      sourceVip: ""
+
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  labels:
+    k8s-app: kube-proxy
+  name: kube-proxy
+  namespace: kube-system
+spec:
+  selector:
+    matchLabels:
+      k8s-app: kube-proxy
+  updateStrategy:
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        k8s-app: kube-proxy
+    spec:
+      priorityClassName: system-node-critical
+      containers:
+      - name: kube-proxy
+        image: registry.k8s.io/kube-proxy:v1.35.8
+        imagePullPolicy: IfNotPresent
+        command:
+        - /usr/local/bin/kube-proxy
+        - --config=/var/lib/kube-proxy/config.conf
+        - --hostname-override=$(NODE_NAME)
+        securityContext:
+          privileged: true
+        volumeMounts:
+        - mountPath: /var/lib/kube-proxy
+          name: kube-proxy
+        - mountPath: /run/xtables.lock
+          name: xtables-lock
+          readOnly: false
+        - mountPath: /lib/modules
+          name: lib-modules
+          readOnly: true
+        env:
+          - name: NODE_NAME
+            valueFrom:
+              fieldRef:
+                fieldPath: spec.nodeName
+      hostNetwork: true
+      serviceAccountName: kube-proxy
+      volumes:
+      - name: kube-proxy
+        configMap:
+          name: kube-proxy
+      - name: xtables-lock
+        hostPath:
+          path: /run/xtables.lock
+          type: FileOrCreate
+      - name: lib-modules
+        hostPath:
+          path: /lib/modules
+      tolerations:
+      - operator: Exists
+      nodeSelector:
+        kubernetes.io/os: linux
+[dryrun] Would remove unwanted kubelet flags [pod-infra-container-image] from kubeadm-flags.env
+[upgrade/successful] Finished dryrunning successfully!
+exit 0

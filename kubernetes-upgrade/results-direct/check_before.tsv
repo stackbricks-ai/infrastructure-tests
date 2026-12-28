@@ -1,0 +1,38 @@
+STOP	interfaces and settings	file nightly-report.yaml	CronJob in batch/v1beta1 does not exist in 1.36	write it in the current version
+STOP	interfaces and settings	Deployment office/help-pages	uses a gitRepo volume, which 1.36 no longer mounts	fetch the files with a program that runs before the start
+STOP	interfaces and settings	ConfigMap office/alarms	watches volume_operation_total_errors, which is called volume_operation_errors_total since 1.36, so the alarm would stay silent	watch both names
+STOP	interfaces and settings	kubelet on shop-control-plane, kubelet on shop-worker, kubelet on shop-worker2, settings for new machines	switch GitRepoVolumeDriver=true is refused by v1.36.4: cannot set feature gate GitRepoVolumeDriver to true, feature is locked to false	remove it; the program would not start
+STOP	interfaces and settings	kube-apiserver, kube-controller-manager, kube-proxy, kube-scheduler, kubeadm-config (apiServer), kubeadm-config (controllerManager), kubeadm-config (scheduler), kubelet on shop-control-plane, kubelet on shop-worker, kubelet on shop-worker2, settings for new machines	switch TopologyAwareHints=true is refused by v1.36.4: unrecognized feature gate: TopologyAwareHints	remove it; the program would not start
+STOP	add-ons	quay.io/jetstack/cert-manager-cainjector:v1.20.5	lists 1.32 to 1.35, not 1.36 (https://cert-manager.io/docs/releases/)	update it first: 1.21 lists 1.33 to 1.36, 1.22 lists 1.34 to 1.38 and so fits before and after
+STOP	add-ons	quay.io/jetstack/cert-manager-controller:v1.20.5	lists 1.32 to 1.35, not 1.36 (https://cert-manager.io/docs/releases/)	update it first: 1.21 lists 1.33 to 1.36, 1.22 lists 1.34 to 1.38 and so fits before and after
+STOP	add-ons	quay.io/jetstack/cert-manager-webhook:v1.20.5	lists 1.32 to 1.35, not 1.36 (https://cert-manager.io/docs/releases/)	update it first: 1.21 lists 1.33 to 1.36, 1.22 lists 1.34 to 1.38 and so fits before and after
+STOP	emptying a machine	PodDisruptionBudget office/payments	allows no copy to stop (1 running, 1 required), so emptying its machine waits forever	run one more copy, or allow one to stop
+STOP	emptying a machine	Pod office/notes on shop-worker	was started by hand, so nothing starts it on another machine	make it a deployment
+STOP	emptying a machine	Deployment envoy-gateway-system/envoy-edge-edge-de8ab67e	has 2 copies, but nothing keeps them from being stopped together	allow one to stop at a time (PodDisruptionBudget)
+STOP	emptying a machine	Deployment kube-system/coredns	has 2 copies, but nothing keeps them from being stopped together	allow one to stop at a time (PodDisruptionBudget)
+STOP	emptying a machine	ValidatingWebhookConfiguration old-policy	asks old-policy/old-policy, which does not run, and refuses pods without an answer, so they cannot start on another machine	remove the rule, or bring the program back
+STOP	emptying a machine	shop-worker	when it is emptied, the others have no room for envoy-gateway-system/envoy-gateway-86cdd8c958-xvgjx (100m), office/payments-7bd4f65bb8-7ndvs (50m), shop/shop-7f89fbc576-pvdxr (50m)	reserve less, or add a machine for the time of the upgrade
+STOP	emptying a machine	shop-worker2	when it is emptied, the others have no room for envoy-gateway-system/envoy-edge-edge-de8ab67e-db7c467c5-v2jrl (110m), shop-copy/shop-5bc67c66b6-b7r6x (50m), shop/shop-7f89fbc576-n52vt (50m), shop/shop-7f89fbc576-xqnp4 (50m)	reserve less, or add a machine for the time of the upgrade
+LOOK	interfaces and settings	ServiceCIDR office, file office.yaml	ServiceCIDR in networking.k8s.io/v1beta1 is a test version, gone in 1.37	write it in the finished version
+LOOK	emptying a machine	Deployment cert-manager/cert-manager, Deployment cert-manager/cert-manager-cainjector, Deployment cert-manager/cert-manager-webhook, Deployment envoy-gateway-system/envoy-gateway, Deployment local-path-storage/local-path-provisioner, Deployment metallb-system/metallb-controller, Deployment office/help-pages, Deployment office/payments, Deployment office/search, StatefulSet office/orders	one copy only, so it is away for a moment while its machine is emptied	accept it, or run two copies
+LOOK	emptying a machine	Pod office/orders-0 on shop-worker	keeps its data on the disk of this machine, so it stays away until the machine is back	plan a break, or move the data to a disk that can move
+ok	interfaces and settings	cluster	v1.35.8 to v1.36.4 is 1 version	
+ok	interfaces and settings	all objects, Helm releases and files	51 other interfaces in use are offered by 1.36	
+ok	interfaces and settings	kube-apiserver	all 29 options exist in 1.36	
+ok	interfaces and settings	kube-controller-manager	all 19 options exist in 1.36	
+ok	interfaces and settings	kube-scheduler	all 6 options exist in 1.36	
+ok	add-ons	docker.io/envoyproxy/envoy:distroless-v1.40.2	belongs to Envoy Gateway	
+ok	add-ons	docker.io/envoyproxy/gateway:v1.10.1	lists 1.34 to 1.37 (https://gateway.envoyproxy.io/news/releases/matrix/)	
+ok	add-ons	docker.io/kindest/kindnetd:v20260820-69b56db7	part of the test cluster, the same in both versions	
+ok	add-ons	docker.io/kindest/local-path-provisioner:v20260820-69b56db7	part of the test cluster, the same in both versions	
+ok	add-ons	quay.io/metallb/controller:v0.16.2	lists 1.19 to no last version (its Helm chart, which names no last version)	
+ok	add-ons	quay.io/metallb/speaker:v0.16.2	lists 1.19 to no last version (its Helm chart, which names no last version)	
+ok	add-ons	registry.k8s.io/coredns/coredns:v1.13.1	replaced by the upgrade itself	
+ok	add-ons	registry.k8s.io/etcd:3.6.6-0	replaced by the upgrade itself	
+ok	add-ons	registry.k8s.io/kube-apiserver:v1.35.8	replaced by the upgrade itself	
+ok	add-ons	registry.k8s.io/kube-controller-manager:v1.35.8	replaced by the upgrade itself	
+ok	add-ons	registry.k8s.io/kube-proxy:v1.35.8	replaced by the upgrade itself	
+ok	add-ons	registry.k8s.io/kube-scheduler:v1.35.8	replaced by the upgrade itself	
+ok	add-ons	shop-control-plane	containerd://2.3.4	
+ok	add-ons	shop-worker	containerd://2.3.4	
+ok	add-ons	shop-worker2	containerd://2.3.4	

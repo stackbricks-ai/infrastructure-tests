@@ -1,0 +1,19 @@
+redirects	plain address goes to the secure one	Same address, written with a slash at the end.
+redirects	www, plain	One step instead of two, and never through the plain address again.
+redirects	www, secure	Same address without the unnecessary :443.
+redirects	two slashes	The shop receives the clean address.
+timeouts	9 s where 4 s are allowed	The old gateway silently tried three copies for 4 s each. The new one stops at the limit.
+timeouts	70 s on a page without a setting	The old gateway silently tried three copies for 60 s each. The new one stops at the limit.
+sign-in	no password	Still asks for the password. Only the text in the sign-in window differs.
+sign-in	wrong password	Still asks for the password. Only the text in the sign-in window differs.
+sign-in	page below, no password	Still asks for the password. Only the text in the sign-in window differs.
+sign-in	capital letter, no password	Still asks for the password. Only the text in the sign-in window differs.
+sign-in	longer word, no password	Still asks for the password. Only the text in the sign-in window differs.
+sign-in	two slashes, no password	Still asks for the password. Only the text in the sign-in window differs.
+sign-in	through another page, no password	Still asks for the password. Only the text in the sign-in window differs.
+sign-in	coded letter, no password	Still asks for the password. Only the text in the sign-in window differs.
+sign-in	coded slash, no password	Sent to the plain form of the address first, which asks for the password.
+sticky sessions	cookie	New name on purpose, so that the old cookie survives a way back. We found no setting that marks it Secure; it only holds the internal address of one copy.
+other	headers added for the shop	One extra header with the visitor's address.
+other	headers in the answer	Names the gateway program instead of repeating that the connection stays open.
+other	unknown address, secure	No shop answers there in either case.

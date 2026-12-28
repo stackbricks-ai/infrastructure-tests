@@ -1,0 +1,86 @@
+61 questions, 44 same, 17 different, 17 of them accepted
+
+[redirects] plain address goes to the secure one
+  before: 308 to https://{shop}
+  after:  308 to https://{shop}/
+  accepted: Same address, written with a slash at the end.
+
+[redirects] www, plain
+  before: 308 to http://{shop}:80/catalog
+  after:  308 to https://{shop}/catalog
+  accepted: One step instead of two, and never through the plain address again.
+
+[redirects] www, secure
+  before: 308 to https://{shop}:443/catalog?page=2
+  after:  308 to https://{shop}/catalog?page=2
+  accepted: Same address without the unnecessary :443.
+
+[redirects] two slashes
+  before: 200 shop got GET //catalog
+  after:  200 shop got GET /catalog
+  accepted: The shop receives the clean address.
+
+[timeouts] 9 s where 4 s are allowed
+  before: 504 after about 12 s
+  after:  504 after about 4 s
+  accepted: The old gateway silently tried three copies for 4 s each. The new one stops at the limit.
+
+[sign-in] no password
+  before: 401 Basic realm="Shop office"
+  after:  401 Basic realm="https://{shop}/admin"
+  accepted: Still asks for the password. Only the text in the sign-in window differs.
+
+[sign-in] wrong password
+  before: 401 Basic realm="Shop office"
+  after:  401 Basic realm="https://{shop}/admin"
+  accepted: Still asks for the password. Only the text in the sign-in window differs.
+
+[sign-in] page below, no password
+  before: 401 Basic realm="Shop office"
+  after:  401 Basic realm="https://{shop}/admin/orders"
+  accepted: Still asks for the password. Only the text in the sign-in window differs.
+
+[sign-in] capital letter, no password
+  before: 401 Basic realm="Shop office"
+  after:  401 Basic realm="https://{shop}/Admin"
+  accepted: Still asks for the password. Only the text in the sign-in window differs.
+
+[sign-in] longer word, no password
+  before: 401 Basic realm="Shop office"
+  after:  401 Basic realm="https://{shop}/administrator"
+  accepted: Still asks for the password. Only the text in the sign-in window differs.
+
+[sign-in] two slashes, no password
+  before: 401 Basic realm="Shop office"
+  after:  401 Basic realm="https://{shop}/admin"
+  accepted: Still asks for the password. Only the text in the sign-in window differs.
+
+[sign-in] through another page, no password
+  before: 401 Basic realm="Shop office"
+  after:  401 Basic realm="https://{shop}/admin"
+  accepted: Still asks for the password. Only the text in the sign-in window differs.
+
+[sign-in] coded letter, no password
+  before: 401 Basic realm="Shop office"
+  after:  401 Basic realm="https://{shop}/admin"
+  accepted: Still asks for the password. Only the text in the sign-in window differs.
+
+[sign-in] coded slash, no password
+  before: 401 Basic realm="Shop office"
+  after:  307 to /admin/orders
+  accepted: Sent to the plain form of the address first, which asks for the password.
+
+[sticky sessions] cookie
+  before: shop-cart HttpOnly Max-Age=3600 Path=/cart Secure
+  after:  shop-cart-2 HttpOnly Max-Age=3600 Path=/
+  accepted: New name on purpose, so that the old cookie survives a way back. We found no setting that marks it Secure; it only holds the internal address of one copy.
+
+[other] headers added for the shop
+  before: x-forwarded-for, x-forwarded-host, x-forwarded-port, x-forwarded-proto, x-forwarded-scheme, x-real-ip, x-request-id, x-scheme
+  after:  x-envoy-external-address, x-forwarded-for, x-forwarded-host, x-forwarded-port, x-forwarded-proto, x-forwarded-scheme, x-real-ip, x-request-id, x-scheme
+  accepted: One extra header with the visitor's address.
+
+[other] headers in the answer
+  before: connection, strict-transport-security
+  after:  server, strict-transport-security
+  accepted: Names the gateway program instead of repeating that the connection stays open.

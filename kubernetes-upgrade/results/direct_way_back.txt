@@ -1,0 +1,12 @@
+        hostPath:
+          path: /run/xtables.lock
+          type: FileOrCreate
+      - name: lib-modules
+        hostPath:
+          path: /lib/modules
+      tolerations:
+      - operator: Exists
+      nodeSelector:
+        kubernetes.io/os: linux
+[dryrun] Would remove unwanted kubelet flags [pod-infra-container-image] from kubeadm-flags.env
+[upgrade/successful] Finished dryrunning successfully!

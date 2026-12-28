@@ -1,0 +1,55 @@
+[90m┌─ [33mWARN [90m ────────────────────────────────────────[0m
+[90m│[0m  Failed to apply metadata.annotations."nginx.ingress.kubernetes.io/rewrite-target" from rewrite-target from Ingress shop-copy/api: Path rewrites with capture group references are not supported
+[90m│[0m  [90msource:[0m [95mENVOY-GATEWAY[0m
+[90m│[0m  [90mobject:[0m [92mHTTPRoute: shop-copy/admin-shop-copy-test[0m
+[90m└─[0m
+[90m┌─ [33mWARN [90m ────────────────────────────────────────[0m
+[90m│[0m  failed to parse shop-copy/cart from Ingress shop-copy.cart.metadata.annotations."nginx.ingress.kubernetes.io/affinity": Session affinity is not supported
+[90m│[0m  [90msource:[0m [95mENVOY-GATEWAY[0m
+[90m│[0m  [90mobject:[0m [92mService: shop-copy/shop[0m
+[90m└─[0m
+[90m┌─ [33mWARN [90m ────────────────────────────────────────[0m
+[90m│[0m  Unsupported annotation nginx.ingress.kubernetes.io/auth-type
+[90m│[0m  [90msource:[0m [95mINGRESS-NGINX[0m
+[90m│[0m  [90mobject:[0m [92m: shop-copy/admin[0m
+[90m└─[0m
+[90m┌─ [33mWARN [90m ────────────────────────────────────────[0m
+[90m│[0m  Unsupported annotation nginx.ingress.kubernetes.io/auth-realm
+[90m│[0m  [90msource:[0m [95mINGRESS-NGINX[0m
+[90m│[0m  [90mobject:[0m [92m: shop-copy/admin[0m
+[90m└─[0m
+[90m┌─ [33mWARN [90m ────────────────────────────────────────[0m
+[90m│[0m  Unsupported annotation nginx.ingress.kubernetes.io/auth-secret
+[90m│[0m  [90msource:[0m [95mINGRESS-NGINX[0m
+[90m│[0m  [90mobject:[0m [92m: shop-copy/admin[0m
+[90m└─[0m
+[90m┌─ [33mWARN [90m ────────────────────────────────────────[0m
+[90m│[0m  Unsupported annotation nginx.ingress.kubernetes.io/session-cookie-max-age
+[90m│[0m  [90msource:[0m [95mINGRESS-NGINX[0m
+[90m│[0m  [90mobject:[0m [92m: shop-copy/cart[0m
+[90m└─[0m
+[90m┌─ [33mWARN [90m ────────────────────────────────────────[0m
+[90m│[0m  Unsupported annotation nginx.ingress.kubernetes.io/session-cookie-name
+[90m│[0m  [90msource:[0m [95mINGRESS-NGINX[0m
+[90m│[0m  [90mobject:[0m [92m: shop-copy/cart[0m
+[90m└─[0m
+[90m┌─ [33mWARN [90m ────────────────────────────────────────[0m
+[90m│[0m  Unsupported annotation nginx.ingress.kubernetes.io/from-to-www-redirect
+[90m│[0m  [90msource:[0m [95mINGRESS-NGINX[0m
+[90m│[0m  [90mobject:[0m [92m: shop-copy/shop[0m
+[90m└─[0m
+[90m┌─ [36mINFO [90m ────────────────────────────────────────[0m
+[90m│[0m  Using case-insensitive regex path matches. You may want to change this.
+[90m│[0m  [90msource:[0m [95mINGRESS-NGINX[0m
+[90m│[0m  [90mobject:[0m [92mHTTPRoute: shop-copy/admin-shop-copy-test[0m
+[90m└─[0m
+[90m┌─ [33mWARN [90m ────────────────────────────────────────[0m
+[90m│[0m  ingress-nginx only supports TCP-level timeouts; i2gw has made a best-effort translation to Gateway API timeouts.request. Please verify that this meets your needs. See documentation: https://gateway-api.sigs.k8s.io/guides/http-timeouts/
+[90m│[0m  [90msource:[0m [95mINGRESS-NGINX[0m
+[90m│[0m  [90mobject:[0m [92mHTTPRoute: shop-copy/admin-shop-copy-test[0m
+[90m└─[0m
+[90m┌─ [33mWARN [90m ────────────────────────────────────────[0m
+[90m│[0m  ingress-nginx only supports TCP-level timeouts; i2gw has made a best-effort translation to Gateway API timeouts.request. Please verify that this meets your needs. See documentation: https://gateway-api.sigs.k8s.io/guides/http-timeouts/
+[90m│[0m  [90msource:[0m [95mINGRESS-NGINX[0m
+[90m│[0m  [90mobject:[0m [92mHTTPRoute: shop-copy/admin-shop-copy-test[0m
+[90m└─[0m

@@ -1,0 +1,11 @@
+1798417450.126400557	part: before
+1798417510.168315051	part: backup
+1798417530.294677851	part: control plane upgraded
+1798417713.809302189	part: machine of the control plane
+1798417748.231111352	part: shop-worker upgraded
+1798417845.596794243	part: shop-worker2 upgraded
+1798417901.250141947	part: after the upgrade
+1798417955.905473216	part: shop-worker back
+1798418014.758632777	part: shop-worker2 back
+1798418079.174146053	part: control plane from the backup
+1798418130.513405791	part: after the way back

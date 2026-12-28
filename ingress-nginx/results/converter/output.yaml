@@ -1,0 +1,359 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  annotations:
+    gateway.networking.k8s.io/generator: ingress2gateway-1.2.0
+  name: nginx
+  namespace: shop-copy
+spec:
+  gatewayClassName: nginx
+  listeners:
+  - hostname: help.shop-copy.test
+    name: help-shop-copy-test-http
+    port: 80
+    protocol: HTTP
+  - hostname: help.shop-copy.test
+    name: help-shop-copy-test-https
+    port: 443
+    protocol: HTTPS
+    tls:
+      certificateRefs:
+      - group: ""
+        kind: Secret
+        name: shop-tls
+  - hostname: shop-copy.test
+    name: shop-copy-test-http
+    port: 80
+    protocol: HTTP
+  - hostname: shop-copy.test
+    name: shop-copy-test-https
+    port: 443
+    protocol: HTTPS
+    tls:
+      certificateRefs:
+      - group: ""
+        kind: Secret
+        name: shop-tls
+  - hostname: www.shop-copy.test
+    name: www-shop-copy-test-http
+    port: 80
+    protocol: HTTP
+  - hostname: www.shop-copy.test
+    name: www-shop-copy-test-https
+    port: 443
+    protocol: HTTPS
+    tls:
+      certificateRefs:
+      - group: ""
+        kind: Secret
+        name: shop-tls
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  annotations:
+    gateway.networking.k8s.io/generator: ingress2gateway-1.2.0
+  name: 00-admin-shop-copy-test-www-shop-copy-test-www-redirect
+  namespace: shop-copy
+spec:
+  hostnames:
+  - www.shop-copy.test
+  parentRefs:
+  - name: nginx
+    port: 80
+    sectionName: www-shop-copy-test-http
+  - name: nginx
+    port: 443
+    sectionName: www-shop-copy-test-https
+  rules:
+  - filters:
+    - requestRedirect:
+        hostname: shop-copy.test
+        statusCode: 301
+      type: RequestRedirect
+    name: rule-0
+status:
+  parents: null
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  annotations:
+    gateway.networking.k8s.io/generator: ingress2gateway-1.2.0
+  name: help-help-shop-copy-test
+  namespace: shop-copy
+spec:
+  hostnames:
+  - help.shop-copy.test
+  parentRefs:
+  - name: nginx
+    port: 443
+    sectionName: help-shop-copy-test-https
+  rules:
+  - backendRefs:
+    - name: shop
+      port: 80
+    matches:
+    - path:
+        type: PathPrefix
+        value: /guide/
+    name: rule-0
+  - filters:
+    - requestRedirect:
+        path:
+          replaceFullPath: /guide/
+          type: ReplaceFullPath
+        statusCode: 301
+      type: RequestRedirect
+    matches:
+    - path:
+        type: Exact
+        value: /guide
+    name: rule-1
+status:
+  parents: []
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  annotations:
+    gateway.networking.k8s.io/generator: ingress2gateway-1.2.0
+  name: admin-shop-copy-test
+  namespace: shop-copy
+spec:
+  hostnames:
+  - shop-copy.test
+  parentRefs:
+  - name: nginx
+    port: 443
+    sectionName: shop-copy-test-https
+  rules:
+  - backendRefs:
+    - name: shop
+      port: 80
+    matches:
+    - path:
+        type: RegularExpression
+        value: (?i)/admin.*
+    name: rule-0
+  - backendRefs:
+    - name: shop
+      port: 80
+    matches:
+    - path:
+        type: RegularExpression
+        value: (?i)/api/v1(/|$)(.*).*
+    name: rule-1
+  - backendRefs:
+    - name: shop
+      port: 80
+    matches:
+    - path:
+        type: RegularExpression
+        value: (?i)/cart.*
+    name: rule-2
+  - filters:
+    - requestRedirect:
+        hostname: shop-copy.test
+        path:
+          replaceFullPath: /catalog
+          type: ReplaceFullPath
+        scheme: https
+        statusCode: 301
+      type: RequestRedirect
+    matches:
+    - path:
+        type: RegularExpression
+        value: (?i)/old-catalog.*
+    name: rule-3
+  - backendRefs:
+    - name: shop
+      port: 80
+    matches:
+    - path:
+        type: RegularExpression
+        value: (?i)/quick.*
+    name: rule-4
+    timeouts:
+      request: 40s
+  - backendRefs:
+    - name: shop
+      port: 80
+    matches:
+    - path:
+        type: RegularExpression
+        value: (?i)/reports.*
+    name: rule-5
+    timeouts:
+      request: 15m0s
+  - backendRefs:
+    - name: shop
+      port: 80
+    matches:
+    - path:
+        type: RegularExpression
+        value: (?i)/.*
+    name: rule-6
+  - backendRefs:
+    - name: shop
+      port: 80
+    matches:
+    - path:
+        type: RegularExpression
+        value: (?i)/upload.*
+    name: rule-7
+status:
+  parents: []
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  annotations:
+    gateway.networking.k8s.io/generator: ingress2gateway-1.2.0
+  name: help-help-shop-copy-test-http
+  namespace: shop-copy
+spec:
+  hostnames:
+  - help.shop-copy.test
+  parentRefs:
+  - name: nginx
+    port: 80
+  rules:
+  - filters:
+    - requestRedirect:
+        scheme: https
+        statusCode: 308
+      type: RequestRedirect
+    matches:
+    - path:
+        type: PathPrefix
+        value: /guide/
+    name: rule-0
+  - filters:
+    - requestRedirect:
+        path:
+          replaceFullPath: /guide/
+          type: ReplaceFullPath
+        scheme: https
+        statusCode: 301
+      type: RequestRedirect
+    matches:
+    - path:
+        type: Exact
+        value: /guide
+    name: rule-1
+status:
+  parents: null
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  annotations:
+    gateway.networking.k8s.io/generator: ingress2gateway-1.2.0
+  name: admin-shop-copy-test-http
+  namespace: shop-copy
+spec:
+  hostnames:
+  - shop-copy.test
+  parentRefs:
+  - name: nginx
+    port: 80
+  rules:
+  - filters:
+    - requestRedirect:
+        scheme: https
+        statusCode: 308
+      type: RequestRedirect
+    matches:
+    - path:
+        type: RegularExpression
+        value: (?i)/admin.*
+    name: rule-0
+  - filters:
+    - requestRedirect:
+        scheme: https
+        statusCode: 308
+      type: RequestRedirect
+    matches:
+    - path:
+        type: RegularExpression
+        value: (?i)/api/v1(/|$)(.*).*
+    name: rule-1
+  - filters:
+    - requestRedirect:
+        scheme: https
+        statusCode: 308
+      type: RequestRedirect
+    matches:
+    - path:
+        type: RegularExpression
+        value: (?i)/cart.*
+    name: rule-2
+  - filters:
+    - requestRedirect:
+        scheme: https
+        statusCode: 308
+      type: RequestRedirect
+    matches:
+    - path:
+        type: RegularExpression
+        value: (?i)/old-catalog.*
+    name: rule-3
+  - filters:
+    - requestRedirect:
+        scheme: https
+        statusCode: 308
+      type: RequestRedirect
+    matches:
+    - path:
+        type: RegularExpression
+        value: (?i)/quick.*
+    name: rule-4
+  - filters:
+    - requestRedirect:
+        scheme: https
+        statusCode: 308
+      type: RequestRedirect
+    matches:
+    - path:
+        type: RegularExpression
+        value: (?i)/reports.*
+    name: rule-5
+  - filters:
+    - requestRedirect:
+        scheme: https
+        statusCode: 308
+      type: RequestRedirect
+    matches:
+    - path:
+        type: RegularExpression
+        value: (?i)/.*
+    name: rule-6
+  - filters:
+    - requestRedirect:
+        scheme: https
+        statusCode: 308
+      type: RequestRedirect
+    matches:
+    - path:
+        type: RegularExpression
+        value: (?i)/upload.*
+    name: rule-7
+status:
+  parents: null
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: BackendTrafficPolicy
+metadata:
+  name: admin-shop-copy-test-7
+  namespace: shop-copy
+spec:
+  requestBuffer:
+    limit: 2Mi
+  targetRefs:
+  - group: gateway.networking.k8s.io
+    kind: HTTPRoute
+    name: admin-shop-copy-test
+    sectionName: rule-7
+status:
+  ancestors: null

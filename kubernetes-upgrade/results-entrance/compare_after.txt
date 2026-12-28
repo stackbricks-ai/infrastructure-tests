@@ -1,0 +1,5 @@
+61 questions, 60 same, 1 different
+
+[other] visitor's address
+  before: x-real-ip 172.18.0.3, x-forwarded-for 172.18.0.3
+  after:  x-real-ip 10.244.2.1, x-forwarded-for 10.244.2.1

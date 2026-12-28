@@ -1,0 +1,5 @@
+# 10. Found by the check, not built in: the gateway and the cluster's own name server have two copies, but nothing kept both from being stopped at once.
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: {name: coredns, namespace: kube-system}
+spec: {maxUnavailable: 1, selector: {matchLabels: {k8s-app: kube-dns}}}

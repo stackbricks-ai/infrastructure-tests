@@ -1,0 +1,1235 @@
+
+=== 23:44:25 machine: 2 processors, 7 GB
+/tmp/demo/old/kubeadm: OK
+/tmp/demo/old/kubelet: OK
+/tmp/demo/old/kubectl: OK
+/tmp/demo/new/kubeadm: OK
+/tmp/demo/new/kubelet: OK
+/tmp/demo/new/kubectl: OK
+Client Version: v1.36.4
+Kustomize Version: v5.8.1
+programs downloaded	10	
+
+=== 23:44:35 cluster on Kubernetes v1.35.8
+NAME                 STATUS     ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION     CONTAINER-RUNTIME
+shop-control-plane   Ready      control-plane   22s   v1.35.8   172.18.0.3    <none>        Debian GNU/Linux 13 (trixie)   7.0.0-1024-azure   containerd://2.3.4
+shop-worker          NotReady   <none>          11s   v1.35.8   172.18.0.4    <none>        Debian GNU/Linux 13 (trixie)   7.0.0-1024-azure   containerd://2.3.4
+shop-worker2         NotReady   <none>          12s   v1.35.8   172.18.0.2    <none>        Debian GNU/Linux 13 (trixie)   7.0.0-1024-azure   containerd://2.3.4
+cluster built	64	Kubernetes v1.35.8, 3 machines
+
+=== 23:45:39 load balancer addresses
+ipaddresspool.metallb.io/pool created
+l2advertisement.metallb.io/pool created
+
+=== 23:46:36 certificates and passwords, made for this trial only
+
+=== 23:46:40 the shop and its test copy
+namespace/shop created
+configmap/code created
+secret/shop-tls created
+secret/admin-users created
+deployment.apps/shop created
+poddisruptionbudget.policy/shop created
+service/shop created
+namespace/shop-copy created
+configmap/code created
+secret/shop-tls created
+secret/admin-users created
+deployment.apps/shop created
+poddisruptionbudget.policy/shop created
+service/shop created
+
+=== 23:46:41 Ingress NGINX
+STATUS: deployed
+ingress.networking.k8s.io/shop created
+ingress.networking.k8s.io/old-catalog created
+ingress.networking.k8s.io/api created
+ingress.networking.k8s.io/upload created
+ingress.networking.k8s.io/quick created
+ingress.networking.k8s.io/reports created
+ingress.networking.k8s.io/admin created
+ingress.networking.k8s.io/cart created
+ingress.networking.k8s.io/help created
+deployment "shop" successfully rolled out
+ingress.networking.k8s.io/shop created
+ingress.networking.k8s.io/old-catalog created
+ingress.networking.k8s.io/api created
+ingress.networking.k8s.io/upload created
+ingress.networking.k8s.io/quick created
+ingress.networking.k8s.io/reports created
+ingress.networking.k8s.io/admin created
+ingress.networking.k8s.io/cart created
+ingress.networking.k8s.io/help created
+deployment "shop" successfully rolled out
+shop, test copy and Ingress NGINX ready	42	registry.k8s.io/ingress-nginx/controller:v1.15.1
+
+=== 23:47:22 name server
+1798415242.346206478	shop.test now points to 172.18.250.10
+1798415242.406383145	shop-copy.test now points to 172.18.250.10
+shop.test 172.18.250.10 30 200
+shop-copy.test 172.18.250.10 30 200
+NAMESPACE            NAME                                         READY   STATUS    RESTARTS   AGE    IP           NODE                 NOMINATED NODE   READINESS GATES
+ingress-nginx        ingress-nginx-controller-7745d988cf-9krxj    1/1     Running   0          29s    10.244.1.5   shop-worker2         <none>           <none>
+ingress-nginx        ingress-nginx-controller-7745d988cf-kbjnn    1/1     Running   0          29s    10.244.2.7   shop-worker          <none>           <none>
+metallb-system       metallb-controller-b45ff8995-xwr2x           1/1     Running   0          101s   10.244.1.2   shop-worker2         <none>           <none>
+metallb-system       metallb-speaker-dsnsd                        1/1     Running   0          101s   172.18.0.3   shop-control-plane   <none>           <none>
+metallb-system       metallb-speaker-tvdnr                        1/1     Running   0          101s   172.18.0.2   shop-worker2         <none>           <none>
+metallb-system       metallb-speaker-ztqns                        1/1     Running   0          101s   172.18.0.4   shop-worker          <none>           <none>
+shop-copy            shop-5bc67c66b6-khsxm                        1/1     Running   0          43s    10.244.1.3   shop-worker2         <none>           <none>
+shop-copy            shop-5bc67c66b6-sc4kt                        1/1     Running   0          43s    10.244.2.5   shop-worker          <none>           <none>
+shop-copy            shop-5bc67c66b6-zvns9                        1/1     Running   0          43s    10.244.2.4   shop-worker          <none>           <none>
+shop                 shop-7f89fbc576-8nbsk                        1/1     Running   0          44s    10.244.2.2   shop-worker          <none>           <none>
+shop                 shop-7f89fbc576-bk2kk                        1/1     Running   0          44s    10.244.2.3   shop-worker          <none>           <none>
+shop                 shop-7f89fbc576-knwsw                        1/1     Running   0          44s    10.244.1.4   shop-worker2         <none>           <none>
+NAMESPACE   NAME          CLASS   HOSTS                 ADDRESS   PORTS     AGE
+shop-copy   admin         nginx   shop-copy.test                  80, 443   2s
+shop-copy   api           nginx   shop-copy.test                  80, 443   2s
+shop-copy   cart          nginx   shop-copy.test                  80, 443   2s
+shop-copy   help          nginx   help.shop-copy.test             80, 443   2s
+shop-copy   old-catalog   nginx   shop-copy.test                  80, 443   2s
+shop-copy   quick         nginx   shop-copy.test                  80, 443   2s
+shop-copy   reports       nginx   shop-copy.test                  80, 443   2s
+shop-copy   shop          nginx   shop-copy.test                  80, 443   2s
+shop-copy   upload        nginx   shop-copy.test                  80, 443   2s
+shop        admin         nginx   shop.test                       80, 443   3s
+shop        api           nginx   shop.test                       80, 443   3s
+shop        cart          nginx   shop.test                       80, 443   3s
+shop        help          nginx   help.shop.test                  80, 443   3s
+shop        old-catalog   nginx   shop.test                       80, 443   3s
+shop        quick         nginx   shop.test                       80, 443   3s
+shop        reports       nginx   shop.test                       80, 443   3s
+shop        shop          nginx   shop.test                       80, 443   3s
+shop        upload        nginx   shop.test                       80, 443   3s
+
+=== 23:47:24 Envoy Gateway 1.10.1 beside Ingress NGINX
+STATUS: deployed
+namespace/edge created
+envoyproxy.gateway.envoyproxy.io/edge created
+gatewayclass.gateway.networking.k8s.io/edge created
+gateway.gateway.networking.k8s.io/edge created
+clienttrafficpolicy.gateway.envoyproxy.io/edge created
+secret/admin-users-new created
+referencegrant.gateway.networking.k8s.io/edge-certificate created
+httproute.gateway.networking.k8s.io/to-https created
+httproute.gateway.networking.k8s.io/www created
+httproute.gateway.networking.k8s.io/help created
+httproute.gateway.networking.k8s.io/shop created
+httproutefilter.gateway.envoyproxy.io/api created
+securitypolicy.gateway.envoyproxy.io/admin created
+backendtrafficpolicy.gateway.envoyproxy.io/defaults created
+backendtrafficpolicy.gateway.envoyproxy.io/upload created
+backendtrafficpolicy.gateway.envoyproxy.io/quick created
+backendtrafficpolicy.gateway.envoyproxy.io/reports created
+backendtrafficpolicy.gateway.envoyproxy.io/live created
+secret/admin-users-new created
+referencegrant.gateway.networking.k8s.io/edge-certificate created
+httproute.gateway.networking.k8s.io/to-https created
+httproute.gateway.networking.k8s.io/www created
+httproute.gateway.networking.k8s.io/help created
+httproute.gateway.networking.k8s.io/shop created
+httproutefilter.gateway.envoyproxy.io/api created
+securitypolicy.gateway.envoyproxy.io/admin created
+backendtrafficpolicy.gateway.envoyproxy.io/defaults created
+backendtrafficpolicy.gateway.envoyproxy.io/upload created
+backendtrafficpolicy.gateway.envoyproxy.io/quick created
+backendtrafficpolicy.gateway.envoyproxy.io/reports created
+backendtrafficpolicy.gateway.envoyproxy.io/live created
+gateway.gateway.networking.k8s.io/edge condition met
+deployment "envoy-edge-edge-de8ab67e" successfully rolled out
+new gateway ready beside the old one	31	docker.io/envoyproxy/envoy:distroless-v1.40.2@sha256:09ca6f2140a61ad8df11779a4a30d52b48433d444466328494f9188c9c35eded docker.io/envoyproxy/gateway:v1.10.1
+Gateway	http	Programmed	True	Sending translated listener configuration to the data plane
+Gateway	http	Accepted	True	Listener has been successfully translated
+Gateway	http	ResolvedRefs	True	Listener references have been resolved
+Gateway	https	Programmed	True	Sending translated listener configuration to the data plane
+Gateway	https	Accepted	True	Listener has been successfully translated
+Gateway	https	ResolvedRefs	True	Listener references have been resolved
+BackendTrafficPolicy	shop	defaults	Accepted	True	Policy has been accepted.
+BackendTrafficPolicy	shop	defaults	Overridden	True	This policy is being overridden by other backendTrafficPolicy for these route rules: [live quick reports upload]
+BackendTrafficPolicy	shop	live	Accepted	True	Policy has been accepted.
+BackendTrafficPolicy	shop	quick	Accepted	True	Policy has been accepted.
+BackendTrafficPolicy	shop	reports	Accepted	True	Policy has been accepted.
+BackendTrafficPolicy	shop	upload	Accepted	True	Policy has been accepted.
+BackendTrafficPolicy	shop-copy	defaults	Accepted	True	Policy has been accepted.
+BackendTrafficPolicy	shop-copy	defaults	Overridden	True	This policy is being overridden by other backendTrafficPolicy for these route rules: [live quick reports upload]
+BackendTrafficPolicy	shop-copy	live	Accepted	True	Policy has been accepted.
+BackendTrafficPolicy	shop-copy	quick	Accepted	True	Policy has been accepted.
+BackendTrafficPolicy	shop-copy	reports	Accepted	True	Policy has been accepted.
+BackendTrafficPolicy	shop-copy	upload	Accepted	True	Policy has been accepted.
+ClientTrafficPolicy	edge	edge	Accepted	True	Policy has been accepted.
+HTTPRoute	shop	help	Accepted	True	Route is accepted
+HTTPRoute	shop	help	ResolvedRefs	True	Resolved all the Object references for the Route
+HTTPRoute	shop	shop	Accepted	True	Route is accepted
+HTTPRoute	shop	shop	ResolvedRefs	True	Resolved all the Object references for the Route
+HTTPRoute	shop	to-https	Accepted	True	Route is accepted
+HTTPRoute	shop	to-https	ResolvedRefs	True	Resolved all the Object references for the Route
+HTTPRoute	shop	www	Accepted	True	Route is accepted
+HTTPRoute	shop	www	ResolvedRefs	True	Resolved all the Object references for the Route
+HTTPRoute	shop-copy	help	Accepted	True	Route is accepted
+HTTPRoute	shop-copy	help	ResolvedRefs	True	Resolved all the Object references for the Route
+HTTPRoute	shop-copy	shop	Accepted	True	Route is accepted
+HTTPRoute	shop-copy	shop	ResolvedRefs	True	Resolved all the Object references for the Route
+HTTPRoute	shop-copy	to-https	Accepted	True	Route is accepted
+HTTPRoute	shop-copy	to-https	ResolvedRefs	True	Resolved all the Object references for the Route
+HTTPRoute	shop-copy	www	Accepted	True	Route is accepted
+HTTPRoute	shop-copy	www	ResolvedRefs	True	Resolved all the Object references for the Route
+SecurityPolicy	shop	admin	Accepted	True	Policy has been accepted.
+SecurityPolicy	shop-copy	admin	Accepted	True	Policy has been accepted.
+1798415281.041904139	shop.test now points to 172.18.250.11
+1798415281.107175367	shop-copy.test now points to 172.18.250.11
+
+=== 23:49:06 is the old gateway still used?
+requests at the old gateway in its last 30 seconds	0	
+1798415346.363243318	part: old gateway removed
+ingress.networking.k8s.io "admin" deleted from shop namespace
+ingress.networking.k8s.io "api" deleted from shop namespace
+ingress.networking.k8s.io "cart" deleted from shop namespace
+ingress.networking.k8s.io "help" deleted from shop namespace
+ingress.networking.k8s.io "old-catalog" deleted from shop namespace
+ingress.networking.k8s.io "quick" deleted from shop namespace
+ingress.networking.k8s.io "reports" deleted from shop namespace
+ingress.networking.k8s.io "shop" deleted from shop namespace
+ingress.networking.k8s.io "upload" deleted from shop namespace
+secret "admin-users" deleted from shop namespace
+ingress.networking.k8s.io "admin" deleted from shop-copy namespace
+ingress.networking.k8s.io "api" deleted from shop-copy namespace
+ingress.networking.k8s.io "cart" deleted from shop-copy namespace
+ingress.networking.k8s.io "help" deleted from shop-copy namespace
+ingress.networking.k8s.io "old-catalog" deleted from shop-copy namespace
+ingress.networking.k8s.io "quick" deleted from shop-copy namespace
+ingress.networking.k8s.io "reports" deleted from shop-copy namespace
+ingress.networking.k8s.io "shop" deleted from shop-copy namespace
+ingress.networking.k8s.io "upload" deleted from shop-copy namespace
+secret "admin-users" deleted from shop-copy namespace
+release "ingress-nginx" uninstalled
+namespace "ingress-nginx" deleted
+old gateway removed	84	objects left: 0
+61 questions about shop.test through dns: upgrade/results/ready/shop.tsv
+61 questions about shop-copy.test through dns: upgrade/results/ready/shop-copy.tsv
+61 questions, 61 same, 0 different
+61 questions, 61 same, 0 different
+ready for the next test	396	every answer as at the end of the trial
+from	v1.35.8
+to	v1.36.4
+kubectl	v1.36.4
+kind	v0.33.0
+helm	v4.3.3+gcd79a89
+cert-manager	v1.20.5, then v1.21.4
+
+=== 23:51:11 a test system with built-in problems
+git version 2.47.3
+git version 2.47.3
+git version 2.47.3
+namespace/office created
+Warning: resource namespaces/office is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by kubectl apply. kubectl apply should only be used on resources created declaratively by either kubectl create --save-config or kubectl apply. The missing annotation will be patched automatically.
+namespace/office configured
+deployment.apps/search created
+STATUS: deployed
+namespace/office unchanged
+deployment.apps/search unchanged
+deployment.apps/payments created
+poddisruptionbudget.policy/payments created
+pod/notes created
+Warning: spec.template.spec.volumes[0].gitRepo: deprecated in v1.11, and disabled by default in v1.33+
+deployment.apps/help-pages created
+Warning: networking.k8s.io/v1beta1 ServiceCIDR is deprecated in v1.34+, unavailable in v1.37+
+servicecidr.networking.k8s.io/office created
+configmap/alarms created
+issuer.cert-manager.io/office created
+certificate.cert-manager.io/office created
+configmap/orders-code created
+statefulset.apps/orders created
+service/orders created
+certificate.cert-manager.io/office condition met
+pod/notes condition met
+validatingwebhookconfiguration.admissionregistration.k8s.io/old-policy created
+test system with problems ready	51	
+NAMESPACE              NAME                                         READY   STATUS    RESTARTS   AGE     IP            NODE                 NOMINATED NODE   READINESS GATES
+cert-manager           cert-manager-66c5988cfb-m6tq6                1/1     Running   0          29s     10.244.1.11   shop-worker2         <none>           <none>
+cert-manager           cert-manager-cainjector-5799d5c778-5tvjp     1/1     Running   0          29s     10.244.1.10   shop-worker2         <none>           <none>
+cert-manager           cert-manager-webhook-845bdbc86f-6pnrc        1/1     Running   0          29s     10.244.1.9    shop-worker2         <none>           <none>
+envoy-gateway-system   envoy-edge-edge-de8ab67e-db7c467c5-lpqf4     2/2     Running   0          4m18s   10.244.1.8    shop-worker2         <none>           <none>
+envoy-gateway-system   envoy-edge-edge-de8ab67e-db7c467c5-pfll6     2/2     Running   0          4m18s   10.244.2.9    shop-worker          <none>           <none>
+envoy-gateway-system   envoy-gateway-86cdd8c958-zfh7v               1/1     Running   0          4m23s   10.244.1.7    shop-worker2         <none>           <none>
+metallb-system         metallb-controller-b45ff8995-xwr2x           1/1     Running   0          6m19s   10.244.1.2    shop-worker2         <none>           <none>
+metallb-system         metallb-speaker-dsnsd                        1/1     Running   0          6m19s   172.18.0.3    shop-control-plane   <none>           <none>
+metallb-system         metallb-speaker-tvdnr                        1/1     Running   0          6m19s   172.18.0.2    shop-worker2         <none>           <none>
+metallb-system         metallb-speaker-ztqns                        1/1     Running   0          6m19s   172.18.0.4    shop-worker          <none>           <none>
+office                 help-pages-797867cb69-g2bw5                  1/1     Running   0          8s      10.244.1.15   shop-worker2         <none>           <none>
+office                 notes                                        1/1     Running   0          8s      10.244.1.14   shop-worker2         <none>           <none>
+office                 orders-0                                     1/1     Running   0          7s      10.244.1.17   shop-worker2         <none>           <none>
+office                 payments-7bd4f65bb8-t8hhz                    1/1     Running   0          8s      10.244.1.13   shop-worker2         <none>           <none>
+office                 search-6765896994-gd848                      1/1     Running   0          31s     10.244.2.10   shop-worker          <none>           <none>
+shop-copy              shop-5bc67c66b6-khsxm                        1/1     Running   0          5m21s   10.244.1.3    shop-worker2         <none>           <none>
+shop-copy              shop-5bc67c66b6-sc4kt                        1/1     Running   0          5m21s   10.244.2.5    shop-worker          <none>           <none>
+shop-copy              shop-5bc67c66b6-zvns9                        1/1     Running   0          5m21s   10.244.2.4    shop-worker          <none>           <none>
+shop                   shop-7f89fbc576-8nbsk                        1/1     Running   0          5m22s   10.244.2.2    shop-worker          <none>           <none>
+shop                   shop-7f89fbc576-bk2kk                        1/1     Running   0          5m22s   10.244.2.3    shop-worker          <none>           <none>
+shop                   shop-7f89fbc576-knwsw                        1/1     Running   0          5m22s   10.244.1.4    shop-worker2         <none>           <none>
+
+=== 23:52:02 the check, before the corrections
+STOP  [interfaces and settings] file nightly-report.yaml: CronJob in batch/v1beta1 does not exist in 1.36 -> write it in the current version
+STOP  [interfaces and settings] Deployment office/help-pages: uses a gitRepo volume, which 1.36 no longer mounts -> fetch the files with a program that runs before the start
+STOP  [interfaces and settings] ConfigMap office/alarms: watches volume_operation_total_errors, which is called volume_operation_errors_total since 1.36, so the alarm would stay silent -> watch both names
+STOP  [interfaces and settings] kubelet on shop-control-plane, kubelet on shop-worker, kubelet on shop-worker2, settings for new machines: switch GitRepoVolumeDriver=true is refused by v1.36.4: cannot set feature gate GitRepoVolumeDriver to true, feature is locked to false -> remove it; the program would not start
+STOP  [interfaces and settings] kube-apiserver, kube-controller-manager, kube-proxy, kube-scheduler, kubeadm-config (apiServer), kubeadm-config (controllerManager), kubeadm-config (scheduler), kubelet on shop-control-plane, kubelet on shop-worker, kubelet on shop-worker2, settings for new machines: switch TopologyAwareHints=true is refused by v1.36.4: unrecognized feature gate: TopologyAwareHints -> remove it; the program would not start
+STOP  [add-ons] quay.io/jetstack/cert-manager-cainjector:v1.20.5: lists 1.32 to 1.35, not 1.36 (https://cert-manager.io/docs/releases/) -> update it first: 1.21 lists 1.33 to 1.36, 1.22 lists 1.34 to 1.38 and so fits before and after
+STOP  [add-ons] quay.io/jetstack/cert-manager-controller:v1.20.5: lists 1.32 to 1.35, not 1.36 (https://cert-manager.io/docs/releases/) -> update it first: 1.21 lists 1.33 to 1.36, 1.22 lists 1.34 to 1.38 and so fits before and after
+STOP  [add-ons] quay.io/jetstack/cert-manager-webhook:v1.20.5: lists 1.32 to 1.35, not 1.36 (https://cert-manager.io/docs/releases/) -> update it first: 1.21 lists 1.33 to 1.36, 1.22 lists 1.34 to 1.38 and so fits before and after
+STOP  [emptying a machine] PodDisruptionBudget office/payments: allows no copy to stop (1 running, 1 required), so emptying its machine waits forever -> run one more copy, or allow one to stop
+STOP  [emptying a machine] Pod office/notes on shop-worker2: was started by hand, so nothing starts it on another machine -> make it a deployment
+STOP  [emptying a machine] Deployment envoy-gateway-system/envoy-edge-edge-de8ab67e: has 2 copies, but nothing keeps them from being stopped together -> allow one to stop at a time (PodDisruptionBudget)
+STOP  [emptying a machine] Deployment kube-system/coredns: has 2 copies, but nothing keeps them from being stopped together -> allow one to stop at a time (PodDisruptionBudget)
+STOP  [emptying a machine] ValidatingWebhookConfiguration old-policy: asks old-policy/old-policy, which does not run, and refuses pods without an answer, so they cannot start on another machine -> remove the rule, or bring the program back
+STOP  [emptying a machine] shop-worker: when it is emptied, the others have no room for envoy-gateway-system/envoy-edge-edge-de8ab67e-db7c467c5-pfll6 (110m), shop-copy/shop-5bc67c66b6-zvns9 (50m), shop/shop-7f89fbc576-8nbsk (50m), shop/shop-7f89fbc576-bk2kk (50m) -> reserve less, or add a machine for the time of the upgrade
+STOP  [emptying a machine] shop-worker2: when it is emptied, the others have no room for envoy-gateway-system/envoy-gateway-86cdd8c958-zfh7v (100m), office/payments-7bd4f65bb8-t8hhz (50m), shop/shop-7f89fbc576-knwsw (50m) -> reserve less, or add a machine for the time of the upgrade
+LOOK  [interfaces and settings] ServiceCIDR office, file office.yaml: ServiceCIDR in networking.k8s.io/v1beta1 is a test version, gone in 1.37 -> write it in the finished version
+LOOK  [emptying a machine] Deployment cert-manager/cert-manager, Deployment cert-manager/cert-manager-cainjector, Deployment cert-manager/cert-manager-webhook, Deployment envoy-gateway-system/envoy-gateway, Deployment local-path-storage/local-path-provisioner, Deployment metallb-system/metallb-controller, Deployment office/help-pages, Deployment office/payments, Deployment office/search, StatefulSet office/orders: one copy only, so it is away for a moment while its machine is emptied -> accept it, or run two copies
+LOOK  [emptying a machine] Pod office/orders-0 on shop-worker2: keeps its data on the disk of this machine, so it stays away until the machine is back -> plan a break, or move the data to a disk that can move
+ok    [interfaces and settings] cluster: v1.35.8 to v1.36.4 is 1 version
+ok    [interfaces and settings] all objects, Helm releases and files: 51 other interfaces in use are offered by 1.36
+ok    [interfaces and settings] kube-apiserver: all 29 options exist in 1.36
+ok    [interfaces and settings] kube-controller-manager: all 19 options exist in 1.36
+ok    [interfaces and settings] kube-scheduler: all 6 options exist in 1.36
+ok    [add-ons] docker.io/envoyproxy/envoy:distroless-v1.40.2: belongs to Envoy Gateway
+ok    [add-ons] docker.io/envoyproxy/gateway:v1.10.1: lists 1.34 to 1.37 (https://gateway.envoyproxy.io/news/releases/matrix/)
+ok    [add-ons] docker.io/kindest/kindnetd:v20260820-69b56db7: part of the test cluster, the same in both versions
+ok    [add-ons] docker.io/kindest/local-path-provisioner:v20260820-69b56db7: part of the test cluster, the same in both versions
+ok    [add-ons] quay.io/metallb/controller:v0.16.2: lists 1.19 to no last version (its Helm chart, which names no last version)
+ok    [add-ons] quay.io/metallb/speaker:v0.16.2: lists 1.19 to no last version (its Helm chart, which names no last version)
+ok    [add-ons] registry.k8s.io/coredns/coredns:v1.13.1: replaced by the upgrade itself
+ok    [add-ons] registry.k8s.io/etcd:3.6.6-0: replaced by the upgrade itself
+ok    [add-ons] registry.k8s.io/kube-apiserver:v1.35.8: replaced by the upgrade itself
+ok    [add-ons] registry.k8s.io/kube-controller-manager:v1.35.8: replaced by the upgrade itself
+ok    [add-ons] registry.k8s.io/kube-proxy:v1.35.8: replaced by the upgrade itself
+ok    [add-ons] registry.k8s.io/kube-scheduler:v1.35.8: replaced by the upgrade itself
+ok    [add-ons] shop-control-plane: containerd://2.3.4
+ok    [add-ons] shop-worker: containerd://2.3.4
+ok    [add-ons] shop-worker2: containerd://2.3.4
+
+15 to correct first, 3 to decide, 20 in order
+check before the corrections	19	exit 1
+
+=== 23:52:21 are the findings real?
+
+# the control plane of each version with the old switch
+v1.35.8: W1227 23:52:23.804258      10 feature_gate.go:410] Setting GA feature gate TopologyAwareHints=true. It will be removed in a future release.
+v1.36.4: E1227 23:52:24.157611      11 run.go:72] "command failed" err="unrecognized feature gate: TopologyAwareHints"
+
+# the kubelet of each version with the settings of shop-worker
+v1.35.8: no complaint about switches
+v1.36.4: panic: failed to merge global and in-flight KubeletConfiguration while setting defaults, error: unrecognized feature gate: TopologyAwareHints
+
+# emptying each machine, without doing it
+shop-worker:
+nothing refuses
+shop-worker, also deleting programs started by hand:
+nothing refuses
+shop-worker2:
+cannot delete Pods that declare no controller (use --force to override): office/notes
+error: unable to drain node "shop-worker2" due to error: cannot delete Pods that declare no controller (use --force to override): office/notes, continuing command...
+nothing refuses
+shop-worker2, also deleting programs started by hand:
+      3 error when evicting pods/"payments-7bd4f65bb8-t8hhz" -n "office" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+      1 error when evicting pods/"payments-7bd4f65bb8-t8hhz" -n "office": global timeout reached: 15s
+      1 error: unable to drain node "shop-worker2" due to error: error when evicting pods/"payments-7bd4f65bb8-t8hhz" -n "office": global timeout reached: 15s, continuing command...
+nothing refuses
+
+# a new program in the space with the leftover rule
+Error from server (InternalError): Internal error occurred: failed calling webhook "pods.old-policy.test": failed to call webhook: Post "https://old-policy.old-policy.svc:443/?timeout=5s": service "old-policy" not found
+
+# the forgotten file
+error: resource mapping not found for name: "nightly-report" namespace: "office" from "system/before/nightly-report.yaml": no matches for kind "CronJob" in version "batch/v1beta1"
+ensure CRDs are installed first
+
+# the test version of the interface
+Warning: networking.k8s.io/v1beta1 ServiceCIDR is deprecated in v1.34+, unavailable in v1.37+
+servicecidr.networking.k8s.io/office unchanged (server dry run)
+
+=== 23:52:55 corrections
+validatingwebhookconfiguration.admissionregistration.k8s.io "old-policy" deleted
+pod "notes" deleted from office namespace
+namespace/office unchanged
+deployment.apps/search configured
+deployment.apps/payments configured
+poddisruptionbudget.policy/payments configured
+deployment.apps/notes created
+deployment.apps/help-pages configured
+servicecidr.networking.k8s.io/office configured
+configmap/alarms configured
+issuer.cert-manager.io/office unchanged
+certificate.cert-manager.io/office unchanged
+cronjob.batch/nightly-report created
+poddisruptionbudget.policy/coredns created
+servicecidr.networking.k8s.io/office patched
+addresses in use from the extra range:
+envoyproxy.gateway.envoyproxy.io/edge patched
+STATUS: deployed
+configmap/kubeadm-config configured
+configmap/kubelet-config configured
+configmap/kube-proxy configured
+daemonset.apps/kube-proxy restarted
+Waiting for daemon set "kube-proxy" rollout to finish: 0 out of 3 new pods have been updated...
+Waiting for daemon set "kube-proxy" rollout to finish: 1 out of 3 new pods have been updated...
+Waiting for daemon set "kube-proxy" rollout to finish: 1 out of 3 new pods have been updated...
+Waiting for daemon set "kube-proxy" rollout to finish: 2 out of 3 new pods have been updated...
+Waiting for daemon set "kube-proxy" rollout to finish: 2 out of 3 new pods have been updated...
+Waiting for daemon set "kube-proxy" rollout to finish: 2 of 3 updated pods are available...
+daemon set "kube-proxy" successfully rolled out
+W1227 23:55:25.780189    3879 postupgrade.go:105] Using temporary directory /etc/kubernetes/tmp/kubeadm-kubelet-config-2026-12-27-23-55-25 for kubelet config. To override it set the environment variable KUBEADM_UPGRADE_DRYRUN_DIR
+0
+W1227 23:55:26.022371    5385 utils.go:69] The recommended value for "bindAddress" in "KubeProxyConfiguration" is: ::; the provided value is: 0.0.0.0
+W1227 23:55:26.022677    5385 postupgrade.go:105] Using temporary directory /etc/kubernetes/tmp/kubeadm-kubelet-config-2026-12-27-23-55-26 for kubelet config. To override it set the environment variable KUBEADM_UPGRADE_DRYRUN_DIR
+0
+W1227 23:55:26.355695    6380 utils.go:69] The recommended value for "bindAddress" in "KubeProxyConfiguration" is: ::; the provided value is: 0.0.0.0
+W1227 23:55:26.357147    6380 postupgrade.go:105] Using temporary directory /etc/kubernetes/tmp/kubeadm-kubelet-config-2026-12-27-23-55-26 for kubelet config. To override it set the environment variable KUBEADM_UPGRADE_DRYRUN_DIR
+0
+corrections made	162	
+
+=== 23:55:36 the check, after the corrections
+LOOK  [emptying a machine] Deployment cert-manager/cert-manager, Deployment cert-manager/cert-manager-cainjector, Deployment cert-manager/cert-manager-webhook, Deployment envoy-gateway-system/envoy-gateway, Deployment local-path-storage/local-path-provisioner, Deployment metallb-system/metallb-controller, Deployment office/help-pages, Deployment office/notes, Deployment office/search, StatefulSet office/orders: one copy only, so it is away for a moment while its machine is emptied -> accept it, or run two copies
+LOOK  [emptying a machine] Pod office/orders-0 on shop-worker2: keeps its data on the disk of this machine, so it stays away until the machine is back -> plan a break, or move the data to a disk that can move
+ok    [interfaces and settings] cluster: v1.35.8 to v1.36.4 is 1 version
+ok    [interfaces and settings] all objects, Helm releases and files: 52 other interfaces in use are offered by 1.36
+ok    [interfaces and settings] kube-apiserver: all 28 options exist in 1.36
+ok    [interfaces and settings] kube-controller-manager: all 18 options exist in 1.36
+ok    [interfaces and settings] kube-scheduler: all 5 options exist in 1.36
+ok    [add-ons] docker.io/envoyproxy/envoy:distroless-v1.40.2: belongs to Envoy Gateway
+ok    [add-ons] docker.io/envoyproxy/gateway:v1.10.1: lists 1.34 to 1.37 (https://gateway.envoyproxy.io/news/releases/matrix/)
+ok    [add-ons] docker.io/kindest/kindnetd:v20260820-69b56db7: part of the test cluster, the same in both versions
+ok    [add-ons] docker.io/kindest/local-path-provisioner:v20260820-69b56db7: part of the test cluster, the same in both versions
+ok    [add-ons] quay.io/jetstack/cert-manager-cainjector:v1.21.4: lists 1.33 to 1.36 (https://cert-manager.io/docs/releases/)
+ok    [add-ons] quay.io/jetstack/cert-manager-controller:v1.21.4: lists 1.33 to 1.36 (https://cert-manager.io/docs/releases/)
+ok    [add-ons] quay.io/jetstack/cert-manager-webhook:v1.21.4: lists 1.33 to 1.36 (https://cert-manager.io/docs/releases/)
+ok    [add-ons] quay.io/metallb/controller:v0.16.2: lists 1.19 to no last version (its Helm chart, which names no last version)
+ok    [add-ons] quay.io/metallb/speaker:v0.16.2: lists 1.19 to no last version (its Helm chart, which names no last version)
+ok    [add-ons] registry.k8s.io/coredns/coredns:v1.13.1: replaced by the upgrade itself
+ok    [add-ons] registry.k8s.io/etcd:3.6.6-0: replaced by the upgrade itself
+ok    [add-ons] registry.k8s.io/kube-apiserver:v1.35.8: replaced by the upgrade itself
+ok    [add-ons] registry.k8s.io/kube-controller-manager:v1.35.8: replaced by the upgrade itself
+ok    [add-ons] registry.k8s.io/kube-proxy:v1.35.8: replaced by the upgrade itself
+ok    [add-ons] registry.k8s.io/kube-scheduler:v1.35.8: replaced by the upgrade itself
+ok    [add-ons] shop-control-plane: containerd://2.3.4
+ok    [add-ons] shop-worker: containerd://2.3.4
+ok    [add-ons] shop-worker2: containerd://2.3.4
+ok    [emptying a machine] shop-worker: its programs fit on the other machines, by what they reserve
+ok    [emptying a machine] shop-worker2: its programs fit on the other machines, by what they reserve
+
+0 to correct first, 2 to decide, 25 in order
+check after the corrections	5	exit 0
+
+=== 23:55:42 what every route does before the upgrade
+61 questions about shop.test through dns: upgrade/results/before_shop.tsv
+1798415762.531070121	part: before
+
+=== 23:57:02 backup before the upgrade
+1798415822.582564694	part: backup
+Server version 3.6.0
+Unable to find image 'registry.k8s.io/etcd:3.6.6-0' locally
+3.6.6-0: Pulling from etcd
+708acf22a7ff: Pulling fs layer
+27be814a09eb: Pulling fs layer
+bfb59b82a9b6: Pulling fs layer
+4aa0ea1413d3: Pulling fs layer
+efa9d1d5d3a2: Pulling fs layer
+da7816fa955e: Pulling fs layer
+b6824ed73363: Pulling fs layer
+688513194d7a: Pulling fs layer
+7c12895b777b: Pulling fs layer
+3214acf345c0: Pulling fs layer
+5664b15f108b: Pulling fs layer
+9aee425378d2: Pulling fs layer
+9232ab84b49c: Pulling fs layer
+2ea8d3c75101: Pulling fs layer
+7c12895b777b: Already exists
+3214acf345c0: Already exists
+bfb59b82a9b6: Download complete
+b6824ed73363: Download complete
+4aa0ea1413d3: Download complete
+5664b15f108b: Download complete
+9aee425378d2: Download complete
+688513194d7a: Download complete
+efa9d1d5d3a2: Download complete
+9232ab84b49c: Download complete
+2ea8d3c75101: Download complete
+708acf22a7ff: Download complete
+27be814a09eb: Download complete
+da7816fa955e: Download complete
+688513194d7a: Pull complete
+bfb59b82a9b6: Pull complete
+7c12895b777b: Pull complete
+3214acf345c0: Pull complete
+b6824ed73363: Pull complete
+4aa0ea1413d3: Pull complete
+5664b15f108b: Pull complete
+9aee425378d2: Pull complete
+efa9d1d5d3a2: Pull complete
+27be814a09eb: Pull complete
+da7816fa955e: Pull complete
+9232ab84b49c: Pull complete
+2ea8d3c75101: Pull complete
+708acf22a7ff: Pull complete
+Digest: sha256:60a30b5d81b2217555e2cfb9537f655b7ba97220b99c39ee2e162a7127225890
+Status: Downloaded newer image for registry.k8s.io/etcd:3.6.6-0
++----------+----------+------------+------------+---------+
+|   HASH   | REVISION | TOTAL KEYS | TOTAL SIZE | VERSION |
++----------+----------+------------+------------+---------+
+| ae9fd21a |     3730 |       1041 |      24 MB |   3.6.0 |
++----------+----------+------------+------------+---------+
+41
+11
+11
+backup taken	4	database 23208 kB
+
+=== 23:57:06 upgrade from v1.35.8 to v1.36.4
+      2 shop-control-plane	kube-system
+      1 shop-control-plane	local-path-storage
+      3 shop-worker	cert-manager
+      1 shop-worker	envoy-gateway-system
+      1 shop-worker	office
+      2 shop-worker	shop
+      2 shop-worker	shop-copy
+      2 shop-worker2	envoy-gateway-system
+      1 shop-worker2	metallb-system
+      5 shop-worker2	office
+      1 shop-worker2	shop
+      1 shop-worker2	shop-copy
+v1.35.8
+[config/images] Pulled registry.k8s.io/kube-apiserver:v1.36.4
+[config/images] Pulled registry.k8s.io/kube-controller-manager:v1.36.4
+[config/images] Pulled registry.k8s.io/kube-scheduler:v1.36.4
+[config/images] Pulled registry.k8s.io/kube-proxy:v1.36.4
+[config/images] Pulled registry.k8s.io/coredns/coredns:v1.14.2
+[config/images] Pulled registry.k8s.io/pause:3.10.2
+[config/images] Pulled registry.k8s.io/etcd:3.6.8-0
+new images fetched in advance	11	
+[preflight] Running pre-flight checks.
+[upgrade/config] Reading configuration from the "kubeadm-config" ConfigMap in namespace "kube-system"...
+[upgrade/config] Use 'kubeadm init phase upload-config kubeadm --config your-config-file' to re-upload it.
+[upgrade] Running cluster health checks
+[upgrade] Fetching available versions to upgrade to
+[upgrade/versions] Cluster version: 1.35.8
+[upgrade/versions] kubeadm version: v1.36.4
+[upgrade/versions] Target version: v1.36.4
+[upgrade/versions] Latest version in the v1.35 series: v1.36.4
+
+Components that must be upgraded manually after you have upgraded the control plane with 'kubeadm upgrade apply':
+COMPONENT   NODE                 CURRENT   TARGET
+kubelet     shop-control-plane   v1.35.8   v1.36.4
+kubelet     shop-worker          v1.35.8   v1.36.4
+kubelet     shop-worker2         v1.35.8   v1.36.4
+
+Upgrade to the latest version in the v1.35 series:
+
+COMPONENT                 NODE                 CURRENT   TARGET
+kube-apiserver            shop-control-plane   v1.35.8   v1.36.4
+kube-controller-manager   shop-control-plane   v1.35.8   v1.36.4
+kube-scheduler            shop-control-plane   v1.35.8   v1.36.4
+kube-proxy                                     1.35.8    v1.36.4
+CoreDNS                                        v1.13.1   v1.14.2
+etcd                      shop-control-plane   3.6.6-0   3.6.8-0
+
+You can now apply the upgrade by executing the following command:
+
+	kubeadm upgrade apply v1.36.4
+
+_____________________________________________________________________
+
+
+The table below shows the current state of component configs as understood by this version of kubeadm.
+Configs that have a "yes" mark in the "MANUAL UPGRADE REQUIRED" column require manual config upgrade or
+resetting to kubeadm defaults before a successful upgrade can be performed. The version to manually
+upgrade to is denoted in the "PREFERRED VERSION" column.
+
+API GROUP                 CURRENT VERSION   PREFERRED VERSION   MANUAL UPGRADE REQUIRED
+kubeproxy.config.k8s.io   v1alpha1          v1alpha1            no
+kubelet.config.k8s.io     v1beta1           v1beta1             no
+_____________________________________________________________________
+
+
+=== 23:57:27 control plane
+1798415847.010284265	part: control plane upgraded
+[upgrade] Reading configuration from the "kubeadm-config" ConfigMap in namespace "kube-system"...
+[upgrade] Use 'kubeadm init phase upload-config kubeadm --config your-config-file' to re-upload it.
+[upgrade/preflight] Running preflight checks
+[preflight] The system verification failed. Printing the output from the verification:
+[0;37mKERNEL_VERSION[0m: [0;32m7.0.0-1024-azure[0m
+[0;37mOS[0m: [0;32mLinux[0m
+[0;37mCGROUPS_CPU[0m: [0;32menabled[0m
+[0;37mCGROUPS_CPUSET[0m: [0;32menabled[0m
+[0;37mCGROUPS_DEVICES[0m: [0;32menabled[0m
+[0;37mCGROUPS_FREEZER[0m: [0;32menabled[0m
+[0;37mCGROUPS_MEMORY[0m: [0;32menabled[0m
+[0;37mCGROUPS_PIDS[0m: [0;32menabled[0m
+[0;37mCGROUPS_HUGETLB[0m: [0;32menabled[0m
+[0;37mCGROUPS_IO[0m: [0;32menabled[0m
+	[WARNING SystemVerification]: failed to parse kernel config: unable to load kernel module: "configs", output: "modprobe: FATAL: Module configs not found in directory /lib/modules/7.0.0-1024-azure\n", err: exit status 1
+[upgrade] Running cluster health checks
+[upgrade/preflight] You have chosen to upgrade the cluster version to "v1.36.4"
+[upgrade/versions] Cluster version: v1.35.8
+[upgrade/versions] kubeadm version: v1.36.4
+[upgrade/preflight] Pulling images required for setting up a Kubernetes cluster
+[upgrade/preflight] This might take a minute or two, depending on the speed of your internet connection
+[upgrade/preflight] You can also perform this action beforehand using 'kubeadm config images pull'
+[upgrade/control-plane] Upgrading your static Pod-hosted control plane to version "v1.36.4" (timeout: 5m0s)...
+[upgrade/staticpods] Writing new Static Pod manifests to "/etc/kubernetes/tmp/kubeadm-upgraded-manifests3210732896"
+[upgrade/staticpods] Preparing for "etcd" upgrade
+[upgrade/staticpods] Renewing etcd-server certificate
+[upgrade/staticpods] Renewing etcd-peer certificate
+[upgrade/staticpods] Renewing etcd-healthcheck-client certificate
+[upgrade/staticpods] Moving new manifest to "/etc/kubernetes/manifests/etcd.yaml" and backing up old manifest to "/etc/kubernetes/tmp/kubeadm-backup-manifests-2026-12-27-23-57-30/etcd.yaml"
+[upgrade/staticpods] Waiting for the kubelet to restart the component
+[upgrade/staticpods] This can take up to 5m0s
+[apiclient] Found 1 Pods for label selector component=etcd
+[upgrade/staticpods] Component "etcd" upgraded successfully!
+[upgrade/etcd] Waiting for etcd to become available
+[upgrade/staticpods] Preparing for "kube-apiserver" upgrade
+[upgrade/staticpods] Renewing apiserver certificate
+[upgrade/staticpods] Renewing apiserver-kubelet-client certificate
+[upgrade/staticpods] Renewing front-proxy-client certificate
+[upgrade/staticpods] Renewing apiserver-etcd-client certificate
+[upgrade/staticpods] Moving new manifest to "/etc/kubernetes/manifests/kube-apiserver.yaml" and backing up old manifest to "/etc/kubernetes/tmp/kubeadm-backup-manifests-2026-12-27-23-57-30/kube-apiserver.yaml"
+[upgrade/staticpods] Waiting for the kubelet to restart the component
+[upgrade/staticpods] This can take up to 5m0s
+[apiclient] Found 1 Pods for label selector component=kube-apiserver
+[upgrade/staticpods] Component "kube-apiserver" upgraded successfully!
+[upgrade/staticpods] Preparing for "kube-controller-manager" upgrade
+[upgrade/staticpods] Renewing controller-manager.conf certificate
+[upgrade/staticpods] Moving new manifest to "/etc/kubernetes/manifests/kube-controller-manager.yaml" and backing up old manifest to "/etc/kubernetes/tmp/kubeadm-backup-manifests-2026-12-27-23-57-30/kube-controller-manager.yaml"
+[upgrade/staticpods] Waiting for the kubelet to restart the component
+[upgrade/staticpods] This can take up to 5m0s
+[apiclient] Found 1 Pods for label selector component=kube-controller-manager
+[upgrade/staticpods] Component "kube-controller-manager" upgraded successfully!
+[upgrade/staticpods] Preparing for "kube-scheduler" upgrade
+[upgrade/staticpods] Renewing scheduler.conf certificate
+[upgrade/staticpods] Moving new manifest to "/etc/kubernetes/manifests/kube-scheduler.yaml" and backing up old manifest to "/etc/kubernetes/tmp/kubeadm-backup-manifests-2026-12-27-23-57-30/kube-scheduler.yaml"
+[upgrade/staticpods] Waiting for the kubelet to restart the component
+[upgrade/staticpods] This can take up to 5m0s
+[apiclient] Found 1 Pods for label selector component=kube-scheduler
+[upgrade/staticpods] Component "kube-scheduler" upgraded successfully!
+[upgrade/control-plane] The control plane instance for this node was successfully upgraded!
+[upload-config] Storing the configuration used in ConfigMap "kubeadm-config" in the "kube-system" Namespace
+[kubelet] Creating a ConfigMap "kubelet-config" in namespace kube-system with the configuration for the kubelets in the cluster
+[upgrade/kubeconfig] The kubeconfig files for this node were successfully upgraded!
+W1228 00:00:21.010775    4133 postupgrade.go:105] Using temporary directory /etc/kubernetes/tmp/kubeadm-kubelet-config-2026-12-28-00-00-21 for kubelet config. To override it set the environment variable KUBEADM_UPGRADE_DRYRUN_DIR
+[upgrade] Backing up kubelet config file to /etc/kubernetes/tmp/kubeadm-kubelet-config-2026-12-28-00-00-21/config.yaml
+[patches] Applied patch of type "application/strategic-merge-patch+json" to target "kubeletconfiguration"
+[kubelet-start] Writing kubelet configuration to file "/var/lib/kubelet/config.yaml"
+[upgrade/kubelet-config] The kubelet configuration for this node was successfully upgraded!
+[upgrade/bootstrap-token] Configuring bootstrap token and cluster-info RBAC rules
+[bootstrap-token] Configured RBAC rules to allow Node Bootstrap tokens to get nodes
+[bootstrap-token] Configured RBAC rules to allow Node Bootstrap tokens to post CSRs in order for nodes to get long term certificate credentials
+[bootstrap-token] Configured RBAC rules to allow the csrapprover controller automatically approve CSRs from a Node Bootstrap Token
+[bootstrap-token] Configured RBAC rules to allow certificate rotation for all node client certificates in the cluster
+[bootstrap-token] Configured RBAC rules to allow the API server kubelet client certificate to access the kubelet API
+[addons] Applied essential addon: CoreDNS
+[addons] Applied essential addon: kube-proxy
+
+[upgrade] SUCCESS! A control plane node of your cluster was upgraded to "v1.36.4".
+
+[upgrade] Now please proceed with upgrading the rest of the nodes by following the right order.
+control plane upgraded	184	v1.36.4
+1798416030.967189162	part: machine of the control plane
+node/shop-control-plane cordoned
+Warning: ignoring DaemonSet-managed Pods: kube-system/kindnet-m29mt, kube-system/kube-proxy-g4h98, metallb-system/metallb-speaker-dsnsd
+evicting pod local-path-storage/local-path-provisioner-67b778fdf6-h2n4w
+evicting pod kube-system/coredns-7d764666f9-rxf4t
+evicting pod kube-system/coredns-7d764666f9-tl4gb
+error when evicting pods/"coredns-7d764666f9-rxf4t" -n "kube-system" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+pod/local-path-provisioner-67b778fdf6-h2n4w evicted
+pod/coredns-7d764666f9-tl4gb evicted
+evicting pod kube-system/coredns-7d764666f9-rxf4t
+pod/coredns-7d764666f9-rxf4t evicted
+node/shop-control-plane drained
+node/shop-control-plane uncordoned
+machine of the control plane upgraded	24	
+
+=== 00:01:09 shop-worker
+1798416069.766922496	part: shop-worker upgraded
+node/shop-worker cordoned
+Warning: ignoring DaemonSet-managed Pods: kube-system/kindnet-xxbpz, kube-system/kube-proxy-mrgr6, metallb-system/metallb-speaker-ztqns
+evicting pod cert-manager/cert-manager-webhook-fbbc645c-9pblh
+evicting pod shop/shop-7f89fbc576-bk2kk
+evicting pod envoy-gateway-system/envoy-edge-edge-de8ab67e-db7c467c5-pfll6
+evicting pod kube-system/coredns-589f44dc88-dq5q4
+evicting pod office/payments-7bd4f65bb8-jv95f
+evicting pod shop-copy/shop-5bc67c66b6-sc4kt
+evicting pod shop-copy/shop-5bc67c66b6-zvns9
+evicting pod shop/shop-7f89fbc576-8nbsk
+evicting pod cert-manager/cert-manager-56886996bd-dnv7g
+evicting pod cert-manager/cert-manager-cainjector-c594f4d54-g9q9k
+error when evicting pods/"shop-5bc67c66b6-sc4kt" -n "shop-copy" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"shop-7f89fbc576-8nbsk" -n "shop" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+I1228 00:01:13.095184   34318 request.go:752] "Waited before sending request" delay="1.103097769s" reason="client-side throttling, not priority and fairness" verb="GET" URL="https://127.0.0.1:42643/api/v1/namespaces/office/pods/payments-7bd4f65bb8-jv95f"
+evicting pod shop-copy/shop-5bc67c66b6-sc4kt
+error when evicting pods/"shop-5bc67c66b6-sc4kt" -n "shop-copy" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod shop/shop-7f89fbc576-8nbsk
+error when evicting pods/"shop-7f89fbc576-8nbsk" -n "shop" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+I1228 00:01:23.295448   34318 request.go:752] "Waited before sending request" delay="1.594334098s" reason="client-side throttling, not priority and fairness" verb="GET" URL="https://127.0.0.1:42643/api/v1/namespaces/cert-manager/pods/cert-manager-webhook-fbbc645c-9pblh"
+evicting pod shop-copy/shop-5bc67c66b6-sc4kt
+error when evicting pods/"shop-5bc67c66b6-sc4kt" -n "shop-copy" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod shop/shop-7f89fbc576-8nbsk
+error when evicting pods/"shop-7f89fbc576-8nbsk" -n "shop" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod shop-copy/shop-5bc67c66b6-sc4kt
+error when evicting pods/"shop-5bc67c66b6-sc4kt" -n "shop-copy" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod shop/shop-7f89fbc576-8nbsk
+error when evicting pods/"shop-7f89fbc576-8nbsk" -n "shop" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+I1228 00:01:33.495777   34318 request.go:752] "Waited before sending request" delay="1.597539579s" reason="client-side throttling, not priority and fairness" verb="GET" URL="https://127.0.0.1:42643/api/v1/namespaces/office/pods/payments-7bd4f65bb8-jv95f"
+evicting pod shop-copy/shop-5bc67c66b6-sc4kt
+error when evicting pods/"shop-5bc67c66b6-sc4kt" -n "shop-copy" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod shop/shop-7f89fbc576-8nbsk
+error when evicting pods/"shop-7f89fbc576-8nbsk" -n "shop" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+I1228 00:01:43.695580   34318 request.go:752] "Waited before sending request" delay="1.597151119s" reason="client-side throttling, not priority and fairness" verb="GET" URL="https://127.0.0.1:42643/api/v1/namespaces/cert-manager/pods/cert-manager-webhook-fbbc645c-9pblh"
+evicting pod shop-copy/shop-5bc67c66b6-sc4kt
+error when evicting pods/"shop-5bc67c66b6-sc4kt" -n "shop-copy" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod shop/shop-7f89fbc576-8nbsk
+error when evicting pods/"shop-7f89fbc576-8nbsk" -n "shop" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod shop-copy/shop-5bc67c66b6-sc4kt
+error when evicting pods/"shop-5bc67c66b6-sc4kt" -n "shop-copy" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod shop/shop-7f89fbc576-8nbsk
+error when evicting pods/"shop-7f89fbc576-8nbsk" -n "shop" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+I1228 00:01:53.895644   34318 request.go:752] "Waited before sending request" delay="1.798189435s" reason="client-side throttling, not priority and fairness" verb="GET" URL="https://127.0.0.1:42643/api/v1/namespaces/office/pods/payments-7bd4f65bb8-jv95f"
+evicting pod shop-copy/shop-5bc67c66b6-sc4kt
+error when evicting pods/"shop-5bc67c66b6-sc4kt" -n "shop-copy" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod shop/shop-7f89fbc576-8nbsk
+error when evicting pods/"shop-7f89fbc576-8nbsk" -n "shop" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+pod/cert-manager-webhook-fbbc645c-9pblh evicted
+pod/cert-manager-cainjector-c594f4d54-g9q9k evicted
+pod/cert-manager-56886996bd-dnv7g evicted
+pod/payments-7bd4f65bb8-jv95f evicted
+evicting pod shop-copy/shop-5bc67c66b6-sc4kt
+error when evicting pods/"shop-5bc67c66b6-sc4kt" -n "shop-copy" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod shop/shop-7f89fbc576-8nbsk
+error when evicting pods/"shop-7f89fbc576-8nbsk" -n "shop" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+pod/coredns-589f44dc88-dq5q4 evicted
+evicting pod shop-copy/shop-5bc67c66b6-sc4kt
+error when evicting pods/"shop-5bc67c66b6-sc4kt" -n "shop-copy" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+pod/shop-7f89fbc576-bk2kk evicted
+evicting pod shop/shop-7f89fbc576-8nbsk
+error when evicting pods/"shop-7f89fbc576-8nbsk" -n "shop" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+pod/shop-5bc67c66b6-zvns9 evicted
+evicting pod shop-copy/shop-5bc67c66b6-sc4kt
+evicting pod shop/shop-7f89fbc576-8nbsk
+pod/shop-5bc67c66b6-sc4kt evicted
+pod/shop-7f89fbc576-8nbsk evicted
+pod/envoy-edge-edge-de8ab67e-db7c467c5-pfll6 evicted
+node/shop-worker drained
+[upgrade/kubelet-config] The kubelet configuration for this node was successfully upgraded!
+[upgrade/addon] Skipping the addon/coredns phase. Not a control plane node.
+[upgrade/addon] Skipping the addon/kube-proxy phase. Not a control plane node.
+node/shop-worker uncordoned
+shop-worker upgraded	114	of which 111 s to empty it
+
+=== 00:03:19 shop-worker2
+1798416199.087253136	part: shop-worker2 upgraded
+node/shop-worker2 cordoned
+Warning: ignoring DaemonSet-managed Pods: kube-system/kindnet-czdg2, kube-system/kube-proxy-ddqnb, metallb-system/metallb-speaker-tvdnr
+evicting pod shop/shop-7f89fbc576-zzvrm
+evicting pod cert-manager/cert-manager-56886996bd-h2nzc
+evicting pod office/orders-0
+evicting pod office/notes-66fcd898d9-kfdj5
+evicting pod office/payments-7bd4f65bb8-5llwz
+evicting pod cert-manager/cert-manager-cainjector-c594f4d54-4tbs2
+evicting pod office/payments-7bd4f65bb8-t8hhz
+evicting pod cert-manager/cert-manager-webhook-fbbc645c-zx9bg
+evicting pod office/search-55dcd48548-dmcvz
+evicting pod envoy-gateway-system/envoy-edge-edge-de8ab67e-db7c467c5-lpqf4
+evicting pod shop-copy/shop-5bc67c66b6-2qqqr
+evicting pod shop-copy/shop-5bc67c66b6-8nqqd
+evicting pod envoy-gateway-system/envoy-edge-edge-de8ab67e-db7c467c5-wtgt2
+evicting pod shop-copy/shop-5bc67c66b6-khsxm
+evicting pod envoy-gateway-system/envoy-gateway-86cdd8c958-zfh7v
+evicting pod shop/shop-7f89fbc576-khbbw
+evicting pod kube-system/coredns-589f44dc88-mngqz
+evicting pod shop/shop-7f89fbc576-knwsw
+evicting pod metallb-system/metallb-controller-b45ff8995-xwr2x
+evicting pod local-path-storage/local-path-provisioner-67b778fdf6-tmj6p
+evicting pod office/help-pages-676b4d8894-2spxm
+error when evicting pods/"payments-7bd4f65bb8-t8hhz" -n "office" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"shop-5bc67c66b6-8nqqd" -n "shop-copy" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"envoy-edge-edge-de8ab67e-db7c467c5-wtgt2" -n "envoy-gateway-system" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"shop-5bc67c66b6-khsxm" -n "shop-copy" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+I1228 00:03:20.392698   39328 request.go:752] "Waited before sending request" delay="1.198982111s" reason="client-side throttling, not priority and fairness" verb="POST" URL="https://127.0.0.1:42643/api/v1/namespaces/shop/pods/shop-7f89fbc576-khbbw/eviction"
+error when evicting pods/"shop-7f89fbc576-khbbw" -n "shop" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"shop-7f89fbc576-knwsw" -n "shop" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+pod/metallb-controller-b45ff8995-xwr2x evicted
+pod/cert-manager-56886996bd-h2nzc evicted
+pod/help-pages-676b4d8894-2spxm evicted
+pod/cert-manager-cainjector-c594f4d54-4tbs2 evicted
+evicting pod office/payments-7bd4f65bb8-t8hhz
+error when evicting pods/"payments-7bd4f65bb8-t8hhz" -n "office" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+pod/envoy-gateway-86cdd8c958-zfh7v evicted
+evicting pod shop-copy/shop-5bc67c66b6-8nqqd
+error when evicting pods/"shop-5bc67c66b6-8nqqd" -n "shop-copy" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod envoy-gateway-system/envoy-edge-edge-de8ab67e-db7c467c5-wtgt2
+error when evicting pods/"envoy-edge-edge-de8ab67e-db7c467c5-wtgt2" -n "envoy-gateway-system" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod shop-copy/shop-5bc67c66b6-khsxm
+pod/orders-0 evicted
+error when evicting pods/"shop-5bc67c66b6-khsxm" -n "shop-copy" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+pod/search-55dcd48548-dmcvz evicted
+pod/payments-7bd4f65bb8-5llwz evicted
+evicting pod shop/shop-7f89fbc576-khbbw
+error when evicting pods/"shop-7f89fbc576-khbbw" -n "shop" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+pod/notes-66fcd898d9-kfdj5 evicted
+evicting pod shop/shop-7f89fbc576-knwsw
+error when evicting pods/"shop-7f89fbc576-knwsw" -n "shop" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+I1228 00:03:30.559491   39328 request.go:752] "Waited before sending request" delay="3.782914583s" reason="client-side throttling, not priority and fairness" verb="GET" URL="https://127.0.0.1:42643/api/v1/namespaces/local-path-storage/pods/local-path-provisioner-67b778fdf6-tmj6p"
+pod/local-path-provisioner-67b778fdf6-tmj6p evicted
+pod/coredns-589f44dc88-mngqz evicted
+pod/shop-7f89fbc576-zzvrm evicted
+evicting pod office/payments-7bd4f65bb8-t8hhz
+pod/envoy-edge-edge-de8ab67e-db7c467c5-lpqf4 evicted
+pod/shop-5bc67c66b6-2qqqr evicted
+evicting pod shop-copy/shop-5bc67c66b6-8nqqd
+evicting pod envoy-gateway-system/envoy-edge-edge-de8ab67e-db7c467c5-wtgt2
+error when evicting pods/"envoy-edge-edge-de8ab67e-db7c467c5-wtgt2" -n "envoy-gateway-system" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod shop-copy/shop-5bc67c66b6-khsxm
+error when evicting pods/"shop-5bc67c66b6-khsxm" -n "shop-copy" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod shop/shop-7f89fbc576-khbbw
+evicting pod shop/shop-7f89fbc576-knwsw
+error when evicting pods/"shop-7f89fbc576-knwsw" -n "shop" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+pod/payments-7bd4f65bb8-t8hhz evicted
+evicting pod envoy-gateway-system/envoy-edge-edge-de8ab67e-db7c467c5-wtgt2
+error when evicting pods/"envoy-edge-edge-de8ab67e-db7c467c5-wtgt2" -n "envoy-gateway-system" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod shop-copy/shop-5bc67c66b6-khsxm
+evicting pod shop/shop-7f89fbc576-knwsw
+evicting pod envoy-gateway-system/envoy-edge-edge-de8ab67e-db7c467c5-wtgt2
+pod/shop-5bc67c66b6-8nqqd evicted
+pod/shop-7f89fbc576-khbbw evicted
+pod/shop-5bc67c66b6-khsxm evicted
+pod/shop-7f89fbc576-knwsw evicted
+pod/cert-manager-webhook-fbbc645c-zx9bg evicted
+pod/envoy-edge-edge-de8ab67e-db7c467c5-wtgt2 evicted
+node/shop-worker2 drained
+[upgrade/kubelet-config] The kubelet configuration for this node was successfully upgraded!
+[upgrade/addon] Skipping the addon/coredns phase. Not a control plane node.
+[upgrade/addon] Skipping the addon/kube-proxy phase. Not a control plane node.
+node/shop-worker2 uncordoned
+shop-worker2 upgraded	93	of which 88 s to empty it
+whole upgrade	480	with pauses of 15 s after each machine
+NAME                 STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION             CONTAINER-RUNTIME
+shop-control-plane   Ready    control-plane   19m   v1.36.4   172.18.0.3    <none>        Debian GNU/Linux 13 (trixie)   7.0.0-1024-azure (amd64)   containerd://2.3.4
+shop-worker          Ready    <none>          19m   v1.36.4   172.18.0.4    <none>        Debian GNU/Linux 13 (trixie)   7.0.0-1024-azure (amd64)   containerd://2.3.4
+shop-worker2         Ready    <none>          19m   v1.36.4   172.18.0.2    <none>        Debian GNU/Linux 13 (trixie)   7.0.0-1024-azure (amd64)   containerd://2.3.4
+      1 shop-control-plane	kube-system
+      1 shop-control-plane	local-path-storage
+      3 shop-worker	cert-manager
+      3 shop-worker	envoy-gateway-system
+      1 shop-worker	kube-system
+      1 shop-worker	metallb-system
+      5 shop-worker	office
+      3 shop-worker	shop
+      3 shop-worker	shop-copy
+      1 shop-worker2	office
+1798416307.223726016	part: after the upgrade
+
+=== 00:05:07 after the upgrade
+61 questions about shop.test through dns: upgrade/results/after_shop.tsv
+61 questions, 61 same, 0 different
+secret "office-tls" deleted from office namespace
+certificate.cert-manager.io/office condition met
+NAME         TYPE                DATA   AGE
+office-tls   kubernetes.io/tls   3      4s
+
+=== 00:05:31 the old kind of volume on v1.36.4
+Warning: spec.template.spec.volumes[0].gitRepo: deprecated in v1.11, and disabled by default in v1.33+
+deployment.apps/help-pages-old created
+NAME                              READY   STATUS              RESTARTS   AGE
+help-pages-old-6599fb9f94-s8hm7   0/1     ContainerCreating   0          25s
+FailedMount: MountVolume.SetUp failed for volume "pages" : git-repo volume plugin has been disabled; if necessary, it may be re-enabled by enabling the feature-gate `GitRepoVolumeDriver`
+deployment.apps "help-pages-old" deleted from office namespace
+
+=== 00:05:56 is there a direct way back?
+        hostPath:
+          path: /run/xtables.lock
+          type: FileOrCreate
+      - name: lib-modules
+        hostPath:
+          path: /lib/modules
+      tolerations:
+      - operator: Exists
+      nodeSelector:
+        kubernetes.io/os: linux
+[dryrun] Would remove unwanted kubelet flags [pod-infra-container-image] from kubeadm-flags.env
+[upgrade/successful] Finished dryrunning successfully!
+
+=== 00:05:57 something new after the backup, to see what gets lost
+configmap/written-after-the-backup created
+deployment.apps/payments scaled
+Waiting for deployment "payments" rollout to finish: 2 of 3 updated replicas are available...
+deployment "payments" successfully rolled out
+
+=== 00:05:59 shop-worker back
+1798416359.458781159	part: shop-worker back
+node/shop-worker cordoned
+Warning: ignoring DaemonSet-managed Pods: kube-system/kindnet-xxbpz, kube-system/kube-proxy-mrgr6, metallb-system/metallb-speaker-ztqns
+evicting pod shop/shop-7f89fbc576-khlht
+evicting pod office/help-pages-676b4d8894-blfwh
+evicting pod cert-manager/cert-manager-56886996bd-w9nbd
+evicting pod cert-manager/cert-manager-cainjector-c594f4d54-52ch5
+evicting pod cert-manager/cert-manager-webhook-fbbc645c-7tktm
+evicting pod envoy-gateway-system/envoy-edge-edge-de8ab67e-db7c467c5-7h9s6
+evicting pod envoy-gateway-system/envoy-edge-edge-de8ab67e-db7c467c5-lrhj4
+evicting pod envoy-gateway-system/envoy-gateway-86cdd8c958-c8hdk
+evicting pod kube-system/coredns-589f44dc88-5hvsh
+evicting pod metallb-system/metallb-controller-b45ff8995-c8c29
+evicting pod shop-copy/shop-5bc67c66b6-9fsfh
+evicting pod office/notes-66fcd898d9-w7mhs
+evicting pod office/payments-7bd4f65bb8-nz75n
+evicting pod office/payments-7bd4f65bb8-z6fvt
+evicting pod office/search-55dcd48548-ln5m5
+evicting pod shop-copy/shop-5bc67c66b6-jdlf2
+evicting pod shop-copy/shop-5bc67c66b6-gmxhj
+evicting pod shop/shop-7f89fbc576-2d4sp
+evicting pod shop/shop-7f89fbc576-74tmj
+pod/metallb-controller-b45ff8995-c8c29 evicted
+error when evicting pods/"envoy-edge-edge-de8ab67e-db7c467c5-7h9s6" -n "envoy-gateway-system" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"payments-7bd4f65bb8-z6fvt" -n "office" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+I1228 00:06:00.755232   47890 request.go:752] "Waited before sending request" delay="1.188886033s" reason="client-side throttling, not priority and fairness" verb="POST" URL="https://127.0.0.1:42643/api/v1/namespaces/shop-copy/pods/shop-5bc67c66b6-jdlf2/eviction"
+error when evicting pods/"shop-5bc67c66b6-jdlf2" -n "shop-copy" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"shop-5bc67c66b6-gmxhj" -n "shop-copy" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"shop-7f89fbc576-2d4sp" -n "shop" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"shop-7f89fbc576-74tmj" -n "shop" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+pod/cert-manager-56886996bd-w9nbd evicted
+pod/envoy-gateway-86cdd8c958-c8hdk evicted
+pod/notes-66fcd898d9-w7mhs evicted
+pod/cert-manager-cainjector-c594f4d54-52ch5 evicted
+pod/cert-manager-webhook-fbbc645c-7tktm evicted
+pod/help-pages-676b4d8894-blfwh evicted
+pod/payments-7bd4f65bb8-nz75n evicted
+pod/search-55dcd48548-ln5m5 evicted
+evicting pod envoy-gateway-system/envoy-edge-edge-de8ab67e-db7c467c5-7h9s6
+error when evicting pods/"envoy-edge-edge-de8ab67e-db7c467c5-7h9s6" -n "envoy-gateway-system" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod office/payments-7bd4f65bb8-z6fvt
+error when evicting pods/"payments-7bd4f65bb8-z6fvt" -n "office" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+pod/coredns-589f44dc88-5hvsh evicted
+evicting pod shop-copy/shop-5bc67c66b6-jdlf2
+error when evicting pods/"shop-5bc67c66b6-jdlf2" -n "shop-copy" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod shop-copy/shop-5bc67c66b6-gmxhj
+error when evicting pods/"shop-5bc67c66b6-gmxhj" -n "shop-copy" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod shop/shop-7f89fbc576-2d4sp
+error when evicting pods/"shop-7f89fbc576-2d4sp" -n "shop" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod shop/shop-7f89fbc576-74tmj
+error when evicting pods/"shop-7f89fbc576-74tmj" -n "shop" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+pod/shop-7f89fbc576-khlht evicted
+evicting pod envoy-gateway-system/envoy-edge-edge-de8ab67e-db7c467c5-7h9s6
+error when evicting pods/"envoy-edge-edge-de8ab67e-db7c467c5-7h9s6" -n "envoy-gateway-system" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod office/payments-7bd4f65bb8-z6fvt
+pod/shop-5bc67c66b6-9fsfh evicted
+evicting pod shop-copy/shop-5bc67c66b6-jdlf2
+pod/envoy-edge-edge-de8ab67e-db7c467c5-lrhj4 evicted
+evicting pod shop-copy/shop-5bc67c66b6-gmxhj
+error when evicting pods/"shop-5bc67c66b6-gmxhj" -n "shop-copy" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod shop/shop-7f89fbc576-2d4sp
+evicting pod shop/shop-7f89fbc576-74tmj
+error when evicting pods/"shop-7f89fbc576-74tmj" -n "shop" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+pod/payments-7bd4f65bb8-z6fvt evicted
+evicting pod envoy-gateway-system/envoy-edge-edge-de8ab67e-db7c467c5-7h9s6
+error when evicting pods/"envoy-edge-edge-de8ab67e-db7c467c5-7h9s6" -n "envoy-gateway-system" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod shop-copy/shop-5bc67c66b6-gmxhj
+evicting pod shop/shop-7f89fbc576-74tmj
+evicting pod envoy-gateway-system/envoy-edge-edge-de8ab67e-db7c467c5-7h9s6
+pod/shop-7f89fbc576-2d4sp evicted
+pod/shop-5bc67c66b6-jdlf2 evicted
+pod/shop-5bc67c66b6-gmxhj evicted
+pod/shop-7f89fbc576-74tmj evicted
+pod/envoy-edge-edge-de8ab67e-db7c467c5-7h9s6 evicted
+node/shop-worker drained
+node/shop-worker uncordoned
+shop-worker back	90	
+
+=== 00:07:44 shop-worker2 back
+1798416464.235569625	part: shop-worker2 back
+node/shop-worker2 cordoned
+Warning: ignoring DaemonSet-managed Pods: kube-system/kindnet-czdg2, kube-system/kube-proxy-ddqnb, metallb-system/metallb-speaker-tvdnr
+evicting pod cert-manager/cert-manager-webhook-fbbc645c-mfdm6
+evicting pod shop/shop-7f89fbc576-x9vq7
+evicting pod cert-manager/cert-manager-56886996bd-w4hvb
+evicting pod cert-manager/cert-manager-cainjector-c594f4d54-4ztmh
+evicting pod office/payments-7bd4f65bb8-gpwhl
+evicting pod envoy-gateway-system/envoy-edge-edge-de8ab67e-db7c467c5-72qxl
+evicting pod envoy-gateway-system/envoy-edge-edge-de8ab67e-db7c467c5-blwnk
+evicting pod office/payments-7bd4f65bb8-nfq8r
+evicting pod office/payments-7bd4f65bb8-pstrx
+evicting pod office/search-55dcd48548-bnf6c
+evicting pod shop-copy/shop-5bc67c66b6-2jxh2
+evicting pod envoy-gateway-system/envoy-gateway-86cdd8c958-5zfwd
+evicting pod shop-copy/shop-5bc67c66b6-t24mq
+evicting pod kube-system/coredns-589f44dc88-skgpk
+evicting pod shop-copy/shop-5bc67c66b6-vdbkz
+evicting pod metallb-system/metallb-controller-b45ff8995-mdnjg
+evicting pod shop/shop-7f89fbc576-h6dgb
+evicting pod office/help-pages-676b4d8894-9t9pl
+evicting pod shop/shop-7f89fbc576-mrh72
+evicting pod office/orders-0
+evicting pod office/notes-66fcd898d9-8lzr2
+error when evicting pods/"shop-5bc67c66b6-vdbkz" -n "shop-copy" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"shop-5bc67c66b6-t24mq" -n "shop-copy" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"envoy-edge-edge-de8ab67e-db7c467c5-blwnk" -n "envoy-gateway-system" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"payments-7bd4f65bb8-nfq8r" -n "office" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"payments-7bd4f65bb8-pstrx" -n "office" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+pod/metallb-controller-b45ff8995-mdnjg evicted
+error when evicting pods/"shop-7f89fbc576-h6dgb" -n "shop" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+I1228 00:07:45.327107   54763 request.go:752] "Waited before sending request" delay="1.000585344s" reason="client-side throttling, not priority and fairness" verb="POST" URL="https://127.0.0.1:42643/api/v1/namespaces/office/pods/help-pages-676b4d8894-9t9pl/eviction"
+error when evicting pods/"shop-7f89fbc576-mrh72" -n "shop" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+pod/envoy-gateway-86cdd8c958-5zfwd evicted
+pod/cert-manager-webhook-fbbc645c-mfdm6 evicted
+pod/search-55dcd48548-bnf6c evicted
+pod/cert-manager-56886996bd-w4hvb evicted
+pod/orders-0 evicted
+pod/help-pages-676b4d8894-9t9pl evicted
+pod/cert-manager-cainjector-c594f4d54-4ztmh evicted
+pod/notes-66fcd898d9-8lzr2 evicted
+pod/payments-7bd4f65bb8-gpwhl evicted
+evicting pod shop-copy/shop-5bc67c66b6-vdbkz
+error when evicting pods/"shop-5bc67c66b6-vdbkz" -n "shop-copy" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod shop-copy/shop-5bc67c66b6-t24mq
+error when evicting pods/"shop-5bc67c66b6-t24mq" -n "shop-copy" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod envoy-gateway-system/envoy-edge-edge-de8ab67e-db7c467c5-blwnk
+error when evicting pods/"envoy-edge-edge-de8ab67e-db7c467c5-blwnk" -n "envoy-gateway-system" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod office/payments-7bd4f65bb8-nfq8r
+error when evicting pods/"payments-7bd4f65bb8-nfq8r" -n "office" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod office/payments-7bd4f65bb8-pstrx
+error when evicting pods/"payments-7bd4f65bb8-pstrx" -n "office" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod shop/shop-7f89fbc576-h6dgb
+error when evicting pods/"shop-7f89fbc576-h6dgb" -n "shop" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod shop/shop-7f89fbc576-mrh72
+error when evicting pods/"shop-7f89fbc576-mrh72" -n "shop" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+pod/coredns-589f44dc88-skgpk evicted
+pod/shop-5bc67c66b6-2jxh2 evicted
+pod/envoy-edge-edge-de8ab67e-db7c467c5-72qxl evicted
+pod/shop-7f89fbc576-x9vq7 evicted
+evicting pod shop-copy/shop-5bc67c66b6-vdbkz
+evicting pod shop-copy/shop-5bc67c66b6-t24mq
+error when evicting pods/"shop-5bc67c66b6-t24mq" -n "shop-copy" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod envoy-gateway-system/envoy-edge-edge-de8ab67e-db7c467c5-blwnk
+error when evicting pods/"envoy-edge-edge-de8ab67e-db7c467c5-blwnk" -n "envoy-gateway-system" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod office/payments-7bd4f65bb8-nfq8r
+evicting pod office/payments-7bd4f65bb8-pstrx
+error when evicting pods/"payments-7bd4f65bb8-pstrx" -n "office" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod shop/shop-7f89fbc576-h6dgb
+evicting pod shop/shop-7f89fbc576-mrh72
+error when evicting pods/"shop-7f89fbc576-mrh72" -n "shop" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+pod/payments-7bd4f65bb8-nfq8r evicted
+evicting pod shop-copy/shop-5bc67c66b6-t24mq
+evicting pod envoy-gateway-system/envoy-edge-edge-de8ab67e-db7c467c5-blwnk
+error when evicting pods/"envoy-edge-edge-de8ab67e-db7c467c5-blwnk" -n "envoy-gateway-system" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod office/payments-7bd4f65bb8-pstrx
+evicting pod shop/shop-7f89fbc576-mrh72
+pod/payments-7bd4f65bb8-pstrx evicted
+evicting pod envoy-gateway-system/envoy-edge-edge-de8ab67e-db7c467c5-blwnk
+pod/shop-5bc67c66b6-vdbkz evicted
+pod/shop-7f89fbc576-h6dgb evicted
+pod/shop-5bc67c66b6-t24mq evicted
+pod/shop-7f89fbc576-mrh72 evicted
+pod/envoy-edge-edge-de8ab67e-db7c467c5-blwnk evicted
+node/shop-worker2 drained
+node/shop-worker2 uncordoned
+shop-worker2 back	92	
+
+=== 00:09:30 control plane from the backup
+https://172.18.0.3:2380
+2026-12-28T00:09:31Z	info	snapshot/v3_snapshot.go:305	restoring snapshot	{"path": "/b/etcd.db", "wal-dir": "/new/etcd/member/wal", "data-dir": "/new/etcd", "snap-dir": "/new/etcd/member/snap", "initial-memory-map-size": 10737418240}
+2026-12-28T00:09:31Z	info	bbolt	backend/backend.go:203	Opening db file (/new/etcd/member/snap/db) with mode -rw------- and with options: {Timeout: 0s, NoGrowSync: false, NoFreelistSync: true, PreLoadFreelist: false, FreelistType: , ReadOnly: false, MmapFlags: 8000, InitialMmapSize: 10737418240, PageSize: 0, NoSync: false, OpenFile: 0x0, Mlock: false, Logger: 0xc000306008}
+2026-12-28T00:09:31Z	info	bbolt	bbolt@v1.4.3/db.go:321	Opening bbolt db (/new/etcd/member/snap/db) successfully
+2026-12-28T00:09:31Z	info	schema/membership.go:138	Trimming membership information from the backend...
+2026-12-28T00:09:31Z	info	bbolt	backend/backend.go:203	Opening db file (/new/etcd/member/snap/db) with mode -rw------- and with options: {Timeout: 0s, NoGrowSync: false, NoFreelistSync: true, PreLoadFreelist: false, FreelistType: , ReadOnly: false, MmapFlags: 8000, InitialMmapSize: 10737418240, PageSize: 0, NoSync: false, OpenFile: 0x0, Mlock: false, Logger: 0xc0003060b0}
+2026-12-28T00:09:31Z	info	bbolt	bbolt@v1.4.3/db.go:321	Opening bbolt db (/new/etcd/member/snap/db) successfully
+2026-12-28T00:09:31Z	info	snapshot/v3_snapshot.go:396	bumping latest revision	{"latest-revision": 3730, "bump-amount": 1000000000, "new-latest-revision": 1000003730}
+2026-12-28T00:09:31Z	info	snapshot/v3_snapshot.go:413	marking revision compacted	{"revision": 1000003730}
+2026-12-28T00:09:31Z	info	bbolt	backend/backend.go:203	Opening db file (/new/etcd/member/snap/db) with mode -rw------- and with options: {Timeout: 0s, NoGrowSync: false, NoFreelistSync: true, PreLoadFreelist: false, FreelistType: , ReadOnly: false, MmapFlags: 8000, InitialMmapSize: 10737418240, PageSize: 0, NoSync: false, OpenFile: 0x0, Mlock: false, Logger: 0xc000306128}
+2026-12-28T00:09:31Z	info	bbolt	bbolt@v1.4.3/db.go:321	Opening bbolt db (/new/etcd/member/snap/db) successfully
+2026-12-28T00:09:31Z	info	membership/cluster.go:424	added member	{"cluster-id": "d4a51ce2d5480c89", "local-member-id": "0", "added-peer-id": "23da9c3f2594532a", "added-peer-peer-urls": ["https://172.18.0.3:2380"], "added-peer-is-learner": false}
+2026-12-28T00:09:31Z	info	bbolt	backend/backend.go:203	Opening db file (/new/etcd/member/snap/db) with mode -rw------- and with options: {Timeout: 0s, NoGrowSync: false, NoFreelistSync: true, PreLoadFreelist: false, FreelistType: , ReadOnly: false, MmapFlags: 8000, InitialMmapSize: 10737418240, PageSize: 0, NoSync: false, OpenFile: 0x0, Mlock: false, Logger: 0xc00005e348}
+2026-12-28T00:09:31Z	info	bbolt	bbolt@v1.4.3/db.go:321	Opening bbolt db (/new/etcd/member/snap/db) successfully
+2026-12-28T00:09:31Z	info	snapshot/v3_snapshot.go:333	restored snapshot	{"path": "/b/etcd.db", "wal-dir": "/new/etcd/member/wal", "data-dir": "/new/etcd", "snap-dir": "/new/etcd/member/snap", "initial-memory-map-size": 10737418240}
+database unpacked beside the running one	1	
+1798416571.598054466	part: control plane from the backup
+Stopped sandbox e749499a6236d1aded2b2ce995b5027b74f9e346b05cd934384fbf62dd2824a0
+Removed sandbox e749499a6236d1aded2b2ce995b5027b74f9e346b05cd934384fbf62dd2824a0
+Stopped sandbox f09b58a2492bde9653b89b215d080eaf0062912616eacac3b4511e4af8d64ba8
+Removed sandbox f09b58a2492bde9653b89b215d080eaf0062912616eacac3b4511e4af8d64ba8
+Stopped sandbox 835c6053937c2832b88622e3953812f3493166c3b50e8dfed50d4a416a70525c
+Removed sandbox 835c6053937c2832b88622e3953812f3493166c3b50e8dfed50d4a416a70525c
+Stopped sandbox 8233c4b5d48e024c6ec07ddc6c4c5465ae8716887ed514f5546740ea36f1c5ef
+Removed sandbox 8233c4b5d48e024c6ec07ddc6c4c5465ae8716887ed514f5546740ea36f1c5ef
+control plane answers again	24	v1.35.8
+every program complete again	57	
+1798416628.212626637	part: after the way back
+whole way back	269	
+Error from server (NotFound): configmaps "written-after-the-backup" not found
+copies of payments: 2, 3 before the way back
+NAME                 STATUS   ROLES           AGE   VERSION
+shop-control-plane   Ready    control-plane   25m   v1.35.8
+shop-worker          Ready    <none>          25m   v1.35.8
+shop-worker2         Ready    <none>          25m   v1.35.8
+61 questions about shop.test through dns: upgrade/results/back_shop.tsv
+61 questions, 61 same, 0 different
+
+=== 00:11:45 result
+==> upgrade/results/summary_control_plane.tsv <==
+part	requests	not answered	breaks, seconds each
+before	240	0	-
+backup	94	0	-
+control plane upgraded	521	251	72.9, 43.6
+machine of the control plane	147	13	4.9
+shop-worker upgraded	517	0	-
+shop-worker2 upgraded	430	0	-
+after the upgrade	209	0	-
+shop-worker back	419	0	-
+shop-worker2 back	429	0	-
+control plane from the backup	219	41	12.0
+after the way back	262	0	-
+
+==> upgrade/results/summary_orders.tsv <==
+part	requests	not answered	breaks, seconds each
+before	120	0	-
+backup	49	0	-
+control plane upgraded	368	0	-
+machine of the control plane	77	0	-
+shop-worker upgraded	259	0	-
+shop-worker2 upgraded	91	60	91.9
+after the upgrade	105	0	-
+shop-worker back	209	0	-
+shop-worker2 back	93	56	88.4
+control plane from the backup	73	13	26.0
+after the way back	131	0	-
+
+==> upgrade/results/summary_shop.tsv <==
+part	seconds	requests	failed	through old	through new	slowest 1 in 100, ms	slowest, ms	customers with a changed cart
+before	60	1200	0	0	1200	52	95	0
+backup	24	488	0	0	488	197	247	0
+control plane upgraded	184	3680	0	0	3680	64	328	0
+machine of the control plane	39	776	0	0	776	72	155	0
+shop-worker upgraded	129	2586	4	0	2586	72	210	26
+shop-worker2 upgraded	108	2160	30	0	2160	96	10011	30
+after the upgrade	52	1045	0	0	1045	56	97	0
+shop-worker back	105	2083	5	0	2083	92	10042	30
+shop-worker2 back	107	2134	34	0	2134	107	10025	30
+control plane from the backup	56	923	327	0	923	10049	10076	30
+after the way back	66	1311	5	0	1311	57	10014	0
+all	931	18386	405	0	18386	10016	10076	30
+
+failed requests
+1798416122.06	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416122.16	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416122.25	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416122.36	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416221.73	cart	new	0	0.211	ConnectionResetError [Errno 104] Connection reset by peer
+1798416222.04	cart	new	0	0.001	ConnectionResetError [Errno 104] Connection reset by peer
+1798416221.84	cart	new	0	0.205	ConnectionResetError [Errno 104] Connection reset by peer
+1798416221.64	cart	new	0	0.419	ConnectionResetError [Errno 104] Connection reset by peer
+1798416222.14	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416222.25	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416222.35	cart	new	0	0.001	ConnectionResetError [Errno 104] Connection reset by peer
+1798416222.46	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416222.55	cart	new	0	0.001	ConnectionResetError [Errno 104] Connection reset by peer
+1798416222.66	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416222.75	cart	new	0	0.002	ConnectionResetError [Errno 104] Connection reset by peer
+1798416222.86	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416222.95	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416223.05	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416223.15	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416223.26	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416223.35	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416223.46	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416223.55	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416223.66	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+1798416223.76	cart	new	0	0.000	ConnectionResetError [Errno 104] Connection reset by peer
+
+==> upgrade/results/orders_result.tsv <==
+orders confirmed	1446
+orders confirmed but not on the disk	0
+orders on the disk twice	0
+NAMESPACE              NAME                                         READY   STATUS    RESTARTS       AGE   IP            NODE                 NOMINATED NODE   READINESS GATES
+cert-manager           cert-manager-56886996bd-dnv7g                1/1     Running   0              18m   10.244.2.56   shop-worker          <none>           <none>
+cert-manager           cert-manager-cainjector-c594f4d54-g9q9k      1/1     Running   0              18m   10.244.2.63   shop-worker          <none>           <none>
+cert-manager           cert-manager-webhook-fbbc645c-9pblh          1/1     Running   0              18m   10.244.2.61   shop-worker          <none>           <none>
+envoy-gateway-system   envoy-edge-edge-de8ab67e-db7c467c5-lpqf4     2/2     Running   1              24m   10.244.1.57   shop-worker2         <none>           <none>
+envoy-gateway-system   envoy-edge-edge-de8ab67e-db7c467c5-pfll6     2/2     Running   0              24m   10.244.2.55   shop-worker          <none>           <none>
+envoy-gateway-system   envoy-gateway-86cdd8c958-zfh7v               1/1     Running   0              24m   10.244.1.56   shop-worker2         <none>           <none>
+kube-system            coredns-7d764666f9-rxf4t                     1/1     Running   0              26m   10.244.0.8    shop-control-plane   <none>           <none>
+kube-system            coredns-7d764666f9-tl4gb                     1/1     Running   0              26m   10.244.0.9    shop-control-plane   <none>           <none>
+kube-system            etcd-shop-control-plane                      1/1     Running   0              26m   172.18.0.3    shop-control-plane   <none>           <none>
+kube-system            kindnet-czdg2                                1/1     Running   0              26m   172.18.0.2    shop-worker2         <none>           <none>
+kube-system            kindnet-m29mt                                1/1     Running   0              26m   172.18.0.3    shop-control-plane   <none>           <none>
+kube-system            kindnet-xxbpz                                1/1     Running   0              26m   172.18.0.4    shop-worker          <none>           <none>
+kube-system            kube-apiserver-shop-control-plane            1/1     Running   0              17m   172.18.0.3    shop-control-plane   <none>           <none>
+kube-system            kube-controller-manager-shop-control-plane   1/1     Running   0              16m   172.18.0.3    shop-control-plane   <none>           <none>
+kube-system            kube-proxy-7qz74                             1/1     Running   1 (109s ago)   18m   172.18.0.2    shop-worker2         <none>           <none>
+kube-system            kube-proxy-g4h98                             1/1     Running   0              18m   172.18.0.3    shop-control-plane   <none>           <none>
+kube-system            kube-proxy-gw69x                             1/1     Running   0              18m   172.18.0.4    shop-worker          <none>           <none>
+kube-system            kube-scheduler-shop-control-plane            1/1     Running   0              17m   172.18.0.3    shop-control-plane   <none>           <none>
+local-path-storage     local-path-provisioner-67b778fdf6-h2n4w      1/1     Running   0              26m   10.244.0.7    shop-control-plane   <none>           <none>
+metallb-system         metallb-controller-b45ff8995-xwr2x           1/1     Running   1              26m   10.244.1.61   shop-worker2         <none>           <none>
+metallb-system         metallb-speaker-dsnsd                        1/1     Running   0              26m   172.18.0.3    shop-control-plane   <none>           <none>
+metallb-system         metallb-speaker-tvdnr                        1/1     Running   0              26m   172.18.0.2    shop-worker2         <none>           <none>
+metallb-system         metallb-speaker-ztqns                        1/1     Running   0              26m   172.18.0.4    shop-worker          <none>           <none>
+office                 help-pages-676b4d8894-2spxm                  1/1     Running   0              18m   10.244.1.62   shop-worker2         <none>           <none>
+office                 notes-66fcd898d9-kfdj5                       1/1     Running   1 (109s ago)   18m   10.244.1.65   shop-worker2         <none>           <none>
+office                 orders-0                                     1/1     Running   1 (109s ago)   19m   10.244.1.58   shop-worker2         <none>           <none>
+office                 payments-7bd4f65bb8-jv95f                    1/1     Running   0              18m   10.244.2.57   shop-worker          <none>           <none>
+office                 payments-7bd4f65bb8-t8hhz                    1/1     Running   1              19m   10.244.1.59   shop-worker2         <none>           <none>
+office                 search-55dcd48548-dmcvz                      1/1     Running   1 (109s ago)   18m   10.244.1.60   shop-worker2         <none>           <none>
+shop-copy              shop-5bc67c66b6-khsxm                        1/1     Running   1 (109s ago)   25m   10.244.1.63   shop-worker2         <none>           <none>
+shop-copy              shop-5bc67c66b6-sc4kt                        1/1     Running   0              25m   10.244.2.62   shop-worker          <none>           <none>
+shop-copy              shop-5bc67c66b6-zvns9                        1/1     Running   0              25m   10.244.2.60   shop-worker          <none>           <none>
+shop                   shop-7f89fbc576-8nbsk                        1/1     Running   0              25m   10.244.2.58   shop-worker          <none>           <none>
+shop                   shop-7f89fbc576-bk2kk                        1/1     Running   0              25m   10.244.2.59   shop-worker          <none>           <none>
+shop                   shop-7f89fbc576-knwsw                        1/1     Running   1 (109s ago)   25m   10.244.1.64   shop-worker2         <none>           <none>
+NAMESPACE              LAST SEEN   TYPE      REASON             OBJECT                                         MESSAGE
+local-path-storage     26m         Warning   FailedScheduling   pod/local-path-provisioner-67b778fdf6-h2n4w    0/1 nodes are available: 1 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.
+kube-system            26m         Warning   FailedScheduling   pod/coredns-7d764666f9-rxf4t                   0/1 nodes are available: 1 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.
+kube-system            26m         Warning   FailedScheduling   pod/coredns-7d764666f9-tl4gb                   0/1 nodes are available: 1 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.
+metallb-system         26m         Warning   FailedScheduling   pod/metallb-controller-b45ff8995-xwr2x         0/3 nodes are available: 3 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/3 nodes are available: 3 Preemption is not helpful for scheduling.
+metallb-system         26m         Warning   FailedMount        pod/metallb-speaker-ztqns                      MountVolume.SetUp failed for volume "memberlist" : secret "metallb-memberlist" not found
+metallb-system         26m         Warning   FailedMount        pod/metallb-speaker-tvdnr                      MountVolume.SetUp failed for volume "memberlist" : secret "metallb-memberlist" not found
+metallb-system         26m         Warning   FailedMount        pod/metallb-speaker-dsnsd                      MountVolume.SetUp failed for volume "memberlist" : secret "metallb-memberlist" not found
+shop                   25m         Warning   FailedMount        pod/shop-7f89fbc576-knwsw                      MountVolume.SetUp failed for volume "code" : failed to sync configmap cache: timed out waiting for the condition
+shop                   25m         Warning   Unhealthy          pod/shop-7f89fbc576-8nbsk                      Readiness probe failed: Get "http://10.244.2.2:8000/health": dial tcp 10.244.2.2:8000: connect: connection refused
+shop-copy              25m         Warning   Unhealthy          pod/shop-5bc67c66b6-zvns9                      Readiness probe failed: Get "http://10.244.2.4:8000/health": dial tcp 10.244.2.4:8000: connect: connection refused
+shop                   25m         Warning   Unhealthy          pod/shop-7f89fbc576-bk2kk                      Readiness probe failed: Get "http://10.244.2.3:8000/health": dial tcp 10.244.2.3:8000: connect: connection refused
+shop                   25m         Warning   Unhealthy          pod/shop-7f89fbc576-knwsw                      Readiness probe failed: Get "http://10.244.1.4:8000/health": dial tcp 10.244.1.4:8000: connect: connection refused
+shop-copy              25m         Warning   Unhealthy          pod/shop-5bc67c66b6-sc4kt                      Readiness probe failed: Get "http://10.244.2.5:8000/health": dial tcp 10.244.2.5:8000: connect: connection refused
+shop-copy              25m         Warning   Unhealthy          pod/shop-5bc67c66b6-khsxm                      Readiness probe failed: Get "http://10.244.1.3:8000/health": dial tcp 10.244.1.3:8000: connect: connection refused
+office                 19m         Warning   Unhealthy          pod/help-pages-797867cb69-g2bw5                Readiness probe failed: Get "http://10.244.1.15:8000/README.md": dial tcp 10.244.1.15:8000: connect: connection refused
+office                 19m         Warning   BadConfig          certificaterequest/office-1                    Certificate will be issued with an empty Issuer DN, which contravenes RFC 5280 and could break some strict clients
+office                 18m         Warning   Unhealthy          pod/payments-7bd4f65bb8-jv95f                  Readiness probe failed: Get "http://10.244.2.11:8000/": dial tcp 10.244.2.11:8000: connect: connection refused
+office                 18m         Warning   Unhealthy          pod/help-pages-676b4d8894-2spxm                Readiness probe failed: Get "http://10.244.1.19:8000/README.md": dial tcp 10.244.1.19:8000: connect: connection refused
+kube-system            18m         Warning   Unhealthy          pod/kube-scheduler-shop-control-plane          Readiness probe failed: Get "https://127.0.0.1:10259/readyz": dial tcp 127.0.0.1:10259: connect: connection refused
+cert-manager           17m         Warning   BackOff            pod/cert-manager-cainjector-c594f4d54-g9q9k    Back-off restarting failed container cert-manager-cainjector in pod cert-manager-cainjector-c594f4d54-g9q9k_cert-manager(2f405308-9eba-42ed-9701-a9d87bd1cefd)
+kube-system            17m         Warning   Unhealthy          pod/kube-scheduler-shop-control-plane          Readiness probe failed: HTTP probe failed with statuscode: 500
+envoy-gateway-system   17m         Warning   Unhealthy          pod/envoy-gateway-86cdd8c958-zfh7v             Liveness probe failed: Get "http://10.244.1.7:8081/healthz": dial tcp 10.244.1.7:8081: connect: connection refused
+envoy-gateway-system   17m         Warning   Unhealthy          pod/envoy-gateway-86cdd8c958-zfh7v             Readiness probe failed: Get "http://10.244.1.7:8081/readyz": dial tcp 10.244.1.7:8081: connect: connection refused
+shop                   116s        Warning   Unhealthy          pod/shop-7f89fbc576-8nbsk                      Readiness probe failed: Get "http://10.244.2.58:8000/health": dial tcp 10.244.2.58:8000: connect: connection refused
+shop-copy              116s        Warning   Unhealthy          pod/shop-5bc67c66b6-sc4kt                      Readiness probe failed: Get "http://10.244.2.62:8000/health": dial tcp 10.244.2.62:8000: connect: connection refused
+shop-copy              116s        Warning   Unhealthy          pod/shop-5bc67c66b6-zvns9                      Readiness probe failed: Get "http://10.244.2.60:8000/health": dial tcp 10.244.2.60:8000: connect: connection refused
+office                 116s        Warning   Unhealthy          pod/payments-7bd4f65bb8-jv95f                  Readiness probe failed: Get "http://10.244.2.57:8000/": dial tcp 10.244.2.57:8000: connect: connection refused
+shop                   116s        Warning   Unhealthy          pod/shop-7f89fbc576-bk2kk                      Readiness probe failed: Get "http://10.244.2.59:8000/health": dial tcp 10.244.2.59:8000: connect: connection refused
+office                 114s        Warning   Unhealthy          pod/orders-0                                   Readiness probe failed: dial tcp 10.244.1.55:8000: connect: connection refused
+envoy-gateway-system   114s        Warning   Unhealthy          pod/envoy-edge-edge-de8ab67e-db7c467c5-pfll6   Startup probe failed: Get "http://10.244.2.55:19003/ready": dial tcp 10.244.2.55:19003: connect: connection refused
+envoy-gateway-system   99s         Warning   Unhealthy          pod/envoy-edge-edge-de8ab67e-db7c467c5-pfll6   Liveness probe failed: Get "http://10.244.2.55:19003/ready": dial tcp 10.244.2.55:19003: connect: connection refused
+shop-copy              90s         Warning   Unhealthy          pod/shop-5bc67c66b6-khsxm                      Readiness probe failed: Get "http://10.244.1.63:8000/health": dial tcp 10.244.1.63:8000: connect: connection refused
+envoy-gateway-system   90s         Warning   Unhealthy          pod/envoy-edge-edge-de8ab67e-db7c467c5-pfll6   Readiness probe failed: Get "http://10.244.2.55:19003/ready": dial tcp 10.244.2.55:19003: connect: connection refused
+shop                   90s         Warning   Unhealthy          pod/shop-7f89fbc576-knwsw                      Readiness probe failed: Get "http://10.244.1.64:8000/health": dial tcp 10.244.1.64:8000: connect: connection refused
+office                 89s         Warning   Unhealthy          pod/orders-0                                   Readiness probe failed: dial tcp 10.244.1.58:8000: connect: connection refused
+office                 89s         Warning   Unhealthy          pod/payments-7bd4f65bb8-t8hhz                  Readiness probe failed: Get "http://10.244.1.59:8000/": dial tcp 10.244.1.59:8000: connect: connection refused
+whole trial	1641	exit 0
+programs downloaded	10	
+test system with problems ready	51	
+check before the corrections	19	exit 1
+corrections made	162	
+check after the corrections	5	exit 0
+backup taken	4	database 23208 kB
+new images fetched in advance	11	
+control plane upgraded	184	v1.36.4
+machine of the control plane upgraded	24	
+shop-worker upgraded	114	of which 111 s to empty it
+shop-worker2 upgraded	93	of which 88 s to empty it
+whole upgrade	480	with pauses of 15 s after each machine
+shop-worker back	90	
+shop-worker2 back	92	
+database unpacked beside the running one	1	
+control plane answers again	24	v1.35.8
+every program complete again	57	
+whole way back	269	
+whole trial	1641	exit 0

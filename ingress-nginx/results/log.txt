@@ -1,0 +1,759 @@
+
+=== 22:03:55 machine: 2 processors, 7 GB
+
+=== 22:03:55 cluster on Kubernetes v1.35.8
+NAME                 STATUS     ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION     CONTAINER-RUNTIME
+shop-control-plane   Ready      control-plane   24s   v1.35.8   172.18.0.2    <none>        Debian GNU/Linux 13 (trixie)   7.0.0-1024-azure   containerd://2.3.4
+shop-worker          NotReady   <none>          9s    v1.35.8   172.18.0.4    <none>        Debian GNU/Linux 13 (trixie)   7.0.0-1024-azure   containerd://2.3.4
+shop-worker2         NotReady   <none>          9s    v1.35.8   172.18.0.3    <none>        Debian GNU/Linux 13 (trixie)   7.0.0-1024-azure   containerd://2.3.4
+cluster built	65	Kubernetes v1.35.8, 3 machines
+
+=== 22:05:00 load balancer addresses
+ipaddresspool.metallb.io/pool created
+l2advertisement.metallb.io/pool created
+
+=== 22:05:32 certificates and passwords, made for this trial only
+
+=== 22:05:39 the shop and its test copy
+namespace/shop created
+configmap/code created
+secret/shop-tls created
+secret/admin-users created
+deployment.apps/shop created
+poddisruptionbudget.policy/shop created
+service/shop created
+namespace/shop-copy created
+configmap/code created
+secret/shop-tls created
+secret/admin-users created
+deployment.apps/shop created
+poddisruptionbudget.policy/shop created
+service/shop created
+
+=== 22:05:40 Ingress NGINX
+STATUS: deployed
+ingress.networking.k8s.io/shop created
+ingress.networking.k8s.io/old-catalog created
+ingress.networking.k8s.io/api created
+ingress.networking.k8s.io/upload created
+ingress.networking.k8s.io/quick created
+ingress.networking.k8s.io/reports created
+ingress.networking.k8s.io/admin created
+ingress.networking.k8s.io/cart created
+ingress.networking.k8s.io/help created
+deployment "shop" successfully rolled out
+ingress.networking.k8s.io/shop created
+ingress.networking.k8s.io/old-catalog created
+ingress.networking.k8s.io/api created
+ingress.networking.k8s.io/upload created
+ingress.networking.k8s.io/quick created
+ingress.networking.k8s.io/reports created
+ingress.networking.k8s.io/admin created
+ingress.networking.k8s.io/cart created
+ingress.networking.k8s.io/help created
+deployment "shop" successfully rolled out
+shop, test copy and Ingress NGINX ready	38	registry.k8s.io/ingress-nginx/controller:v1.15.1
+
+=== 22:06:17 name server
+1798409177.658328887	shop.test now points to 172.18.250.10
+1798409177.716897388	shop-copy.test now points to 172.18.250.10
+shop.test 172.18.250.10 30 200
+shop.test 172.18.250.10 30 200
+shop-copy.test 172.18.250.10 30 200
+NAMESPACE            NAME                                         READY   STATUS    RESTARTS   AGE    IP           NODE                 NOMINATED NODE   READINESS GATES
+ingress-nginx        ingress-nginx-controller-7745d988cf-5nt25    1/1     Running   0          32s    10.244.1.5   shop-worker2         <none>           <none>
+ingress-nginx        ingress-nginx-controller-7745d988cf-zrc55    1/1     Running   0          32s    10.244.2.7   shop-worker          <none>           <none>
+metallb-system       metallb-controller-b45ff8995-bc4wn           1/1     Running   0          77s    10.244.1.2   shop-worker2         <none>           <none>
+metallb-system       metallb-speaker-58x42                        1/1     Running   0          77s    172.18.0.4   shop-worker          <none>           <none>
+metallb-system       metallb-speaker-mqcj5                        1/1     Running   0          77s    172.18.0.3   shop-worker2         <none>           <none>
+metallb-system       metallb-speaker-rdmx8                        1/1     Running   0          77s    172.18.0.2   shop-control-plane   <none>           <none>
+shop-copy            shop-5bc67c66b6-57jkl                        1/1     Running   0          42s    10.244.2.4   shop-worker          <none>           <none>
+shop-copy            shop-5bc67c66b6-7qp9b                        1/1     Running   0          42s    10.244.1.4   shop-worker2         <none>           <none>
+shop-copy            shop-5bc67c66b6-hptg8                        1/1     Running   0          42s    10.244.2.5   shop-worker          <none>           <none>
+shop                 shop-7f89fbc576-6vc8f                        1/1     Running   0          43s    10.244.2.2   shop-worker          <none>           <none>
+shop                 shop-7f89fbc576-cct5g                        1/1     Running   0          43s    10.244.2.3   shop-worker          <none>           <none>
+shop                 shop-7f89fbc576-ct7qk                        1/1     Running   0          43s    10.244.1.3   shop-worker2         <none>           <none>
+NAMESPACE   NAME          CLASS   HOSTS                 ADDRESS   PORTS     AGE
+shop-copy   admin         nginx   shop-copy.test                  80, 443   5s
+shop-copy   api           nginx   shop-copy.test                  80, 443   5s
+shop-copy   cart          nginx   shop-copy.test                  80, 443   5s
+shop-copy   help          nginx   help.shop-copy.test             80, 443   5s
+shop-copy   old-catalog   nginx   shop-copy.test                  80, 443   5s
+shop-copy   quick         nginx   shop-copy.test                  80, 443   5s
+shop-copy   reports       nginx   shop-copy.test                  80, 443   5s
+shop-copy   shop          nginx   shop-copy.test                  80, 443   5s
+shop-copy   upload        nginx   shop-copy.test                  80, 443   5s
+shop        admin         nginx   shop.test                       80, 443   5s
+shop        api           nginx   shop.test                       80, 443   5s
+shop        cart          nginx   shop.test                       80, 443   5s
+shop        help          nginx   help.shop.test                  80, 443   5s
+shop        old-catalog   nginx   shop.test                       80, 443   5s
+shop        quick         nginx   shop.test                       80, 443   5s
+shop        reports       nginx   shop.test                       80, 443   5s
+shop        shop          nginx   shop.test                       80, 443   5s
+shop        upload        nginx   shop.test                       80, 443   5s
+node image	v1.35.8
+Warning: version difference between client (1.37) and server (1.35) exceeds the supported minor version skew of +/-1
+Client Version	v1.37.4
+Kustomize Version	v5.8.1
+Server Version	v1.35.8
+kind	v0.33.0
+helm	v4.3.3+gcd79a89
+
+=== 22:06:22 what every route does before the change
+63 questions about shop.test through 172.18.250.10: results/before_shop.tsv
+63 questions about shop-copy.test through 172.18.250.10: results/before_copy.tsv
+all questions before the change	180	shop and test copy
+redirects	plain address goes to the secure one	308 to https://{shop}
+redirects	the page and its question are kept	308 to https://{shop}/catalog?page=2
+redirects	www, plain	308 to http://{shop}:80/catalog
+redirects	www, secure	308 to https://{shop}:443/catalog?page=2
+redirects	old catalog	301 to https://{shop}/catalog
+redirects	page below the old catalog	301 to https://{shop}/catalog
+redirects	address without the last slash	301 to https://help.{shop}/guide/
+redirects	address with the last slash	200 shop got GET /guide/
+redirects	page below it	200 shop got GET /guide/returns
+redirects	page that the help address does not have	404
+redirects	two slashes	200 shop got GET //catalog
+path rewrites	an order	200 shop got GET /orders/7
+path rewrites	nothing after the prefix	200 shop got GET /
+path rewrites	a slash after the prefix	200 shop got GET /
+path rewrites	the question is kept	200 shop got GET /orders?status=open&page=2
+path rewrites	capital letters	200 shop got GET /orders/7
+path rewrites	a similar prefix is left alone	200 shop got GET /api/v1beta/orders
+path rewrites	spaces and accents	200 shop got GET /caf%C3%A9/a%20b
+size limit	2,000,000 bytes where 2 MB is allowed	200 shop got POST /upload with 2000000 bytes
+size limit	exactly 2 MB	200 shop got POST /upload with 2097152 bytes
+size limit	2 MB and one byte	413
+size limit	3 MB sent in pieces of unknown length	413
+size limit	900,000 bytes on a page without a setting	200 shop got POST /contact with 900000 bytes
+size limit	1.5 MB on a page without a setting	413
+size limit	1.5 MB to the order system	413
+timeouts	2 s where 4 s are allowed	200 after about 2 s
+timeouts	9 s where 4 s are allowed	504 after about 12 s
+timeouts	a line every second for 8 s where 4 s are allowed	200 40 bytes
+timeouts	70 s where 90 s are allowed	200 after about 70 s
+timeouts	20 s on a page without a setting	200 after about 20 s
+timeouts	70 s on a page without a setting	504 after about 180 s
+certificate	main address	ours, for {shop}, www.{shop}, help.{shop}
+certificate	www	ours, for {shop}, www.{shop}, help.{shop}
+certificate	help	ours, for {shop}, www.{shop}, help.{shop}
+certificate	TLS 1.1	refused
+certificate	TLS 1.2	TLSv1.2
+certificate	TLS 1.3	TLSv1.3
+certificate	HTTP/2 offered	h2
+certificate	browser told to stay on the secure address	max-age=31536000; includeSubDomains
+sign-in	no password	401 Basic realm="Shop office"
+sign-in	wrong password	401 Basic realm="Shop office"
+sign-in	the owner's password	200 shop got GET /admin
+sign-in	the helper's password	200 shop got GET /admin
+sign-in	page below, no password	401 Basic realm="Shop office"
+sign-in	capital letter, no password	401 Basic realm="Shop office"
+sign-in	longer word, no password	401 Basic realm="Shop office"
+sign-in	two slashes, no password	401 Basic realm="Shop office"
+sign-in	through another page, no password	401 Basic realm="Shop office"
+sign-in	coded letter, no password	401 Basic realm="Shop office"
+sign-in	coded slash, no password	401 Basic realm="Shop office"
+sign-in	the shop sees who signed in	no
+sticky sessions	cookie	shop-cart HttpOnly Max-Age=3600 Path=/cart Secure
+sticky sessions	20 requests with the cookie	always the same copy
+sticky sessions	20 requests with the cookie on a page below	always the same copy
+sticky sessions	20 requests without the cookie	different copies
+other	live connection (WebSocket)	101 and a message
+other	visitor's address	x-real-ip right, x-forwarded-for right
+other	false visitor address	visitor's own claim is removed
+other	headers added for the shop	x-forwarded-for, x-forwarded-host, x-forwarded-port, x-forwarded-proto, x-forwarded-scheme, x-real-ip, x-request-id, x-scheme
+other	scheme and host told to the shop	https {shop}
+other	headers in the answer	connection, strict-transport-security
+other	unknown address, plain	404
+other	unknown address, secure	TLSv1.3
+
+=== 22:09:23 is the record stable, and are the shop and its copy the same?
+61 questions about shop.test through 172.18.250.10: results/again_shop.tsv
+61 questions, 61 same, 0 different
+63 questions, 63 same, 0 different
+
+=== 22:09:43 Envoy Gateway 1.10.1 beside Ingress NGINX
+STATUS: deployed
+namespace/edge created
+envoyproxy.gateway.envoyproxy.io/edge created
+gatewayclass.gateway.networking.k8s.io/edge created
+gateway.gateway.networking.k8s.io/edge created
+clienttrafficpolicy.gateway.envoyproxy.io/edge created
+secret/admin-users-new created
+referencegrant.gateway.networking.k8s.io/edge-certificate created
+httproute.gateway.networking.k8s.io/to-https created
+httproute.gateway.networking.k8s.io/www created
+httproute.gateway.networking.k8s.io/help created
+httproute.gateway.networking.k8s.io/shop created
+httproutefilter.gateway.envoyproxy.io/api created
+securitypolicy.gateway.envoyproxy.io/admin created
+backendtrafficpolicy.gateway.envoyproxy.io/defaults created
+backendtrafficpolicy.gateway.envoyproxy.io/upload created
+backendtrafficpolicy.gateway.envoyproxy.io/quick created
+backendtrafficpolicy.gateway.envoyproxy.io/reports created
+backendtrafficpolicy.gateway.envoyproxy.io/live created
+secret/admin-users-new created
+referencegrant.gateway.networking.k8s.io/edge-certificate created
+httproute.gateway.networking.k8s.io/to-https created
+httproute.gateway.networking.k8s.io/www created
+httproute.gateway.networking.k8s.io/help created
+httproute.gateway.networking.k8s.io/shop created
+httproutefilter.gateway.envoyproxy.io/api created
+securitypolicy.gateway.envoyproxy.io/admin created
+backendtrafficpolicy.gateway.envoyproxy.io/defaults created
+backendtrafficpolicy.gateway.envoyproxy.io/upload created
+backendtrafficpolicy.gateway.envoyproxy.io/quick created
+backendtrafficpolicy.gateway.envoyproxy.io/reports created
+backendtrafficpolicy.gateway.envoyproxy.io/live created
+gateway.gateway.networking.k8s.io/edge condition met
+Waiting for deployment "envoy-edge-edge-de8ab67e" rollout to finish: 1 of 2 updated replicas are available...
+deployment "envoy-edge-edge-de8ab67e" successfully rolled out
+new gateway ready beside the old one	35	docker.io/envoyproxy/envoy:distroless-v1.40.2@sha256:09ca6f2140a61ad8df11779a4a30d52b48433d444466328494f9188c9c35eded docker.io/envoyproxy/gateway:v1.10.1
+Gateway	http	Programmed	True	Sending translated listener configuration to the data plane
+Gateway	http	Accepted	True	Listener has been successfully translated
+Gateway	http	ResolvedRefs	True	Listener references have been resolved
+Gateway	https	Programmed	True	Sending translated listener configuration to the data plane
+Gateway	https	Accepted	True	Listener has been successfully translated
+Gateway	https	ResolvedRefs	True	Listener references have been resolved
+BackendTrafficPolicy	shop	defaults	Accepted	True	Policy has been accepted.
+BackendTrafficPolicy	shop	defaults	Overridden	True	This policy is being overridden by other backendTrafficPolicy for these route rules: [live quick reports upload]
+BackendTrafficPolicy	shop	live	Accepted	True	Policy has been accepted.
+BackendTrafficPolicy	shop	quick	Accepted	True	Policy has been accepted.
+BackendTrafficPolicy	shop	reports	Accepted	True	Policy has been accepted.
+BackendTrafficPolicy	shop	upload	Accepted	True	Policy has been accepted.
+BackendTrafficPolicy	shop-copy	defaults	Accepted	True	Policy has been accepted.
+BackendTrafficPolicy	shop-copy	defaults	Overridden	True	This policy is being overridden by other backendTrafficPolicy for these route rules: [live quick reports upload]
+BackendTrafficPolicy	shop-copy	live	Accepted	True	Policy has been accepted.
+BackendTrafficPolicy	shop-copy	quick	Accepted	True	Policy has been accepted.
+BackendTrafficPolicy	shop-copy	reports	Accepted	True	Policy has been accepted.
+BackendTrafficPolicy	shop-copy	upload	Accepted	True	Policy has been accepted.
+ClientTrafficPolicy	edge	edge	Accepted	True	Policy has been accepted.
+HTTPRoute	shop	help	Accepted	True	Route is accepted
+HTTPRoute	shop	help	ResolvedRefs	True	Resolved all the Object references for the Route
+HTTPRoute	shop	shop	Accepted	True	Route is accepted
+HTTPRoute	shop	shop	ResolvedRefs	True	Resolved all the Object references for the Route
+HTTPRoute	shop	to-https	Accepted	True	Route is accepted
+HTTPRoute	shop	to-https	ResolvedRefs	True	Resolved all the Object references for the Route
+HTTPRoute	shop	www	Accepted	True	Route is accepted
+HTTPRoute	shop	www	ResolvedRefs	True	Resolved all the Object references for the Route
+HTTPRoute	shop-copy	help	Accepted	True	Route is accepted
+HTTPRoute	shop-copy	help	ResolvedRefs	True	Resolved all the Object references for the Route
+HTTPRoute	shop-copy	shop	Accepted	True	Route is accepted
+HTTPRoute	shop-copy	shop	ResolvedRefs	True	Resolved all the Object references for the Route
+HTTPRoute	shop-copy	to-https	Accepted	True	Route is accepted
+HTTPRoute	shop-copy	to-https	ResolvedRefs	True	Resolved all the Object references for the Route
+HTTPRoute	shop-copy	www	Accepted	True	Route is accepted
+HTTPRoute	shop-copy	www	ResolvedRefs	True	Resolved all the Object references for the Route
+SecurityPolicy	shop	admin	Accepted	True	Policy has been accepted.
+SecurityPolicy	shop-copy	admin	Accepted	True	Policy has been accepted.
+
+=== 22:10:24 the official converter, tried on the test copy only
+ingress2gateway version: 1.2.0
+Built with Go version: go1.25.11
+exit 0
+[90m┌─ [33mWARN [90m ────────────────────────────────────────[0m
+[90m│[0m  Unsupported annotation nginx.ingress.kubernetes.io/auth-realm
+[90m│[0m  [90msource:[0m [95mINGRESS-NGINX[0m
+[90m│[0m  [90mobject:[0m [92m: shop-copy/admin[0m
+[90m└─[0m
+[90m┌─ [33mWARN [90m ────────────────────────────────────────[0m
+[90m│[0m  Unsupported annotation nginx.ingress.kubernetes.io/auth-secret
+[90m│[0m  [90msource:[0m [95mINGRESS-NGINX[0m
+[90m│[0m  [90mobject:[0m [92m: shop-copy/admin[0m
+[90m└─[0m
+[90m┌─ [33mWARN [90m ────────────────────────────────────────[0m
+[90m│[0m  Unsupported annotation nginx.ingress.kubernetes.io/session-cookie-max-age
+[90m│[0m  [90msource:[0m [95mINGRESS-NGINX[0m
+[90m│[0m  [90mobject:[0m [92m: shop-copy/cart[0m
+[90m└─[0m
+[90m┌─ [33mWARN [90m ────────────────────────────────────────[0m
+[90m│[0m  Unsupported annotation nginx.ingress.kubernetes.io/session-cookie-name
+[90m│[0m  [90msource:[0m [95mINGRESS-NGINX[0m
+[90m│[0m  [90mobject:[0m [92m: shop-copy/cart[0m
+[90m└─[0m
+[90m┌─ [33mWARN [90m ────────────────────────────────────────[0m
+[90m│[0m  Unsupported annotation nginx.ingress.kubernetes.io/from-to-www-redirect
+[90m│[0m  [90msource:[0m [95mINGRESS-NGINX[0m
+[90m│[0m  [90mobject:[0m [92m: shop-copy/shop[0m
+[90m└─[0m
+[90m┌─ [36mINFO [90m ────────────────────────────────────────[0m
+[90m│[0m  Using case-insensitive regex path matches. You may want to change this.
+[90m│[0m  [90msource:[0m [95mINGRESS-NGINX[0m
+[90m│[0m  [90mobject:[0m [92mHTTPRoute: shop-copy/admin-shop-copy-test[0m
+[90m└─[0m
+[90m┌─ [33mWARN [90m ────────────────────────────────────────[0m
+[90m│[0m  ingress-nginx only supports TCP-level timeouts; i2gw has made a best-effort translation to Gateway API timeouts.request. Please verify that this meets your needs. See documentation: https://gateway-api.sigs.k8s.io/guides/http-timeouts/
+[90m│[0m  [90msource:[0m [95mINGRESS-NGINX[0m
+[90m│[0m  [90mobject:[0m [92mHTTPRoute: shop-copy/admin-shop-copy-test[0m
+[90m└─[0m
+[90m┌─ [33mWARN [90m ────────────────────────────────────────[0m
+[90m│[0m  ingress-nginx only supports TCP-level timeouts; i2gw has made a best-effort translation to Gateway API timeouts.request. Please verify that this meets your needs. See documentation: https://gateway-api.sigs.k8s.io/guides/http-timeouts/
+[90m│[0m  [90msource:[0m [95mINGRESS-NGINX[0m
+[90m│[0m  [90mobject:[0m [92mHTTPRoute: shop-copy/admin-shop-copy-test[0m
+[90m└─[0m
+      1 kind: BackendTrafficPolicy
+      1 kind: Gateway
+      5 kind: HTTPRoute
+gateway.gateway.networking.k8s.io/nginx created
+httproute.gateway.networking.k8s.io/00-admin-shop-copy-test-www-shop-copy-test-www-redirect created
+httproute.gateway.networking.k8s.io/help-help-shop-copy-test created
+httproute.gateway.networking.k8s.io/admin-shop-copy-test created
+httproute.gateway.networking.k8s.io/help-help-shop-copy-test-http created
+httproute.gateway.networking.k8s.io/admin-shop-copy-test-http created
+backendtrafficpolicy.gateway.envoyproxy.io/admin-shop-copy-test-7 created
+gateway.gateway.networking.k8s.io/nginx condition met
+address 172.18.250.12
+61 questions about shop-copy.test through 172.18.250.12: results/converter/check.tsv
+61 questions, 27 same, 34 different
+
+[redirects] plain address goes to the secure one
+  before: 308 to https://{shop}
+  after:  308 to https://{shop}/
+
+[redirects] www, plain
+  before: 308 to http://{shop}:80/catalog
+  after:  301 to http://{shop}/catalog
+
+[redirects] www, secure
+  before: 308 to https://{shop}:443/catalog?page=2
+  after:  301 to https://{shop}/catalog?page=2
+
+[redirects] two slashes
+  before: 200 shop got GET //catalog
+  after:  200 shop got GET /catalog
+
+[path rewrites] an order
+  before: 200 shop got GET /orders/7
+  after:  200 shop got GET /api/v1/orders/7
+
+[path rewrites] nothing after the prefix
+  before: 200 shop got GET /
+  after:  200 shop got GET /api/v1
+
+[path rewrites] a slash after the prefix
+  before: 200 shop got GET /
+  after:  200 shop got GET /api/v1/
+
+[path rewrites] the question is kept
+  before: 200 shop got GET /orders?status=open&page=2
+  after:  200 shop got GET /api/v1/orders?status=open&page=2
+
+[path rewrites] capital letters
+  before: 200 shop got GET /orders/7
+  after:  200 shop got GET /API/V1/orders/7
+
+[path rewrites] spaces and accents
+  before: 200 shop got GET /caf%C3%A9/a%20b
+  after:  200 shop got GET /api/v1/caf%C3%A9/a%20b
+
+[size limit] 1.5 MB on a page without a setting
+  before: 413
+  after:  200 shop got POST /contact with 1572864 bytes
+
+[size limit] 1.5 MB to the order system
+  before: 413
+  after:  200 shop got POST /api/v1/orders with 1572864 bytes
+
+[timeouts] 9 s where 4 s are allowed
+  before: 504 after about 12 s
+  after:  200 after about 9 s
+
+[timeouts] 20 s on a page without a setting
+  before: 200 after about 20 s
+  after:  504 after about 15 s
+
+[certificate] HTTP/2 offered
+  before: h2
+  after:  http/1.1
+
+[certificate] browser told to stay on the secure address
+  before: max-age=31536000; includeSubDomains
+  after:  None
+
+[sign-in] no password
+  before: 401 Basic realm="Shop office"
+  after:  200 shop got GET /admin
+
+[sign-in] wrong password
+  before: 401 Basic realm="Shop office"
+  after:  200 shop got GET /admin
+
+[sign-in] page below, no password
+  before: 401 Basic realm="Shop office"
+  after:  200 shop got GET /admin/orders
+
+[sign-in] capital letter, no password
+  before: 401 Basic realm="Shop office"
+  after:  200 shop got GET /Admin
+
+[sign-in] longer word, no password
+  before: 401 Basic realm="Shop office"
+  after:  200 shop got GET /administrator
+
+[sign-in] two slashes, no password
+  before: 401 Basic realm="Shop office"
+  after:  200 shop got GET /admin
+
+[sign-in] through another page, no password
+  before: 401 Basic realm="Shop office"
+  after:  200 shop got GET /admin
+
+[sign-in] coded letter, no password
+  before: 401 Basic realm="Shop office"
+  after:  200 shop got GET /admin
+
+[sign-in] coded slash, no password
+  before: 401 Basic realm="Shop office"
+  after:  307 to /admin/orders
+
+[sign-in] the shop sees who signed in
+  before: no
+  after:  yes
+
+[sticky sessions] cookie
+  before: shop-cart HttpOnly Max-Age=3600 Path=/cart Secure
+  after:  none
+
+[sticky sessions] 20 requests with the cookie
+  before: always the same copy
+  after:  different copies
+
+[sticky sessions] 20 requests with the cookie on a page below
+  before: always the same copy
+  after:  different copies
+
+[other] visitor's address
+  before: x-real-ip right, x-forwarded-for right
+  after:  x-real-ip missing, x-forwarded-for right
+
+[other] false visitor address
+  before: visitor's own claim is removed
+  after:  visitor's own claim reaches the shop
+
+[other] headers added for the shop
+  before: x-forwarded-for, x-forwarded-host, x-forwarded-port, x-forwarded-proto, x-forwarded-scheme, x-real-ip, x-request-id, x-scheme
+  after:  x-envoy-external-address, x-forwarded-for, x-forwarded-proto, x-request-id
+
+[other] headers in the answer
+  before: connection, strict-transport-security
+  after:  server
+
+[other] unknown address, secure
+  before: TLSv1.3
+  after:  refused
+converter without corrections: questions with another answer	34	of 61
+gateway.gateway.networking.k8s.io "nginx" deleted from shop-copy namespace
+httproute.gateway.networking.k8s.io "00-admin-shop-copy-test-www-shop-copy-test-www-redirect" deleted from shop-copy namespace
+httproute.gateway.networking.k8s.io "help-help-shop-copy-test" deleted from shop-copy namespace
+httproute.gateway.networking.k8s.io "admin-shop-copy-test" deleted from shop-copy namespace
+httproute.gateway.networking.k8s.io "help-help-shop-copy-test-http" deleted from shop-copy namespace
+httproute.gateway.networking.k8s.io "admin-shop-copy-test-http" deleted from shop-copy namespace
+backendtrafficpolicy.gateway.envoyproxy.io "admin-shop-copy-test-7" deleted from shop-copy namespace
+
+=== 22:11:01 can the new gateway read the old password file?
+secret/admin-users-old created
+securitypolicy.gateway.envoyproxy.io/admin patched
+Accepted	False	BasicAuth: unsupported htpasswd format: please use {SHA}.
+no password	500
+the right password	500
+securitypolicy.gateway.envoyproxy.io/admin patched
+secret "admin-users-old" deleted from shop-copy namespace
+
+=== 22:11:15 every route through the new gateway, before any visitor uses it
+63 questions about shop.test through 172.18.250.11: results/after_shop.tsv
+63 questions about shop-copy.test through 172.18.250.11: results/after_copy.tsv
+all questions through the new gateway	71	shop and test copy
+63 questions, 45 same, 18 different, 18 of them accepted
+
+[redirects] plain address goes to the secure one
+  before: 308 to https://{shop}
+  after:  308 to https://{shop}/
+  accepted: Same address, written with a slash at the end.
+
+[redirects] www, plain
+  before: 308 to http://{shop}:80/catalog
+  after:  308 to https://{shop}/catalog
+  accepted: One step instead of two, and never through the plain address again.
+
+[redirects] www, secure
+  before: 308 to https://{shop}:443/catalog?page=2
+  after:  308 to https://{shop}/catalog?page=2
+  accepted: Same address without the unnecessary :443.
+
+[redirects] two slashes
+  before: 200 shop got GET //catalog
+  after:  200 shop got GET /catalog
+  accepted: The shop receives the clean address.
+
+[timeouts] 9 s where 4 s are allowed
+  before: 504 after about 12 s
+  after:  504 after about 4 s
+  accepted: The old gateway silently tried three copies for 4 s each. The new one stops at the limit.
+
+[timeouts] 70 s on a page without a setting
+  before: 504 after about 180 s
+  after:  504 after about 60 s
+  accepted: The old gateway silently tried three copies for 60 s each. The new one stops at the limit.
+
+[sign-in] no password
+  before: 401 Basic realm="Shop office"
+  after:  401 Basic realm="https://{shop}/admin"
+  accepted: Still asks for the password. Only the text in the sign-in window differs.
+
+[sign-in] wrong password
+  before: 401 Basic realm="Shop office"
+  after:  401 Basic realm="https://{shop}/admin"
+  accepted: Still asks for the password. Only the text in the sign-in window differs.
+
+[sign-in] page below, no password
+  before: 401 Basic realm="Shop office"
+  after:  401 Basic realm="https://{shop}/admin/orders"
+  accepted: Still asks for the password. Only the text in the sign-in window differs.
+
+[sign-in] capital letter, no password
+  before: 401 Basic realm="Shop office"
+  after:  401 Basic realm="https://{shop}/Admin"
+  accepted: Still asks for the password. Only the text in the sign-in window differs.
+
+[sign-in] longer word, no password
+  before: 401 Basic realm="Shop office"
+  after:  401 Basic realm="https://{shop}/administrator"
+  accepted: Still asks for the password. Only the text in the sign-in window differs.
+
+[sign-in] two slashes, no password
+  before: 401 Basic realm="Shop office"
+  after:  401 Basic realm="https://{shop}/admin"
+  accepted: Still asks for the password. Only the text in the sign-in window differs.
+
+[sign-in] through another page, no password
+  before: 401 Basic realm="Shop office"
+  after:  401 Basic realm="https://{shop}/admin"
+  accepted: Still asks for the password. Only the text in the sign-in window differs.
+
+[sign-in] coded letter, no password
+  before: 401 Basic realm="Shop office"
+  after:  401 Basic realm="https://{shop}/admin"
+  accepted: Still asks for the password. Only the text in the sign-in window differs.
+
+[sign-in] coded slash, no password
+  before: 401 Basic realm="Shop office"
+  after:  307 to /admin/orders
+  accepted: Sent to the plain form of the address first, which asks for the password.
+
+[sticky sessions] cookie
+  before: shop-cart HttpOnly Max-Age=3600 Path=/cart Secure
+  after:  shop-cart-2 HttpOnly Max-Age=3600 Path=/
+  accepted: New name on purpose, so that the old cookie survives a way back. We found no setting that marks it Secure; it only holds the internal address of one copy.
+
+[other] headers added for the shop
+  before: x-forwarded-for, x-forwarded-host, x-forwarded-port, x-forwarded-proto, x-forwarded-scheme, x-real-ip, x-request-id, x-scheme
+  after:  x-envoy-external-address, x-forwarded-for, x-forwarded-host, x-forwarded-port, x-forwarded-proto, x-forwarded-scheme, x-real-ip, x-request-id, x-scheme
+  accepted: One extra header with the visitor's address.
+
+[other] headers in the answer
+  before: connection, strict-transport-security
+  after:  server, strict-transport-security
+  accepted: Names the gateway program instead of repeating that the connection stays open.
+63 questions, 45 same, 18 different, 18 of them accepted
+
+[redirects] plain address goes to the secure one
+  before: 308 to https://{shop}
+  after:  308 to https://{shop}/
+  accepted: Same address, written with a slash at the end.
+
+[redirects] www, plain
+  before: 308 to http://{shop}:80/catalog
+  after:  308 to https://{shop}/catalog
+  accepted: One step instead of two, and never through the plain address again.
+
+[redirects] www, secure
+  before: 308 to https://{shop}:443/catalog?page=2
+  after:  308 to https://{shop}/catalog?page=2
+  accepted: Same address without the unnecessary :443.
+
+[redirects] two slashes
+  before: 200 shop got GET //catalog
+  after:  200 shop got GET /catalog
+  accepted: The shop receives the clean address.
+
+[timeouts] 9 s where 4 s are allowed
+  before: 504 after about 12 s
+  after:  504 after about 4 s
+  accepted: The old gateway silently tried three copies for 4 s each. The new one stops at the limit.
+
+[timeouts] 70 s on a page without a setting
+  before: 504 after about 180 s
+  after:  504 after about 60 s
+  accepted: The old gateway silently tried three copies for 60 s each. The new one stops at the limit.
+
+[sign-in] no password
+  before: 401 Basic realm="Shop office"
+  after:  401 Basic realm="https://{shop}/admin"
+  accepted: Still asks for the password. Only the text in the sign-in window differs.
+
+[sign-in] wrong password
+  before: 401 Basic realm="Shop office"
+  after:  401 Basic realm="https://{shop}/admin"
+  accepted: Still asks for the password. Only the text in the sign-in window differs.
+
+[sign-in] page below, no password
+  before: 401 Basic realm="Shop office"
+  after:  401 Basic realm="https://{shop}/admin/orders"
+  accepted: Still asks for the password. Only the text in the sign-in window differs.
+
+[sign-in] capital letter, no password
+  before: 401 Basic realm="Shop office"
+  after:  401 Basic realm="https://{shop}/Admin"
+  accepted: Still asks for the password. Only the text in the sign-in window differs.
+
+[sign-in] longer word, no password
+  before: 401 Basic realm="Shop office"
+  after:  401 Basic realm="https://{shop}/administrator"
+  accepted: Still asks for the password. Only the text in the sign-in window differs.
+
+[sign-in] two slashes, no password
+  before: 401 Basic realm="Shop office"
+  after:  401 Basic realm="https://{shop}/admin"
+  accepted: Still asks for the password. Only the text in the sign-in window differs.
+
+[sign-in] through another page, no password
+  before: 401 Basic realm="Shop office"
+  after:  401 Basic realm="https://{shop}/admin"
+  accepted: Still asks for the password. Only the text in the sign-in window differs.
+
+[sign-in] coded letter, no password
+  before: 401 Basic realm="Shop office"
+  after:  401 Basic realm="https://{shop}/admin"
+  accepted: Still asks for the password. Only the text in the sign-in window differs.
+
+[sign-in] coded slash, no password
+  before: 401 Basic realm="Shop office"
+  after:  307 to /admin/orders
+  accepted: Sent to the plain form of the address first, which asks for the password.
+
+[sticky sessions] cookie
+  before: shop-cart HttpOnly Max-Age=3600 Path=/cart Secure
+  after:  shop-cart-2 HttpOnly Max-Age=3600 Path=/
+  accepted: New name on purpose, so that the old cookie survives a way back. We found no setting that marks it Secure; it only holds the internal address of one copy.
+
+[other] headers added for the shop
+  before: x-forwarded-for, x-forwarded-host, x-forwarded-port, x-forwarded-proto, x-forwarded-scheme, x-real-ip, x-request-id, x-scheme
+  after:  x-envoy-external-address, x-forwarded-for, x-forwarded-host, x-forwarded-port, x-forwarded-proto, x-forwarded-scheme, x-real-ip, x-request-id, x-scheme
+  accepted: One extra header with the visitor's address.
+
+[other] headers in the answer
+  before: connection, strict-transport-security
+  after:  server, strict-transport-security
+  accepted: Names the gateway program instead of repeating that the connection stays open.
+move allowed by the comparison	1	1 means that every difference is on the accepted list
+1798409545.844410184	part: before
+old 172.18.250.10, new 172.18.250.11
+
+=== 22:12:55 preparation: old connections must not live forever
+1798409575.980548692	part: preparation
+configmap/ingress-nginx-controller patched
+
+=== 22:13:26 test copy first
+1798409606.057564202	part: test copy moved
+1798409606.069083227	shop-copy.test now points to 172.18.250.11
+test copy: seconds until the last request through the old gateway	30	addresses remembered for 30 s
+61 questions about shop-copy.test through dns: results/moved_copy.tsv
+exit 0, 61 questions, 44 same, 17 different, 17 of them accepted
+
+=== 22:14:36 the shop
+1798409676.456206857	part: shop moved
+1798409676.470173185	shop.test now points to 172.18.250.11
+shop: seconds until the last request through the old gateway	50	addresses remembered for 30 s
+
+=== 22:16:16 the way back
+1798409776.610335908	part: way back
+1798409776.621850793	shop.test now points to 172.18.250.10
+way back: seconds until the last request through the new gateway	51	addresses remembered for 30 s
+61 questions about shop.test through dns: results/back_shop.tsv
+exit 0, 61 questions, 61 same, 0 different
+
+=== 22:18:09 the shop again
+1798409889.060942577	part: shop moved again
+1798409889.072467633	shop.test now points to 172.18.250.11
+shop again: seconds until the last request through the old gateway	27	addresses remembered for 30 s
+
+=== 22:19:26 is the old gateway still used?
+requests at the old gateway in its last 30 seconds	0	
+1798409966.455325232	part: old gateway removed
+ingress.networking.k8s.io "admin" deleted from shop namespace
+ingress.networking.k8s.io "api" deleted from shop namespace
+ingress.networking.k8s.io "cart" deleted from shop namespace
+ingress.networking.k8s.io "help" deleted from shop namespace
+ingress.networking.k8s.io "old-catalog" deleted from shop namespace
+ingress.networking.k8s.io "quick" deleted from shop namespace
+ingress.networking.k8s.io "reports" deleted from shop namespace
+ingress.networking.k8s.io "shop" deleted from shop namespace
+ingress.networking.k8s.io "upload" deleted from shop namespace
+secret "admin-users" deleted from shop namespace
+ingress.networking.k8s.io "admin" deleted from shop-copy namespace
+ingress.networking.k8s.io "api" deleted from shop-copy namespace
+ingress.networking.k8s.io "cart" deleted from shop-copy namespace
+ingress.networking.k8s.io "help" deleted from shop-copy namespace
+ingress.networking.k8s.io "old-catalog" deleted from shop-copy namespace
+ingress.networking.k8s.io "quick" deleted from shop-copy namespace
+ingress.networking.k8s.io "reports" deleted from shop-copy namespace
+ingress.networking.k8s.io "shop" deleted from shop-copy namespace
+ingress.networking.k8s.io "upload" deleted from shop-copy namespace
+secret "admin-users" deleted from shop-copy namespace
+release "ingress-nginx" uninstalled
+namespace "ingress-nginx" deleted
+old gateway removed	24	objects left: 0
+
+=== 22:20:47 every route after the removal
+63 questions about shop.test through dns: results/end_shop.tsv
+exit 0, 63 questions, 45 same, 18 different, 18 of them accepted
+
+=== 22:21:58 result
+part	seconds	requests	failed	through old	through new	slowest 1 in 100, ms	slowest, ms	customers with a changed cart
+before	30	602	0	602	0	50	54	0
+preparation	30	602	0	602	0	50	59	0
+test copy moved	70	1408	0	1408	0	50	57	0
+shop moved	100	2004	0	350	1654	51	59	19
+way back	112	2248	0	1617	631	48	78	19
+shop moved again	77	1548	0	244	1304	50	57	19
+old gateway removed	69	1380	0	0	1380	53	70	0
+all	490	9792	0	4823	4969	50	78	19
+part	seconds	requests	failed	through old	through new	slowest 1 in 100, ms	slowest, ms	customers with a changed cart
+before	30	122	0	122	0	50	51	0
+preparation	30	120	0	120	0	51	54	0
+test copy moved	70	282	0	47	235	57	58	2
+shop moved	99	400	0	0	400	53	58	0
+way back	112	450	0	0	450	54	88	0
+shop moved again	77	310	0	0	310	51	63	0
+old gateway removed	69	276	0	0	276	55	73	0
+all	490	1960	0	289	1671	54	88	2
+NAMESPACE              NAME                                         READY   STATUS    RESTARTS   AGE   IP            NODE                 NOMINATED NODE   READINESS GATES
+envoy-gateway-system   envoy-edge-edge-de8ab67e-db7c467c5-7lk9l     2/2     Running   0          11m   10.244.1.7    shop-worker2         <none>           <none>
+envoy-gateway-system   envoy-edge-edge-de8ab67e-db7c467c5-jksmn     2/2     Running   0          11m   10.244.2.10   shop-worker          <none>           <none>
+envoy-gateway-system   envoy-gateway-86cdd8c958-pmmnv               1/1     Running   0          12m   10.244.1.6    shop-worker2         <none>           <none>
+metallb-system         metallb-controller-b45ff8995-bc4wn           1/1     Running   0          16m   10.244.1.2    shop-worker2         <none>           <none>
+metallb-system         metallb-speaker-58x42                        1/1     Running   0          16m   172.18.0.4    shop-worker          <none>           <none>
+metallb-system         metallb-speaker-mqcj5                        1/1     Running   0          16m   172.18.0.3    shop-worker2         <none>           <none>
+metallb-system         metallb-speaker-rdmx8                        1/1     Running   0          16m   172.18.0.2    shop-control-plane   <none>           <none>
+shop-copy              shop-5bc67c66b6-57jkl                        1/1     Running   0          16m   10.244.2.4    shop-worker          <none>           <none>
+shop-copy              shop-5bc67c66b6-7qp9b                        1/1     Running   0          16m   10.244.1.4    shop-worker2         <none>           <none>
+shop-copy              shop-5bc67c66b6-hptg8                        1/1     Running   0          16m   10.244.2.5    shop-worker          <none>           <none>
+shop                   shop-7f89fbc576-6vc8f                        1/1     Running   0          16m   10.244.2.2    shop-worker          <none>           <none>
+shop                   shop-7f89fbc576-cct5g                        1/1     Running   0          16m   10.244.2.3    shop-worker          <none>           <none>
+shop                   shop-7f89fbc576-ct7qk                        1/1     Running   0          16m   10.244.1.3    shop-worker2         <none>           <none>
+whole trial	1083	
+cluster built	65	Kubernetes v1.35.8, 3 machines
+shop, test copy and Ingress NGINX ready	38	registry.k8s.io/ingress-nginx/controller:v1.15.1
+all questions before the change	180	shop and test copy
+new gateway ready beside the old one	35	docker.io/envoyproxy/envoy:distroless-v1.40.2@sha256:09ca6f2140a61ad8df11779a4a30d52b48433d444466328494f9188c9c35eded docker.io/envoyproxy/gateway:v1.10.1
+converter without corrections: questions with another answer	34	of 61
+all questions through the new gateway	71	shop and test copy
+move allowed by the comparison	1	1 means that every difference is on the accepted list
+test copy: seconds until the last request through the old gateway	30	addresses remembered for 30 s
+shop: seconds until the last request through the old gateway	50	addresses remembered for 30 s
+way back: seconds until the last request through the new gateway	51	addresses remembered for 30 s
+shop again: seconds until the last request through the old gateway	27	addresses remembered for 30 s
+requests at the old gateway in its last 30 seconds	0	
+old gateway removed	24	objects left: 0
+whole trial	1083	

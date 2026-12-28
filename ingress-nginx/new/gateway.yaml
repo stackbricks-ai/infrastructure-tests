@@ -1,0 +1,57 @@
+# The new entrance, shared by the shop and its test copy, as the old one was.
+apiVersion: v1
+kind: Namespace
+metadata: {name: edge}
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: EnvoyProxy
+metadata: {name: edge, namespace: edge}
+spec:
+  provider:
+    type: Kubernetes
+    kubernetes:
+      envoyDeployment:
+        replicas: 2
+        container: {resources: {requests: {cpu: 100m, memory: 128Mi}}}
+      envoyService: {externalTrafficPolicy: Local}   # keeps the visitor's address
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: GatewayClass
+metadata: {name: edge}
+spec:
+  controllerName: gateway.envoyproxy.io/gatewayclass-controller
+  parametersRef: {group: gateway.envoyproxy.io, kind: EnvoyProxy, name: edge, namespace: edge}
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata: {name: edge, namespace: edge}
+spec:
+  gatewayClassName: edge
+  listeners:
+  - {name: http, port: 80, protocol: HTTP, allowedRoutes: {namespaces: {from: All}}}
+  # One entrance for all names. Separate ones that share a certificate made the gateway switch HTTP/2 off.
+  - name: https
+    port: 443
+    protocol: HTTPS
+    tls: {certificateRefs: [{name: shop-tls, namespace: shop}, {name: shop-tls, namespace: shop-copy}]}
+    allowedRoutes: {namespaces: {from: Selector, selector: {matchExpressions: [{key: kubernetes.io/metadata.name, operator: In, values: [shop, shop-copy]}]}}}
+---
+# Things that Ingress NGINX did for every route without being asked.
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: ClientTrafficPolicy
+metadata: {name: edge, namespace: edge}
+spec:
+  targetRefs: [{group: gateway.networking.k8s.io, kind: Gateway, name: edge}]
+  headers:
+    earlyRequestHeaders:   # do not believe the address that a visitor claims, and tell the shop the real one
+      remove: [X-Forwarded-For]
+      set:   # only secure requests reach the shop, so the scheme and the port are always the same
+      - {name: X-Real-IP, value: "%DOWNSTREAM_REMOTE_ADDRESS_WITHOUT_PORT%"}
+      - {name: X-Forwarded-Host, value: "%REQ(:AUTHORITY)%"}
+      - {name: X-Forwarded-Port, value: "443"}
+      - {name: X-Forwarded-Scheme, value: https}
+      - {name: X-Scheme, value: https}
+    lateResponseHeaders:
+      set: [{name: Strict-Transport-Security, value: max-age=31536000; includeSubDomains}]
+  connection:
+    connectionLimit: {value: 10000, maxConnectionDuration: 60s}   # visitors ask for the address again at least once a minute, so a way back works

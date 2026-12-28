@@ -1,0 +1,89 @@
+# Small programs with problems that we built in on purpose. $BIG is filled in with 70% of a machine's processors.
+apiVersion: v1
+kind: Namespace
+metadata: {name: office}
+---
+# 1. Reserves far more than it uses, so nothing else fits when a machine is emptied.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: search, namespace: office}
+spec:
+  selector: {matchLabels: {app: search}}
+  template:
+    metadata: {labels: {app: search}}
+    spec:
+      terminationGracePeriodSeconds: 2
+      containers: [{name: search, image: python:3.13-alpine, command: [sleep, infinity], resources: {requests: {cpu: $BIG, memory: 64Mi}}}]
+---
+# 2. One copy, and a rule that one copy must always run.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: payments, namespace: office}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: payments}}
+  template:
+    metadata: {labels: {app: payments}}
+    spec:
+      terminationGracePeriodSeconds: 2
+      containers: [{name: payments, image: python:3.13-alpine, command: [python, -m, http.server, "8000"], readinessProbe: {httpGet: {path: /, port: 8000}, periodSeconds: 2}, resources: {requests: {cpu: 50m, memory: 32Mi}}}]
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: {name: payments, namespace: office}
+spec: {minAvailable: 1, selector: {matchLabels: {app: payments}}}
+---
+# 3. Started by hand once. Nothing would start it again.
+apiVersion: v1
+kind: Pod
+metadata: {name: notes, namespace: office, labels: {app: notes}}
+spec:
+  terminationGracePeriodSeconds: 2
+  containers: [{name: notes, image: python:3.13-alpine, command: [sleep, infinity], resources: {requests: {cpu: 10m, memory: 16Mi}}}]
+---
+# 4. Takes its pages from Git with a kind of volume that version 1.36 no longer has.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: help-pages, namespace: office}
+spec:
+  selector: {matchLabels: {app: help-pages}}
+  template:
+    metadata: {labels: {app: help-pages}}
+    spec:
+      terminationGracePeriodSeconds: 2
+      containers:
+      - name: web
+        image: python:3.13-alpine
+        command: [python, -m, http.server, "8000", -d, /pages]
+        readinessProbe: {httpGet: {path: /README.md, port: 8000}, periodSeconds: 2}
+        resources: {requests: {cpu: 10m, memory: 32Mi}}
+        volumeMounts: [{name: pages, mountPath: /pages}]
+      volumes: [{name: pages, gitRepo: {repository: "https://github.com/stackbricks-ai/infrastructure-tests", directory: .}}]
+---
+# 5. An extra address range, written with the test version of the interface.
+apiVersion: networking.k8s.io/v1beta1
+kind: ServiceCIDR
+metadata: {name: office}
+spec: {cidrs: [10.97.0.0/24]}
+---
+# 6. An alarm on a measurement that has another name in version 1.36.
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: alarms, namespace: office}
+data:
+  rules.yaml: |
+    groups:
+    - name: storage
+      rules:
+      - {alert: DisksFail, expr: "rate(volume_operation_total_errors[5m]) > 0"}
+---
+# 7. A certificate from cert-manager, whose installed version does not list 1.36.
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata: {name: office, namespace: office}
+spec: {selfSigned: {}}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata: {name: office, namespace: office}
+spec: {secretName: office-tls, dnsNames: [office.test], issuerRef: {name: office}}

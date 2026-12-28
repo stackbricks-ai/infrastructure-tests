@@ -1,0 +1,6 @@
+Error from server (NotFound): configmaps "written-after-the-backup" not found
+copies of payments: 2, 3 before the way back
+NAME                 STATUS   ROLES           AGE   VERSION
+shop-control-plane   Ready    control-plane   25m   v1.35.8
+shop-worker          Ready    <none>          25m   v1.35.8
+shop-worker2         Ready    <none>          25m   v1.35.8

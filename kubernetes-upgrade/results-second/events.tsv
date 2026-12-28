@@ -1,0 +1,8 @@
+1798414463.588092248	part: before
+1798414493.598177574	part: second cluster built beside the first
+1798414643.316249191	part: moved to the second cluster
+1798414643.335393892	shop.test now points to 172.18.251.10
+1798414710.195699567	part: way back to the first cluster
+1798414710.207575661	shop.test now points to 172.18.250.11
+1798414775.042071741	part: moved again
+1798414775.053607261	shop.test now points to 172.18.251.10

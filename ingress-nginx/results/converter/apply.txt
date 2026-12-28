@@ -1,0 +1,7 @@
+gateway.gateway.networking.k8s.io/nginx created
+httproute.gateway.networking.k8s.io/00-admin-shop-copy-test-www-shop-copy-test-www-redirect created
+httproute.gateway.networking.k8s.io/help-help-shop-copy-test created
+httproute.gateway.networking.k8s.io/admin-shop-copy-test created
+httproute.gateway.networking.k8s.io/help-help-shop-copy-test-http created
+httproute.gateway.networking.k8s.io/admin-shop-copy-test-http created
+backendtrafficpolicy.gateway.envoyproxy.io/admin-shop-copy-test-7 created

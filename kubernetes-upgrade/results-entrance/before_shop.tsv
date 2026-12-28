@@ -1,0 +1,61 @@
+redirects	plain address goes to the secure one	308 to https://{shop}/
+redirects	the page and its question are kept	308 to https://{shop}/catalog?page=2
+redirects	www, plain	308 to https://{shop}/catalog
+redirects	www, secure	308 to https://{shop}/catalog?page=2
+redirects	old catalog	301 to https://{shop}/catalog
+redirects	page below the old catalog	301 to https://{shop}/catalog
+redirects	address without the last slash	301 to https://help.{shop}/guide/
+redirects	address with the last slash	200 shop got GET /guide/
+redirects	page below it	200 shop got GET /guide/returns
+redirects	page that the help address does not have	404
+redirects	two slashes	200 shop got GET /catalog
+path rewrites	an order	200 shop got GET /orders/7
+path rewrites	nothing after the prefix	200 shop got GET /
+path rewrites	a slash after the prefix	200 shop got GET /
+path rewrites	the question is kept	200 shop got GET /orders?status=open&page=2
+path rewrites	capital letters	200 shop got GET /orders/7
+path rewrites	a similar prefix is left alone	200 shop got GET /api/v1beta/orders
+path rewrites	spaces and accents	200 shop got GET /caf%C3%A9/a%20b
+size limit	2,000,000 bytes where 2 MB is allowed	200 shop got POST /upload with 2000000 bytes
+size limit	exactly 2 MB	200 shop got POST /upload with 2097152 bytes
+size limit	2 MB and one byte	413
+size limit	3 MB sent in pieces of unknown length	413
+size limit	900,000 bytes on a page without a setting	200 shop got POST /contact with 900000 bytes
+size limit	1.5 MB on a page without a setting	413
+size limit	1.5 MB to the order system	413
+timeouts	2 s where 4 s are allowed	200 after about 2 s
+timeouts	9 s where 4 s are allowed	504 after about 4 s
+timeouts	a line every second for 8 s where 4 s are allowed	200 40 bytes
+timeouts	20 s on a page without a setting	200 after about 20 s
+certificate	main address	ours, for {shop}, www.{shop}, help.{shop}
+certificate	www	ours, for {shop}, www.{shop}, help.{shop}
+certificate	help	ours, for {shop}, www.{shop}, help.{shop}
+certificate	TLS 1.1	refused
+certificate	TLS 1.2	TLSv1.2
+certificate	TLS 1.3	TLSv1.3
+certificate	HTTP/2 offered	h2
+certificate	browser told to stay on the secure address	max-age=31536000; includeSubDomains
+sign-in	no password	401 Basic realm="https://{shop}/admin"
+sign-in	wrong password	401 Basic realm="https://{shop}/admin"
+sign-in	the owner's password	200 shop got GET /admin
+sign-in	the helper's password	200 shop got GET /admin
+sign-in	page below, no password	401 Basic realm="https://{shop}/admin/orders"
+sign-in	capital letter, no password	401 Basic realm="https://{shop}/Admin"
+sign-in	longer word, no password	401 Basic realm="https://{shop}/administrator"
+sign-in	two slashes, no password	401 Basic realm="https://{shop}/admin"
+sign-in	through another page, no password	401 Basic realm="https://{shop}/admin"
+sign-in	coded letter, no password	401 Basic realm="https://{shop}/admin"
+sign-in	coded slash, no password	307 to /admin/orders
+sign-in	the shop sees who signed in	no
+sticky sessions	cookie	shop-cart-2 HttpOnly Max-Age=3600 Path=/
+sticky sessions	20 requests with the cookie	always the same copy
+sticky sessions	20 requests with the cookie on a page below	always the same copy
+sticky sessions	20 requests without the cookie	different copies
+other	live connection (WebSocket)	101 and a message
+other	visitor's address	x-real-ip 172.18.0.3, x-forwarded-for 172.18.0.3
+other	false visitor address	visitor's own claim is removed
+other	headers added for the shop	x-envoy-external-address, x-forwarded-for, x-forwarded-host, x-forwarded-port, x-forwarded-proto, x-forwarded-scheme, x-real-ip, x-request-id, x-scheme
+other	scheme and host told to the shop	https {shop}
+other	headers in the answer	server, strict-transport-security
+other	unknown address, plain	404
+other	unknown address, secure	TLSv1.3

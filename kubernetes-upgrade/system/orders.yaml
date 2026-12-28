@@ -1,0 +1,27 @@
+# A single copy that keeps its data on the disk of one machine, as many small databases do. This is not corrected, because one local disk cannot be in two places.
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: {name: orders, namespace: office}
+spec:
+  serviceName: orders
+  selector: {matchLabels: {app: orders}}
+  template:
+    metadata: {labels: {app: orders}}
+    spec:
+      terminationGracePeriodSeconds: 10
+      containers:
+      - name: orders
+        image: python:3.13-alpine
+        command: [python, -u, /app/orders.py]
+        readinessProbe: {tcpSocket: {port: 8000}, periodSeconds: 1}
+        resources: {requests: {cpu: 50m, memory: 32Mi}}
+        volumeMounts: [{name: data, mountPath: /data}, {name: code, mountPath: /app}]
+      volumes: [{name: code, configMap: {name: orders-code}}]
+  volumeClaimTemplates:
+  - metadata: {name: data}
+    spec: {accessModes: [ReadWriteOnce], resources: {requests: {storage: 100Mi}}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: orders, namespace: office}
+spec: {type: LoadBalancer, selector: {app: orders}, ports: [{port: 80, targetPort: 8000}]}

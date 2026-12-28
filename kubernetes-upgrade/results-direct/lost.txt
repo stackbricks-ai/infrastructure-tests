@@ -1,0 +1,12 @@
+NAME                       DATA   AGE
+written-after-the-backup   1      6m1s
+copies of payments: 3, 3 before the way back
+NAME                 STATUS   ROLES           AGE   VERSION
+shop-control-plane   Ready    control-plane   25m   v1.35.8
+shop-worker          Ready    <none>          25m   v1.35.8
+shop-worker2         Ready    <none>          25m   v1.35.8
+NAME                                         IMAGE
+etcd-shop-control-plane                      registry.k8s.io/etcd:3.6.8-0
+kube-apiserver-shop-control-plane            registry.k8s.io/kube-apiserver:v1.35.8
+kube-controller-manager-shop-control-plane   registry.k8s.io/kube-controller-manager:v1.35.8
+kube-scheduler-shop-control-plane            registry.k8s.io/kube-scheduler:v1.35.8

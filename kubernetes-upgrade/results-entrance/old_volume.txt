@@ -1,0 +1,5 @@
+Warning: spec.template.spec.volumes[0].gitRepo: deprecated in v1.11, and disabled by default in v1.33+
+deployment.apps/help-pages-old created
+NAME                              READY   STATUS              RESTARTS   AGE
+help-pages-old-6599fb9f94-2qq7s   0/1     ContainerCreating   0          25s
+FailedMount: MountVolume.SetUp failed for volume "pages" : git-repo volume plugin has been disabled; if necessary, it may be re-enabled by enabling the feature-gate `GitRepoVolumeDriver`

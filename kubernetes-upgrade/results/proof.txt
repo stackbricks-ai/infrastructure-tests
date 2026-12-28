@@ -1,0 +1,36 @@
+
+=== 23:52:21 are the findings real?
+
+# the control plane of each version with the old switch
+v1.35.8: W1227 23:52:23.804258      10 feature_gate.go:410] Setting GA feature gate TopologyAwareHints=true. It will be removed in a future release.
+v1.36.4: E1227 23:52:24.157611      11 run.go:72] "command failed" err="unrecognized feature gate: TopologyAwareHints"
+
+# the kubelet of each version with the settings of shop-worker
+v1.35.8: no complaint about switches
+v1.36.4: panic: failed to merge global and in-flight KubeletConfiguration while setting defaults, error: unrecognized feature gate: TopologyAwareHints
+
+# emptying each machine, without doing it
+shop-worker:
+nothing refuses
+shop-worker, also deleting programs started by hand:
+nothing refuses
+shop-worker2:
+cannot delete Pods that declare no controller (use --force to override): office/notes
+error: unable to drain node "shop-worker2" due to error: cannot delete Pods that declare no controller (use --force to override): office/notes, continuing command...
+nothing refuses
+shop-worker2, also deleting programs started by hand:
+      3 error when evicting pods/"payments-7bd4f65bb8-t8hhz" -n "office" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+      1 error when evicting pods/"payments-7bd4f65bb8-t8hhz" -n "office": global timeout reached: 15s
+      1 error: unable to drain node "shop-worker2" due to error: error when evicting pods/"payments-7bd4f65bb8-t8hhz" -n "office": global timeout reached: 15s, continuing command...
+nothing refuses
+
+# a new program in the space with the leftover rule
+Error from server (InternalError): Internal error occurred: failed calling webhook "pods.old-policy.test": failed to call webhook: Post "https://old-policy.old-policy.svc:443/?timeout=5s": service "old-policy" not found
+
+# the forgotten file
+error: resource mapping not found for name: "nightly-report" namespace: "office" from "system/before/nightly-report.yaml": no matches for kind "CronJob" in version "batch/v1beta1"
+ensure CRDs are installed first
+
+# the test version of the interface
+Warning: networking.k8s.io/v1beta1 ServiceCIDR is deprecated in v1.34+, unavailable in v1.37+
+servicecidr.networking.k8s.io/office unchanged (server dry run)

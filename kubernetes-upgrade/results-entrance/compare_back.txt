@@ -1,0 +1,9 @@
+61 questions, 59 same, 2 different
+
+[timeouts] 20 s on a page without a setting
+  before: 200 after about 20 s
+  after:  200 after about 88 s
+
+[certificate] TLS 1.2
+  before: TLSv1.2
+  after:  refused
