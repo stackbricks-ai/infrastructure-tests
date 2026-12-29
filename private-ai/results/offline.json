@@ -1,0 +1,158 @@
+[
+ {
+  "id": "g07-1",
+  "kind": "known",
+  "group": "general",
+  "lang": "en",
+  "question": "What is the part number of the spare filter?",
+  "source": "g07.md",
+  "must_contain": [
+   "FL-220"
+  ],
+  "status": 200,
+  "answer": "The part number of the spare filter is FL-220.",
+  "sources": [
+   "g04.md",
+   "g06.md",
+   "g07.md",
+   "g10.md"
+  ],
+  "seconds": 44.3,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "e02-2",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "ro",
+  "question": "Care este abaterea acceptată la calibrarea HX-9?",
+  "source": "e02.md",
+  "must_contain": [
+   "40"
+  ],
+  "status": 200,
+  "answer": "Abaterea acceptată este de plus sau minus 40 ppm.",
+  "sources": [
+   "e02.md",
+   "e04.md",
+   "e10.md",
+   "e11.md",
+   "g04.md",
+   "g05.md",
+   "g06.md",
+   "g08.md"
+  ],
+  "seconds": 47.3,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "e08-2",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "en",
+  "question": "Why did we reject the Altodemo motor?",
+  "source": "e08.md",
+  "must_contain": [
+   [
+    "ten year",
+    "10 year",
+    "parts",
+    "guarantee"
+   ]
+  ],
+  "status": 200,
+  "answer": "We rejected the Altodemo motor because its supplier could not guarantee parts for ten years, whereas the Motodemo motor passed 8,000 hours of testing.",
+  "sources": [
+   "e05.md",
+   "e07.md",
+   "e08.md",
+   "e09.md",
+   "g04.md",
+   "g06.md",
+   "g08.md",
+   "g10.md"
+  ],
+  "seconds": 48.8,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "e10-1",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "en",
+  "question": "To what torque do I tighten the heat exchanger screws?",
+  "source": "e10.md",
+  "must_contain": [
+   "3.2"
+  ],
+  "status": 200,
+  "answer": "You must tighten the four M5 screws crosswise to 3.2 newton metres, but never exceed 3.5 newton metres because the plastic frame cracks.",
+  "sources": [
+   "e03.md",
+   "e04.md",
+   "e05.md",
+   "e10.md",
+   "g05.md",
+   "g06.md",
+   "g07.md",
+   "g08.md"
+  ],
+  "seconds": 48.3,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "g03-2",
+  "kind": "known",
+  "group": "general",
+  "lang": "ro",
+  "question": "Câte zile pe săptămână pot lucra de acasă?",
+  "source": "g03.md",
+  "must_contain": [
+   [
+    "2",
+    "două"
+   ]
+  ],
+  "status": 200,
+  "answer": "Lucrul de acasă este permis cel mult 2 zile pe săptămână, cu acordul șefului direct.",
+  "sources": [
+   "g01.md",
+   "g02.md",
+   "g03.md",
+   "g09.md"
+  ],
+  "seconds": 27.3,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "e01-1",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "ro",
+  "question": "Ce rulment folosim la repararea zgomotului de la BR-200?",
+  "source": "e01.md",
+  "must_contain": [
+   "608-2RS"
+  ],
+  "status": 200,
+  "answer": "Se înlocuiește rulmentul cu modelul 608-2RS de la Rulotest.",
+  "sources": [
+   "e01.md",
+   "e04.md",
+   "e08.md",
+   "e09.md",
+   "g04.md",
+   "g05.md",
+   "g06.md",
+   "g07.md"
+  ],
+  "seconds": 49.8,
+  "right": true,
+  "source_right": true
+ }
+]

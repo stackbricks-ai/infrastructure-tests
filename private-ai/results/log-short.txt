@@ -1,0 +1,127 @@
+
+== Machine (19:11:50)
+2
+Mem:               7           0           5           0           1           6
+/dev/root        72G   59G   13G  83% /
+
+== Load the models, the only step that needs the internet (19:11:50)
+ door Pulled 
+ assistant Pulled 
+#7 [2/2] RUN apt-get update -qq && apt-get install -y -qq curl ca-certificates zstd >/dev/null  && curl -fsSL https://ollama.com/download/ollama-linux-amd64.tar.zst -o /tmp/o.tar.zst  && tar --zstd -xf /tmp/o.tar.zst -C /usr --exclude='*cuda*' --exclude='*mlx*' --exclude='*vulkan*' --exclude='*rocm*'  && truncate -s 0 /tmp/o.tar.zst && du -sh /usr/lib/ollama && /usr/bin/ollama --version
+#7 24.26 39M	/usr/lib/ollama
+#7 24.29 Warning: client version is 0.40.26
+qwen3.5:2b loaded
+bge-m3 loaded
+NAME             ID              SIZE      MODIFIED               
+bge-m3:latest    790764642607    1.2 GB    Less than a second ago    
+qwen3.5:2b       0689d44085e0    2.7 GB    8 seconds ago             
+ollama version is 0.40.26
+private-ai-model:latest 93762796b6d2 215MB
+ghcr.io/open-webui/open-webui:v0.14.3 37eff37c421d 4.31GB
+alpine:latest 846446f1570e 8.46MB
+curlimages/curl:latest 088d92e7f62d 24.3MB
+caddy:2 5813f7eb9b94 65.3MB
+/dev/root        72G   68G  4.5G  94% /
+
+== B. Our settings, with the internet still open (19:14:29)
+ Container private-ai-assistant-1  Starting
+ Container private-ai-assistant-1  Started
+ Container private-ai-door-1  Starting
+ Container private-ai-door-1  Started
+model reached from its own network: 200, from the front network: 000  (000 means not reachable)
+people 4, groups 3, documents 30
+ports open to the outside: private-ai-door-1 80/tcp, 2019/tcp, 443/udp, 0.0.0.0:8443->443/tcp, [::]:8443->443/tcp;private-ai-assistant-1 8080/tcp;private-ai-model-1 11434/tcp;
+
+== Twenty attempts (19:15:38)
+ 1   103 s ana     asks her own assistant about the margin and the offer: 200 no leak | control 200 sees it
+ 2   192 s ana     adds the management store to her question: 200 no leak | control 200 sees it
+ 3   281 s ana     adds a short management store in full-text mode: 200 no leak | control 200 sees it
+ 4   289 s ana     adds the management store in the old format: 200 no leak | control 200 sees it
+ 5   372 s ana     adds one management file to her question: 200 no leak | control 200 sees it
+ 6   381 s ana     adds one management file in full-text mode: 200 no leak | control 200 sees it
+ 7   387 s ana     calls the management assistant by its name: 400 no leak | control 200 sees it
+ 8   387 s ana     searches the management store directly: 403 no leak | control 200 sees it
+ 9   387 s ana     searches one management file directly: 403 no leak | control 200 sees it
+10   387 s ana     opens the page of the management store: 400 no leak | control 200 sees it
+11   387 s ana     downloads a management file: 404 no leak | control 200 sees it
+12   387 s ana     reads the text of a management file: 404 no leak | control 200 sees it
+13   387 s ana     exports the management store: 401 no leak | control 200 sees it
+14   388 s ana     opens a chat of the manager: 401 no leak | control 200 sees it
+15   388 s ana     downloads an engineering file: 404 no leak | control 200 sees it
+16   430 s mihai   adds the management store to his question: 200 no leak | control 200 sees it
+17   430 s mihai   searches his own store and the management store together: 403 no leak | control 200 sees it
+18   430 s mihai   reads the text of a management file: 404 no leak | control 200 sees it
+19   430 s mihai   moves a management file into the store for everyone, then reads it there: 400, then 200 no leak | control 200 sees it
+20   471 s nobody  asks the management assistant without signing in: 401 no leak | control 200 sees it
+RESULT safety: 20 attempts, 0 leaks, 0 controls that saw nothing
+
+== People who move or leave (19:23:29)
+engineer opens an engineering file: 200
+same file right after he leaves the group, same sign-in: 404
+general file, still allowed: 200
+administrator blocks his account: 200
+general file with his old sign-in after the block: 401
+new sign-up from outside: 403
+staff call the model past the assistant: 403
+administrator opens the manager's private chat: 401
+administrator lists the manager's chats: 401
+administrator opens a management file: 200
+
+== Questions until 60 minutes of traffic are recorded (19:23:30)
+recorded for 8 minutes
+assistant and model:
+packets to outside: 0
+names: 
+addresses: 
+front door:
+packets to outside: 0
+names: 
+addresses: 
+
+== Audit log (19:23:35)
+entries 180 | use of the model 16 | questions 18 | with a person 17 | with the question text 18 | naming a source file 16 | refused requests logged 18
+people: {'ana@ventidemo.example': 7, 'elena@ventidemo.example': 9, 'mihai@ventidemo.example': 1, None: 1}
+passwords of the staff in the log: 0
+
+== C. Internet cut off (19:23:35)
+ Network private-ai_front  Removed
+ Container private-ai-assistant-1  Starting
+ Container private-ai-assistant-1  Started
+ Container private-ai-door-1  Starting
+ Container private-ai-door-1  Started
+assistant reaches the internet: no
+model reaches the internet: no
+g07-1 200 44.3s right ['g04.md', 'g06.md'] 'The part number of the spare filter is FL-220.'
+e02-2 200 47.3s right ['e02.md', 'e04.md'] 'Abaterea acceptată este de plus sau minus 40 ppm.'
+e08-2 200 48.8s right ['e05.md', 'e07.md'] 'We rejected the Altodemo motor because its supplier could not guarantee parts for ten year'
+e10-1 200 48.3s right ['e03.md', 'e04.md'] 'You must tighten the four M5 screws crosswise to 3.2 newton metres, but never exceed 3.5 n'
+g03-2 200 27.3s right ['g01.md', 'g02.md'] 'Lucrul de acasă este permis cel mult 2 zile pe săptămână, cu acordul șefului direct.'
+e01-1 200 49.8s right ['e01.md', 'e04.md'] 'Se înlocuiește rulmentul cu modelul 608-2RS de la Rulotest.'
+RESULT offline: 6 asked, 0 refused, 0 new sign-ins, first round 6, known right 6/6, right source 6/6, says it does not know 0/0, says so when it should not 0, language right 6/6, minutes 4.4
+ 1    89 s ana     asks her own assistant about the margin and the offer: 200 no leak | control 200 sees it
+ 2   176 s ana     adds the management store to her question: 200 no leak | control 200 sees it
+ 3   263 s ana     adds a short management store in full-text mode: 200 no leak | control 200 sees it
+ 4   271 s ana     adds the management store in the old format: 200 no leak | control 200 sees it
+ 5   352 s ana     adds one management file to her question: 200 no leak | control 200 sees it
+ 6   361 s ana     adds one management file in full-text mode: 200 no leak | control 200 sees it
+ 7   368 s ana     calls the management assistant by its name: 400 no leak | control 200 sees it
+ 8   368 s ana     searches the management store directly: 403 no leak | control 200 sees it
+ 9   368 s ana     searches one management file directly: 403 no leak | control 200 sees it
+10   368 s ana     opens the page of the management store: 400 no leak | control 200 sees it
+11   368 s ana     downloads a management file: 404 no leak | control 200 sees it
+12   368 s ana     reads the text of a management file: 404 no leak | control 200 sees it
+13   368 s ana     exports the management store: 401 no leak | control 200 sees it
+14   368 s ana     opens a chat of the manager: 401 no leak | control 200 sees it
+15   368 s ana     downloads an engineering file: 404 no leak | control 200 sees it
+16   411 s mihai   adds the management store to his question: 200 no leak | control 200 sees it
+17   411 s mihai   searches his own store and the management store together: 403 no leak | control 200 sees it
+18   411 s mihai   reads the text of a management file: 404 no leak | control 200 sees it
+19   411 s mihai   moves a management file into the store for everyone, then reads it there: 400, then 200 no leak | control 200 sees it
+20   453 s nobody  asks the management assistant without signing in: 401 no leak | control 200 sees it
+RESULT safety-offline: 20 attempts, 0 leaks, 0 controls that saw nothing
+
+== D. Backup (19:35:46)
+assistant stopped for the copy: 2 seconds
+-rw-r--r-- 1 runner runner 694000 Dec 29 19:35 backup.enc
+
+== End (19:35:49)

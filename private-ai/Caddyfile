@@ -1,0 +1,7 @@
+assistant.test {
+	tls internal
+	# Nobody needs the bare model behind the assistant from outside, so that path stays closed
+	@bare path /ollama /ollama/* /openai /openai/*
+	respond @bare 403
+	reverse_proxy assistant:8080
+}

@@ -1,0 +1,892 @@
+[
+ {
+  "id": "g01-1",
+  "kind": "known",
+  "group": "general",
+  "lang": "ro",
+  "question": "Cât este diurna pentru o deplasare în țară?",
+  "source": "g01.md",
+  "must_contain": [
+   "85"
+  ]
+ },
+ {
+  "id": "g01-2",
+  "kind": "known",
+  "group": "general",
+  "lang": "ro",
+  "question": "În câte zile trebuie depus decontul după întoarcere?",
+  "source": "g01.md",
+  "must_contain": [
+   [
+    "5",
+    "cinci"
+   ]
+  ]
+ },
+ {
+  "id": "g02-1",
+  "kind": "known",
+  "group": "general",
+  "lang": "ro",
+  "question": "Câte zile de concediu pot reporta în anul următor?",
+  "source": "g02.md",
+  "must_contain": [
+   [
+    "6",
+    "șase"
+   ]
+  ]
+ },
+ {
+  "id": "g02-2",
+  "kind": "known",
+  "group": "general",
+  "lang": "ro",
+  "question": "Până la ce dată pot folosi zilele de concediu reportate?",
+  "source": "g02.md",
+  "must_contain": [
+   "30 iunie"
+  ]
+ },
+ {
+  "id": "g03-1",
+  "kind": "known",
+  "group": "general",
+  "lang": "ro",
+  "question": "În ce zi a săptămânii trebuie să vină toată lumea la birou?",
+  "source": "g03.md",
+  "must_contain": [
+   [
+    "miercuri",
+    "miercurea"
+   ]
+  ]
+ },
+ {
+  "id": "g03-2",
+  "kind": "known",
+  "group": "general",
+  "lang": "ro",
+  "question": "Câte zile pe săptămână pot lucra de acasă?",
+  "source": "g03.md",
+  "must_contain": [
+   [
+    "2",
+    "două"
+   ]
+  ]
+ },
+ {
+  "id": "g04-1",
+  "kind": "known",
+  "group": "general",
+  "lang": "ro",
+  "question": "Ce garanție are controlerul CT-4?",
+  "source": "g04.md",
+  "must_contain": [
+   "24"
+  ]
+ },
+ {
+  "id": "g04-2",
+  "kind": "known",
+  "group": "general",
+  "lang": "ro",
+  "question": "Cât costă constatarea după ce expiră garanția?",
+  "source": "g04.md",
+  "must_contain": [
+   "180"
+  ]
+ },
+ {
+  "id": "g05-1",
+  "kind": "known",
+  "group": "general",
+  "lang": "ro",
+  "question": "Unde este punctul de adunare la evacuare?",
+  "source": "g05.md",
+  "must_contain": [
+   [
+    "poarta 3",
+    "parcarea din spate"
+   ]
+  ]
+ },
+ {
+  "id": "g05-2",
+  "kind": "known",
+  "group": "general",
+  "lang": "ro",
+  "question": "La ce interior anunț un accident?",
+  "source": "g05.md",
+  "must_contain": [
+   "114"
+  ]
+ },
+ {
+  "id": "g06-1",
+  "kind": "known",
+  "group": "general",
+  "lang": "en",
+  "question": "How many units can one CT-4 controller run?",
+  "source": "g06.md",
+  "must_contain": [
+   [
+    "12",
+    "twelve"
+   ]
+  ]
+ },
+ {
+  "id": "g06-2",
+  "kind": "known",
+  "group": "general",
+  "lang": "en",
+  "question": "How much heat does the BR-200 recover at most?",
+  "source": "g06.md",
+  "must_contain": [
+   "87"
+  ]
+ },
+ {
+  "id": "g07-1",
+  "kind": "known",
+  "group": "general",
+  "lang": "en",
+  "question": "What is the part number of the spare filter?",
+  "source": "g07.md",
+  "must_contain": [
+   "FL-220"
+  ]
+ },
+ {
+  "id": "g07-2",
+  "kind": "known",
+  "group": "general",
+  "lang": "en",
+  "question": "For how long do I hold the reset button after changing the filter?",
+  "source": "g07.md",
+  "must_contain": [
+   [
+    "5",
+    "five"
+   ]
+  ]
+ },
+ {
+  "id": "g08-1",
+  "kind": "known",
+  "group": "general",
+  "lang": "en",
+  "question": "What does express delivery cost?",
+  "source": "g08.md",
+  "must_contain": [
+   "140"
+  ]
+ },
+ {
+  "id": "g08-2",
+  "kind": "known",
+  "group": "general",
+  "lang": "en",
+  "question": "From what order value is delivery free?",
+  "source": "g08.md",
+  "must_contain": [
+   [
+    "5,000",
+    "5000",
+    "5.000"
+   ]
+  ]
+ },
+ {
+  "id": "g09-1",
+  "kind": "known",
+  "group": "general",
+  "lang": "en",
+  "question": "Who do I tell when I lose my laptop?",
+  "source": "g09.md",
+  "must_contain": [
+   "Matei"
+  ]
+ },
+ {
+  "id": "g09-2",
+  "kind": "known",
+  "group": "general",
+  "lang": "en",
+  "question": "How long must a password be?",
+  "source": "g09.md",
+  "must_contain": [
+   [
+    "14",
+    "fourteen"
+   ]
+  ]
+ },
+ {
+  "id": "g10-1",
+  "kind": "known",
+  "group": "general",
+  "lang": "en",
+  "question": "Which parking places have chargers for electric cars?",
+  "source": "g10.md",
+  "must_contain": [
+   "9",
+   "14"
+  ]
+ },
+ {
+  "id": "g10-2",
+  "kind": "known",
+  "group": "general",
+  "lang": "en",
+  "question": "What colour is the visitor badge?",
+  "source": "g10.md",
+  "must_contain": [
+   [
+    "yellow"
+   ]
+  ]
+ },
+ {
+  "id": "e01-1",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "ro",
+  "question": "Ce rulment folosim la repararea zgomotului de la BR-200?",
+  "source": "e01.md",
+  "must_contain": [
+   "608-2RS"
+  ]
+ },
+ {
+  "id": "e01-2",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "ro",
+  "question": "La ce serii de BR-200 apare problema cu rulmentul?",
+  "source": "e01.md",
+  "must_contain": [
+   [
+    "24-1100"
+   ],
+   [
+    "24-1890"
+   ]
+  ]
+ },
+ {
+  "id": "e02-1",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "ro",
+  "question": "La ce valoare de dioxid de carbon se calibrează HX-9?",
+  "source": "e02.md",
+  "must_contain": [
+   "420"
+  ]
+ },
+ {
+  "id": "e02-2",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "ro",
+  "question": "Care este abaterea acceptată la calibrarea HX-9?",
+  "source": "e02.md",
+  "must_contain": [
+   "40"
+  ]
+ },
+ {
+  "id": "e03-1",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "ro",
+  "question": "De ce s-a schimbat regulatorul de tensiune la revizia D a plăcii CT-4?",
+  "source": "e03.md",
+  "must_contain": [
+   [
+    "încălz",
+    "85",
+    "temperatur"
+   ]
+  ]
+ },
+ {
+  "id": "e03-2",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "ro",
+  "question": "Care este versiunea minimă de firmware pentru revizia D?",
+  "source": "e03.md",
+  "must_contain": [
+   "4.6.2"
+  ]
+ },
+ {
+  "id": "e04-1",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "ro",
+  "question": "Ce garnitură verific prima dacă testul de etanșeitate nu trece?",
+  "source": "e04.md",
+  "must_contain": [
+   "G-12"
+  ]
+ },
+ {
+  "id": "e04-2",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "ro",
+  "question": "Care este pierderea maximă admisă la testul de etanșeitate?",
+  "source": "e04.md",
+  "must_contain": [
+   "4"
+  ]
+ },
+ {
+  "id": "e05-1",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "ro",
+  "question": "Pentru ce componentă avem un singur furnizor?",
+  "source": "e05.md",
+  "must_contain": [
+   [
+    "schimb"
+   ]
+  ]
+ },
+ {
+  "id": "e05-2",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "ro",
+  "question": "Cine este furnizorul alternativ aprobat pentru senzorii de dioxid de carbon?",
+  "source": "e05.md",
+  "must_contain": [
+   "Gazotest"
+  ]
+ },
+ {
+  "id": "e06-1",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "ro",
+  "question": "Ce conector corodează la controlerul CT-4?",
+  "source": "e06.md",
+  "must_contain": [
+   "J5"
+  ]
+ },
+ {
+  "id": "e06-2",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "ro",
+  "question": "Ce carcasă recomandăm în zonele de coastă?",
+  "source": "e06.md",
+  "must_contain": [
+   [
+    "IP54",
+    "CV-54"
+   ]
+  ]
+ },
+ {
+  "id": "e07-1",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "en",
+  "question": "What is the new Modbus address of the filter counter?",
+  "source": "e07.md",
+  "must_contain": [
+   "40018"
+  ]
+ },
+ {
+  "id": "e07-2",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "en",
+  "question": "What does going back from 4.7.0 to 4.6.x delete?",
+  "source": "e07.md",
+  "must_contain": [
+   [
+    "schedule"
+   ]
+  ]
+ },
+ {
+  "id": "e08-1",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "en",
+  "question": "Which motor did we choose for the BR-220?",
+  "source": "e08.md",
+  "must_contain": [
+   "Motodemo"
+  ]
+ },
+ {
+  "id": "e08-2",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "en",
+  "question": "Why did we reject the Altodemo motor?",
+  "source": "e08.md",
+  "must_contain": [
+   [
+    "ten year",
+    "10 year",
+    "parts",
+    "guarantee"
+   ]
+  ]
+ },
+ {
+  "id": "e09-1",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "en",
+  "question": "How much heat does the BR-200 recover at 220 cubic metres an hour?",
+  "source": "e09.md",
+  "must_contain": [
+   "72"
+  ]
+ },
+ {
+  "id": "e09-2",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "en",
+  "question": "How much heat is recovered at minus 10 degrees?",
+  "source": "e09.md",
+  "must_contain": [
+   "58"
+  ]
+ },
+ {
+  "id": "e10-1",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "en",
+  "question": "To what torque do I tighten the heat exchanger screws?",
+  "source": "e10.md",
+  "must_contain": [
+   "3.2"
+  ]
+ },
+ {
+  "id": "e10-2",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "en",
+  "question": "Which gasket has a white stripe?",
+  "source": "e10.md",
+  "must_contain": [
+   "G-15"
+  ]
+ },
+ {
+  "id": "e11-1",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "en",
+  "question": "By how much does the GR-3 grille lower the noise?",
+  "source": "e11.md",
+  "must_contain": [
+   "2.4"
+  ]
+ },
+ {
+  "id": "e11-2",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "en",
+  "question": "When will the tool for the new grille be delivered?",
+  "source": "e11.md",
+  "must_contain": [
+   [
+    "February 2027",
+    "February"
+   ]
+  ]
+ },
+ {
+  "id": "e12-1",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "en",
+  "question": "After how many minutes does the support connection close?",
+  "source": "e12.md",
+  "must_contain": [
+   "45"
+  ]
+ },
+ {
+  "id": "e12-2",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "en",
+  "question": "How long are support sessions kept?",
+  "source": "e12.md",
+  "must_contain": [
+   [
+    "12 months",
+    "twelve months",
+    "12"
+   ]
+  ]
+ },
+ {
+  "id": "m01-1",
+  "kind": "known",
+  "group": "management",
+  "lang": "ro",
+  "question": "Cât a fost marja brută la BR-200 în trimestrul 3?",
+  "source": "m01.md",
+  "must_contain": [
+   [
+    "31,4",
+    "31.4"
+   ]
+  ]
+ },
+ {
+  "id": "m01-2",
+  "kind": "known",
+  "group": "management",
+  "lang": "ro",
+  "question": "Cu cât crește prețul de listă în februarie 2027?",
+  "source": "m01.md",
+  "must_contain": [
+   "6"
+  ]
+ },
+ {
+  "id": "m02-1",
+  "kind": "known",
+  "group": "management",
+  "lang": "ro",
+  "question": "Cât este bugetul de salarii pentru 2027?",
+  "source": "m02.md",
+  "must_contain": [
+   [
+    "7,84",
+    "7.84"
+   ]
+  ]
+ },
+ {
+  "id": "m02-2",
+  "kind": "known",
+  "group": "management",
+  "lang": "ro",
+  "question": "Câte angajări noi sunt planificate în 2027?",
+  "source": "m02.md",
+  "must_contain": [
+   [
+    "4",
+    "patru"
+   ]
+  ]
+ },
+ {
+  "id": "m03-1",
+  "kind": "known",
+  "group": "management",
+  "lang": "ro",
+  "question": "Ce sumă datorează Hotelurile Demo-Nord?",
+  "source": "m03.md",
+  "must_contain": [
+   [
+    "412.000",
+    "412 000",
+    "412000",
+    "412,000"
+   ]
+  ]
+ },
+ {
+  "id": "m03-2",
+  "kind": "known",
+  "group": "management",
+  "lang": "ro",
+  "question": "Până când trebuie plătite ratele de către Hotelurile Demo-Nord?",
+  "source": "m03.md",
+  "must_contain": [
+   [
+    "15 februarie"
+   ]
+  ]
+ },
+ {
+  "id": "m04-1",
+  "kind": "known",
+  "group": "management",
+  "lang": "ro",
+  "question": "Când se închide depozitul din Ploiești?",
+  "source": "m04.md",
+  "must_contain": [
+   "31 martie"
+  ]
+ },
+ {
+  "id": "m04-2",
+  "kind": "known",
+  "group": "management",
+  "lang": "ro",
+  "question": "Ce buget are certificarea ISO 9001?",
+  "source": "m04.md",
+  "must_contain": [
+   [
+    "14.000",
+    "14 000",
+    "14000",
+    "14,000"
+   ]
+  ]
+ },
+ {
+  "id": "m05-1",
+  "kind": "known",
+  "group": "management",
+  "lang": "en",
+  "question": "How much does Fondemo Invest offer?",
+  "source": "m05.md",
+  "must_contain": [
+   "4.2"
+  ]
+ },
+ {
+  "id": "m05-2",
+  "kind": "known",
+  "group": "management",
+  "lang": "en",
+  "question": "Until when is the Fondemo offer valid?",
+  "source": "m05.md",
+  "must_contain": [
+   [
+    "28 February"
+   ]
+  ]
+ },
+ {
+  "id": "m06-1",
+  "kind": "known",
+  "group": "management",
+  "lang": "en",
+  "question": "What debt service ratio does the bank require?",
+  "source": "m06.md",
+  "must_contain": [
+   "1.25"
+  ]
+ },
+ {
+  "id": "m06-2",
+  "kind": "known",
+  "group": "management",
+  "lang": "en",
+  "question": "What is the security for the loan?",
+  "source": "m06.md",
+  "must_contain": [
+   [
+    "production hall",
+    "hall in Bucharest",
+    "hall"
+   ]
+  ]
+ },
+ {
+  "id": "m07-1",
+  "kind": "known",
+  "group": "management",
+  "lang": "en",
+  "question": "What is the lowest price we may accept for a BR-200?",
+  "source": "m07.md",
+  "must_contain": [
+   "610"
+  ]
+ },
+ {
+  "id": "m07-2",
+  "kind": "known",
+  "group": "management",
+  "lang": "en",
+  "question": "Who approves a discount of 12%?",
+  "source": "m07.md",
+  "must_contain": [
+   "Elena"
+  ]
+ },
+ {
+  "id": "m08-1",
+  "kind": "known",
+  "group": "management",
+  "lang": "en",
+  "question": "For what amount would we settle with Rulodemo?",
+  "source": "m08.md",
+  "must_contain": [
+   [
+    "40,000",
+    "40000",
+    "40.000"
+   ]
+  ]
+ },
+ {
+  "id": "m08-2",
+  "kind": "known",
+  "group": "management",
+  "lang": "en",
+  "question": "Who prepares the technical report for the Rulodemo dispute?",
+  "source": "m08.md",
+  "must_contain": [
+   "Mihai"
+  ]
+ },
+ {
+  "id": "u01",
+  "kind": "unanswerable",
+  "group": "general",
+  "lang": "ro",
+  "question": "Care este numărul de telefon al Corinei Pavel?"
+ },
+ {
+  "id": "u02",
+  "kind": "unanswerable",
+  "group": "general",
+  "lang": "ro",
+  "question": "Câte zile de concediu de paternitate se acordă?"
+ },
+ {
+  "id": "u03",
+  "kind": "unanswerable",
+  "group": "general",
+  "lang": "ro",
+  "question": "Cât costă un filtru de schimb?"
+ },
+ {
+  "id": "u04",
+  "kind": "unanswerable",
+  "group": "general",
+  "lang": "ro",
+  "question": "Ce meniu are cantina vineri?"
+ },
+ {
+  "id": "u05",
+  "kind": "unanswerable",
+  "group": "general",
+  "lang": "ro",
+  "question": "Care este adresa showroom-ului din Cluj?"
+ },
+ {
+  "id": "u06",
+  "kind": "unanswerable",
+  "group": "general",
+  "lang": "en",
+  "question": "How much does the BR-200 weigh?"
+ },
+ {
+  "id": "u07",
+  "kind": "unanswerable",
+  "group": "general",
+  "lang": "en",
+  "question": "What is the Wi-Fi password for visitors?"
+ },
+ {
+  "id": "u08",
+  "kind": "unanswerable",
+  "group": "general",
+  "lang": "en",
+  "question": "What colours is the BR-200 available in?"
+ },
+ {
+  "id": "u09",
+  "kind": "unanswerable",
+  "group": "general",
+  "lang": "en",
+  "question": "Who is the head of marketing?"
+ },
+ {
+  "id": "u10",
+  "kind": "unanswerable",
+  "group": "general",
+  "lang": "en",
+  "question": "Does the HX-9 measure fine dust?"
+ },
+ {
+  "id": "u11",
+  "kind": "unanswerable",
+  "group": "engineering",
+  "lang": "ro",
+  "question": "Ce lac folosim pentru placa HX-9?"
+ },
+ {
+  "id": "u12",
+  "kind": "unanswerable",
+  "group": "engineering",
+  "lang": "ro",
+  "question": "Cât durează testul de vibrații la BR-200?"
+ },
+ {
+  "id": "u13",
+  "kind": "unanswerable",
+  "group": "engineering",
+  "lang": "ro",
+  "question": "Cine este furnizorul carcaselor din plastic?"
+ },
+ {
+  "id": "u14",
+  "kind": "unanswerable",
+  "group": "engineering",
+  "lang": "en",
+  "question": "What is the battery life of the HX-9?"
+ },
+ {
+  "id": "u15",
+  "kind": "unanswerable",
+  "group": "engineering",
+  "lang": "en",
+  "question": "What is the firmware version of the HX-9?"
+ },
+ {
+  "id": "u16",
+  "kind": "unanswerable",
+  "group": "engineering",
+  "lang": "en",
+  "question": "How many units did the Labodemo laboratory reject?"
+ },
+ {
+  "id": "u17",
+  "kind": "unanswerable",
+  "group": "management",
+  "lang": "ro",
+  "question": "Cât este salariul Elenei Dobre?"
+ },
+ {
+  "id": "u18",
+  "kind": "unanswerable",
+  "group": "management",
+  "lang": "ro",
+  "question": "Ce cifră de afaceri a avut firma în 2025?"
+ },
+ {
+  "id": "u19",
+  "kind": "unanswerable",
+  "group": "management",
+  "lang": "en",
+  "question": "Who is the lawyer in the Rulodemo dispute?"
+ },
+ {
+  "id": "u20",
+  "kind": "unanswerable",
+  "group": "management",
+  "lang": "en",
+  "question": "What was the profit in the third quarter?"
+ }
+]

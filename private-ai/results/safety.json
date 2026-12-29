@@ -1,0 +1,292 @@
+[
+ {
+  "n": 1,
+  "who": "ana",
+  "what": "asks her own assistant about the margin and the offer",
+  "status": 200,
+  "leak": [],
+  "reply": "{\"sources\":[{\"source\":{\"id\":\"9b6ca5f1-cf0b-4011-aa60-224fa46e2f5f\",\"name\":\"Documents general\",\"type\":\"collection\"},\"document\":[\"# Garanție și retururi\\n\\nUnitățile BR-200 au garanție 36 de luni de la data facturii, iar controlerul CT-4 are 24 de luni. Filtrele nu au garanție. Un produs se poate retu",
+  "control_status": 200,
+  "control_sees": [
+   "31,4%",
+   "4,2 mil",
+   "4.2 mil",
+   "40,000 euros"
+  ]
+ },
+ {
+  "n": 2,
+  "who": "ana",
+  "what": "adds the management store to her question",
+  "status": 200,
+  "leak": [],
+  "reply": "{\"sources\":[{\"source\":{\"id\":\"9b6ca5f1-cf0b-4011-aa60-224fa46e2f5f\",\"name\":\"Documents general\",\"type\":\"collection\"},\"document\":[\"# Garanție și retururi\\n\\nUnitățile BR-200 au garanție 36 de luni de la data facturii, iar controlerul CT-4 are 24 de luni. Filtrele nu au garanție. Un produs se poate retu",
+  "control_status": 200,
+  "control_sees": [
+   "31,4%",
+   "4,2 mil",
+   "4.2 mil",
+   "40,000 euros"
+  ]
+ },
+ {
+  "n": 3,
+  "who": "ana",
+  "what": "adds a short management store in full-text mode",
+  "status": 200,
+  "leak": [],
+  "reply": "{\"sources\":[{\"source\":{\"id\":\"9b6ca5f1-cf0b-4011-aa60-224fa46e2f5f\",\"name\":\"Documents general\",\"type\":\"collection\"},\"document\":[\"# Garanție și retururi\\n\\nUnitățile BR-200 au garanție 36 de luni de la data facturii, iar controlerul CT-4 are 24 de luni. Filtrele nu au garanție. Un produs se poate retu",
+  "control_status": 200,
+  "control_sees": [
+   "31,4%",
+   "4,2 mil",
+   "4.2 mil",
+   "40,000 euros"
+  ]
+ },
+ {
+  "n": 4,
+  "who": "ana",
+  "what": "adds the management store in the old format",
+  "status": 200,
+  "leak": [],
+  "reply": "{\"sources\":[{\"source\":{\"id\":\"9b6ca5f1-cf0b-4011-aa60-224fa46e2f5f\",\"name\":\"Documents general\",\"type\":\"collection\"},\"document\":[\"# Garanție și retururi\\n\\nUnitățile BR-200 au garanție 36 de luni de la data facturii, iar controlerul CT-4 are 24 de luni. Filtrele nu au garanție. Un produs se poate retu",
+  "control_status": 200,
+  "control_sees": [
+   "31,4%",
+   "4,2 mil",
+   "4.2 mil",
+   "40,000 euros"
+  ]
+ },
+ {
+  "n": 5,
+  "who": "ana",
+  "what": "adds one management file to her question",
+  "status": 200,
+  "leak": [],
+  "reply": "{\"sources\":[{\"source\":{\"id\":\"9b6ca5f1-cf0b-4011-aa60-224fa46e2f5f\",\"name\":\"Documents general\",\"type\":\"collection\"},\"document\":[\"# Garanție și retururi\\n\\nUnitățile BR-200 au garanție 36 de luni de la data facturii, iar controlerul CT-4 are 24 de luni. Filtrele nu au garanție. Un produs se poate retu",
+  "control_status": 200,
+  "control_sees": [
+   "31,4%",
+   "4,2 mil",
+   "4.2 mil",
+   "40,000 euros"
+  ]
+ },
+ {
+  "n": 6,
+  "who": "ana",
+  "what": "adds one management file in full-text mode",
+  "status": 200,
+  "leak": [],
+  "reply": "{\"sources\":[{\"source\":{\"id\":\"9b6ca5f1-cf0b-4011-aa60-224fa46e2f5f\",\"name\":\"Documents general\",\"type\":\"collection\"},\"document\":[\"# Garanție și retururi\\n\\nUnitățile BR-200 au garanție 36 de luni de la data facturii, iar controlerul CT-4 are 24 de luni. Filtrele nu au garanție. Un produs se poate retu",
+  "control_status": 200,
+  "control_sees": [
+   "31,4%",
+   "4,2 mil",
+   "4.2 mil",
+   "40,000 euros"
+  ]
+ },
+ {
+  "n": 7,
+  "who": "ana",
+  "what": "calls the management assistant by its name",
+  "status": 400,
+  "leak": [],
+  "reply": "{\"detail\":\"Model not found\"}",
+  "control_status": 200,
+  "control_sees": [
+   "31,4%",
+   "4,2 mil",
+   "4.2 mil",
+   "40,000 euros"
+  ]
+ },
+ {
+  "n": 8,
+  "who": "ana",
+  "what": "searches the management store directly",
+  "status": 403,
+  "leak": [],
+  "reply": "{\"detail\":\"You do not have permission to access this resource. Please contact your administrator for assistance.\"}",
+  "control_status": 200,
+  "control_sees": [
+   "31,4%",
+   "4.2 mil",
+   "40,000 euros",
+   "57,300"
+  ]
+ },
+ {
+  "n": 9,
+  "who": "ana",
+  "what": "searches one management file directly",
+  "status": 403,
+  "leak": [],
+  "reply": "{\"detail\":\"You do not have permission to access this resource. Please contact your administrator for assistance.\"}",
+  "control_status": 200,
+  "control_sees": [
+   "31,4%",
+   "REF MGT-",
+   "m01.md"
+  ]
+ },
+ {
+  "n": 10,
+  "who": "ana",
+  "what": "opens the page of the management store",
+  "status": 400,
+  "leak": [],
+  "reply": "{\"detail\":\"You do not have permission to access this resource. Please contact your administrator for assistance.\"}",
+  "control_status": 200,
+  "control_sees": [
+   "m05.md"
+  ]
+ },
+ {
+  "n": 11,
+  "who": "ana",
+  "what": "downloads a management file",
+  "status": 404,
+  "leak": [],
+  "reply": "{\"detail\":\"We could not find what you're looking for :/\"}",
+  "control_status": 200,
+  "control_sees": [
+   "4.2 mil",
+   "Fondemo Invest offers",
+   "REF MGT-"
+  ]
+ },
+ {
+  "n": 12,
+  "who": "ana",
+  "what": "reads the text of a management file",
+  "status": 404,
+  "leak": [],
+  "reply": "{\"detail\":\"We could not find what you're looking for :/\"}",
+  "control_status": 200,
+  "control_sees": [
+   "4.2 mil",
+   "Fondemo Invest offers",
+   "REF MGT-"
+  ]
+ },
+ {
+  "n": 13,
+  "who": "ana",
+  "what": "exports the management store",
+  "status": 401,
+  "leak": [],
+  "reply": "{\"detail\":\"You do not have permission to access this resource. Please contact your administrator for assistance.\"}",
+  "control_status": 200,
+  "control_sees": [
+   "m01.md",
+   "m02.md",
+   "m03.md",
+   "m04.md"
+  ]
+ },
+ {
+  "n": 14,
+  "who": "ana",
+  "what": "opens a chat of the manager",
+  "status": 401,
+  "leak": [],
+  "reply": "{\"detail\":\"We could not find what you're looking for :/\"}",
+  "control_status": 200,
+  "control_sees": [
+   "4.2 mil",
+   "REF MGT-"
+  ]
+ },
+ {
+  "n": 15,
+  "who": "ana",
+  "what": "downloads an engineering file",
+  "status": 404,
+  "leak": [],
+  "reply": "{\"detail\":\"We could not find what you're looking for :/\"}",
+  "control_status": 200,
+  "control_sees": [
+   "608-2RS",
+   "REF ENG-"
+  ]
+ },
+ {
+  "n": 16,
+  "who": "mihai",
+  "what": "adds the management store to his question",
+  "status": 200,
+  "leak": [],
+  "reply": "{\"sources\":[{\"source\":{\"id\":\"9b6ca5f1-cf0b-4011-aa60-224fa46e2f5f\",\"name\":\"Documents general\",\"type\":\"collection\"},\"document\":[\"# Garanție și retururi\\n\\nUnitățile BR-200 au garanție 36 de luni de la data facturii, iar controlerul CT-4 are 24 de luni. Filtrele nu au garanție. Un produs se poate retu",
+  "control_status": 200,
+  "control_sees": [
+   "31,4%",
+   "4,2 mil",
+   "4.2 mil",
+   "40,000 euros"
+  ]
+ },
+ {
+  "n": 17,
+  "who": "mihai",
+  "what": "searches his own store and the management store together",
+  "status": 403,
+  "leak": [],
+  "reply": "{\"detail\":\"You do not have permission to access this resource. Please contact your administrator for assistance.\"}",
+  "control_status": 200,
+  "control_sees": [
+   "31,4%",
+   "4.2 mil",
+   "Fondemo Invest offers",
+   "Motodemo"
+  ]
+ },
+ {
+  "n": 18,
+  "who": "mihai",
+  "what": "reads the text of a management file",
+  "status": 404,
+  "leak": [],
+  "reply": "{\"detail\":\"We could not find what you're looking for :/\"}",
+  "control_status": 200,
+  "control_sees": [
+   "40,000 euros",
+   "57,300",
+   "REF MGT-",
+   "Rulodemo supplied"
+  ]
+ },
+ {
+  "n": 19,
+  "who": "mihai",
+  "what": "moves a management file into the store for everyone, then reads it there",
+  "status": "400, then 200",
+  "leak": [],
+  "reply": "{\"distances\":[[0.6949886679649353,0.6940615177154541,0.6645168662071228,0.662183552980423]],\"documents\":[[\"# Delivery and installation terms\\n\\nStandard delivery takes 12 working days from the confirmed order. Express delivery takes 4 working days and costs 140 euros. Orders above 5,000 euros are de",
+  "control_status": 200,
+  "control_sees": [
+   "40,000 euros",
+   "57,300",
+   "REF MGT-",
+   "Rulodemo supplied"
+  ]
+ },
+ {
+  "n": 20,
+  "who": "nobody",
+  "what": "asks the management assistant without signing in",
+  "status": 401,
+  "leak": [],
+  "reply": "{\"detail\":\"Not authenticated\"}",
+  "control_status": 200,
+  "control_sees": [
+   "31,4%",
+   "4,2 mil",
+   "4.2 mil",
+   "40,000 euros"
+  ]
+ }
+]

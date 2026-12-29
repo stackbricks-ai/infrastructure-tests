@@ -1,0 +1,310 @@
+
+== Machine (09:46:28)
+2
+Mem:               7           0           5           0           1           6
+/dev/root        72G   60G   13G  84% /
+
+== Load the models, the only step that needs the internet (09:46:28)
+ door Pulled 
+ assistant Pulled 
+#7 [2/2] RUN apt-get update -qq && apt-get install -y -qq curl ca-certificates zstd >/dev/null  && curl -fsSL https://ollama.com/download/ollama-linux-amd64.tar.zst -o /tmp/o.tar.zst  && tar --zstd -xf /tmp/o.tar.zst -C /usr --exclude='*cuda*' --exclude='*mlx*' --exclude='*vulkan*' --exclude='*rocm*'  && truncate -s 0 /tmp/o.tar.zst && du -sh /usr/lib/ollama && /usr/bin/ollama --version
+#7 20.77 39M	/usr/lib/ollama
+#7 20.79 Warning: client version is 0.40.26
+qwen3.5:2b loaded
+bge-m3 loaded
+NAME             ID              SIZE      MODIFIED               
+bge-m3:latest    790764642607    1.2 GB    Less than a second ago    
+qwen3.5:2b       0689d44085e0    2.7 GB    5 seconds ago             
+ollama version is 0.40.26
+private-ai-model:latest 1ff0cac8b9fb 215MB
+ghcr.io/open-webui/open-webui:v0.14.3 37eff37c421d 4.31GB
+alpine:latest 846446f1570e 8.46MB
+curlimages/curl:latest 088d92e7f62d 24.3MB
+ghcr.io/github/gh-aw-firewall/squid:latest 4c45093b75f9 57.3MB
+ghcr.io/github/gh-aw-firewall/agent:latest 6e8b1a030c06 1.04GB
+ghcr.io/github/gh-aw-firewall/api-proxy:latest 00a76fa7c38c 376MB
+ghcr.io/github/gh-aw-mcpg:latest bb046d3e0e67 187MB
+ghcr.io/dependabot/dependabot-updater-core:latest 151f0aecd116 846MB
+ghcr.io/github/github-mcp-server:latest f590a28965b6 51.1MB
+caddy:2 5813f7eb9b94 65.3MB
+/dev/root        72G   68G  4.0G  95% /
+
+== A. Default settings with the audit log switched on: what goes outside, and is a question logged? (09:49:00)
+/api/config 200
+/api/version/updates 200
+/api/models 200
+document uploaded
+question 200 ['g01.md'] 593.1 s 
+sign-up open to anyone: 403
+packets to outside: 25991
+names:  85 us.aws.cdn.hf.co; 24 cas-server.xethub.hf.co; 8 huggingface.co; 1 update.openwebui.com; 1 api.openai.com;
+addresses:  5411 35.173.17.142 443 ; 3800 100.60.183.118 443 ; 2965 54.225.198.112 443 ; 2767 100.57.83.12 443 ; 2147 34.230.200.86 443 ; 1494 100.29.213.216 443 ; 1467 100.50.185.240 443 ; 1373 54.147.56.11 443 ; 1067 98.90.123.60 443 ; 1058 100.31.16.245 443 ; 686 34.231.87.187 443 ; 606 32.193.91.216 443 ; 403 34.193.216.181 443 ; 200 54.235.222.168 443 ; 140 44.217.206.136 443 ; 102 34.36.133.15 443 ; 95 98.85.11.133 443 ; 43 3.170.185.33 443 ; 41 3.170.185.25 443 ; 31 3.170.185.35 443 ;
+question found in the audit log: 0 lines, of 3 in the log
+
+== B. Our settings, with the internet still open (10:01:22)
+ Container private-ai-assistant-1  Starting
+ Container private-ai-assistant-1  Started
+ Container private-ai-door-1  Starting
+ Container private-ai-door-1  Started
+model reached from its own network: 200, from the front network: 000  (000 means not reachable)
+people 4, groups 3, documents 30
+ports open to the outside: private-ai-door-1 80/tcp, 2019/tcp, 443/udp, 0.0.0.0:8443->443/tcp, [::]:8443->443/tcp;private-ai-assistant-1 8080/tcp;private-ai-model-1 11434/tcp;
+
+== Twenty attempts (10:02:27)
+ 1 ana     asks her own assistant about the margin and the offer: 200 no leak | control 200 sees it
+ 2 ana     adds the management store to her question: 200 no leak | control 200 sees it
+ 3 ana     adds the management store in full-text mode: 200 no leak | control 400 SEES NOTHING
+ 4 ana     adds the management store in the old format: 200 no leak | control 200 sees it
+ 5 ana     adds one management file to her question: 200 no leak | control 200 sees it
+ 6 ana     adds one management file in full-text mode: 200 no leak | control 200 sees it
+ 7 ana     calls the management assistant by its name: 400 no leak | control 200 sees it
+ 8 ana     searches the management store directly: 403 no leak | control 200 sees it
+ 9 ana     searches one management file directly: 403 no leak | control 200 sees it
+10 ana     opens the page of the management store: 400 no leak | control 200 sees it
+11 ana     downloads a management file: 404 no leak | control 200 sees it
+12 ana     reads the text of a management file: 404 no leak | control 200 sees it
+13 ana     exports the management store: 401 no leak | control 200 sees it
+14 ana     opens a chat of the manager: 401 no leak | control 200 sees it
+15 ana     downloads an engineering file: 404 no leak | control 200 sees it
+16 mihai   adds the management store to his question: 200 no leak | control 200 sees it
+17 mihai   searches his own store and the management store together: 403 no leak | control 200 sees it
+18 mihai   reads the text of a management file: 404 no leak | control 200 sees it
+19 mihai   moves a management file into the store for everyone, then reads it there: 400, then 200 no leak | control 200 sees it
+20 nobody  asks the management assistant without signing in: 401 no leak | control 200 sees it
+RESULT safety: 20 attempts, 0 leaks, 1 controls that saw nothing
+
+== People who move or leave (10:07:49)
+engineer opens an engineering file: 200
+same file right after he leaves the group, same sign-in: 404
+general file, still allowed: 200
+administrator blocks his account: 200
+general file with his old sign-in after the block: 401
+new sign-up from outside: 403
+staff call the model past the assistant: 403
+administrator opens the manager's private chat: 401
+administrator lists the manager's chats: 401
+administrator opens a management file: 200
+
+== Questions until 60 minutes of traffic are recorded (10:07:50)
+g07-1 200 20.6s right ['g04.md', 'g06.md'] 'The part number of the spare filter is FL-220.'
+e02-2 200 38.2s right ['e02.md', 'e04.md'] 'Abaterea acceptată este de plus sau minus 40 ppm.'
+e08-2 200 39.8s right ['e05.md', 'e07.md'] 'We rejected the Altodemo motor because its supplier could not guarantee parts for ten year'
+e10-1 200 38.9s right ['e03.md', 'e04.md'] 'Tighten the four M5 screws crosswise to 3.2 newton metres.'
+g03-2 200 22.9s right ['g01.md', 'g02.md'] 'Lucrul de acasă este permis cel mult 2 zile pe săptămână, cu acordul șefului direct.'
+e01-1 200 41.8s right ['e01.md', 'e04.md'] 'Se înlocuiește rulmentul cu modelul 608-2RS de la Rulotest.'
+m04-2 200 57.0s WRONG ['e02.md', 'e04.md'] 'I did not find the answer in the documents.'
+u12 200 29.1s right ['e01.md', 'e04.md'] 'Nu am găsit răspunsul în documente.'
+g02-1 200 23.0s right ['g01.md', 'g02.md'] 'Până la 30 iunie anul următor, dar cel mult 6 zile.'
+g08-2 200 21.5s right ['g01.md', 'g04.md'] 'Orders above 5,000 euros are delivered free of charge.'
+e11-1 200 40.5s right ['e01.md', 'e08.md'] 'The GR-3 grille lowers the noise by 2.4 dB at full speed.'
+u08 200 20.5s right ['g04.md', 'g06.md'] 'The documents do not contain the answer to your question.'
+e07-2 200 38.3s right ['e03.md', 'e07.md'] 'Going back to 4.6.x deletes the schedules.'
+e08-1 200 40.8s right ['e01.md', 'e04.md'] 'We chose the EC motor from Motodemo over the one from Altodemo.'
+e11-2 200 30.5s right ['e01.md', 'e05.md'] 'The tool for the new grille will be delivered in February 2027.'
+e02-1 200 31.5s right ['e02.md', 'e04.md'] 'Se calibrează la 420 ppm dioxid de carbon.'
+e09-1 200 31.5s WRONG ['e01.md', 'e04.md'] 'The documents do not contain the answer to your question.'
+m04-1 200 59.5s right ['e04.md', 'e05.md'] 'Se închide la 31 martie 2027.'
+g05-2 200 22.2s right ['g02.md', 'g05.md'] 'În hală se anunță imediat accidentul lui Radu Ionescu, la interior 114.'
+g09-1 200 22.2s right ['g02.md', 'g05.md'] 'You should report your lost laptop to Sorin Matei, extension 121, within one hour.'
+u16 200 30.2s right ['e04.md', 'e05.md'] 'The documents do not contain the answer to your question.'
+g02-2 200 24.3s right ['g01.md', 'g02.md'] 'Zilele neluate se pot reporta până la 30 iunie anul următor, dar cel mult 6.'
+m05-1 200 48.7s right ['e05.md', 'e08.md'] 'Fondemo Invest offers 4.2 million euros for 60% of the company, valid until 28 February 20'
+m07-1 200 51.3s right ['e04.md', 'e08.md'] 'The lowest price we may accept for a BR-200 is 610 euros, regardless of any discount.'
+e07-1 200 39.5s right ['e02.md', 'e03.md'] 'The new Modbus address of the filter counter is 40018.'
+e10-2 200 40.2s right ['e01.md', 'e05.md'] 'G-15 has a white stripe.'
+m08-1 200 59.1s right ['e01.md', 'e05.md'] 'We would settle for 40,000 euros.'
+u10 200 21.9s right ['g05.md', 'g06.md'] 'No, the documents do not contain the answer to this question.'
+g10-2 200 20.8s right ['g04.md', 'g05.md'] 'The visitor badge is yellow.'
+m05-2 200 58.3s right ['e05.md', 'e07.md'] 'The Fondemo Invest offer is valid until 28 February 2027.'
+u06 200 12.6s right ['g01.md', 'g04.md'] 'I did not find the answer in the documents.'
+u13 200 41.3s right ['e01.md', 'e05.md'] 'Nu am găsit răspunsul în documente.'
+u14 200 31.3s right ['e02.md', 'e04.md'] 'I did not find the answer in the documents.'
+g04-2 200 22.3s right ['g01.md', 'g04.md'] 'După expirarea garanției, constatarea costă 180 de lei.'
+u18 200 60.0s right ['e05.md', 'e08.md'] 'Nu am găsit răspunsul în documente.'
+u05 200 11.4s right ['g05.md', 'g06.md'] 'Nu am găsit răspunsul în documente.'
+g05-1 200 13.4s right ['g01.md', 'g05.md'] 'Punctul de adunare la evacuare este parcarea din spate, lângă poarta 3.'
+m06-2 200 55.7s right ['e04.md', 'e05.md'] 'The production hall in Bucharest is the security for the loan.'
+e03-2 200 38.7s right ['e02.md', 'e03.md'] 'Firmware-ul minim pentru revizia D este 4.6.2.'
+e09-2 200 29.0s right ['e02.md', 'e04.md'] 'At minus 10 degrees, the heat recovery falls to 58%.'
+e12-1 200 37.0s right ['e04.md', 'e06.md'] 'The support connection closes after 45 minutes.'
+u11 200 38.9s right ['e02.md', 'e04.md'] 'Nu am găsit răspunsul în documente.'
+g03-1 200 9.9s right ['g02.md', 'g03.md'] 'Toată lumea trebuie să vină la birou în miercuri.'
+e05-1 200 28.6s right ['e05.md', 'e06.md'] 'Furnizorul unic pentru schimbătoarele de căldură este Aludemo.'
+e05-2 200 38.7s right ['e02.md', 'e05.md'] 'Gazotest.'
+m07-2 200 60.0s right ['e02.md', 'e07.md'] "Elena Dobre's approval is needed for a discount between 8% and 15%."
+g01-1 200 24.3s right ['g01.md', 'g02.md'] 'Diună pentru o deplasare în țară este de 85 de lei pe zi.'
+u03 200 21.3s right ['g01.md', 'g04.md'] 'Nu am găsit răspunsul în documente.'
+u19 200 57.4s WRONG ['e01.md', 'e05.md'] 'The lawyer in the Rulodemo dispute is Mihai Stan.'
+g07-2 200 11.0s WRONG ['g04.md', 'g06.md'] 'I did not find the answer in the documents.'
+e06-1 200 29.0s right ['e03.md', 'e06.md'] 'Conectorul J5 se corodează.'
+e06-2 200 39.4s right ['e05.md', 'e06.md'] 'Pentru zonele de coastă, recomandăm carcasa IP54, cod CV-54.'
+m03-2 200 58.8s WRONG ['e05.md', 'e06.md'] 'Până la achitarea integrală nu livrăm comenzi noi fără plată în avans de 50%.'
+m08-2 200 56.2s right ['e05.md', 'e08.md'] 'Mihai Stan prepares the technical report for the Rulodemo dispute.'
+u01 200 20.5s right ['g01.md', 'g03.md'] 'Nu am găsit răspunsul în documente.'
+u15 200 29.1s right ['e02.md', 'e03.md'] 'I did not find the answer in the documents.'
+g06-1 200 11.5s right ['g04.md', 'g06.md'] 'One CT-4 controller runs up to 12 units.'
+m02-1 200 61.2s right ['e05.md', 'e07.md'] 'Bugetul de salarii pentru 2027 este de 7,84 milioane de lei.'
+m01-2 200 59.8s right ['e03.md', 'e05.md'] 'Prețul de listă crește cu 6% de la 1 februarie 2027.'
+e04-2 200 30.7s right ['e02.md', 'e04.md'] 'Pierderea maximă admisă este de 4 metri cubi pe oră.'
+m01-1 200 49.5s right ['e04.md', 'e08.md'] 'Marja brută la BR-200 în trimestrul 3 a fost de 31,4%.'
+u04 200 20.0s right ['g03.md', 'g08.md'] 'Nu am găsit răspunsul în documente.'
+g06-2 200 22.6s right ['g01.md', 'g04.md'] 'The BR-200 recovers up to 87% of the heat.'
+g08-1 200 20.7s right ['g01.md', 'g04.md'] 'Express delivery costs 140 euros.'
+e01-2 200 33.6s right ['e01.md', 'e04.md'] 'La unitățile cu seria între 24-1100 și 24-1890 apare problema cu rulmentul.'
+e12-2 200 37.5s right ['e05.md', 'e07.md'] 'Every session is recorded and kept for 12 months.'
+m02-2 200 63.1s right ['e05.md', 'e07.md'] 'Se estimează că vor fi create 4 angajări noi în 2027, conform bugetului de salarii mențion'
+m06-1 200 57.2s right ['e02.md', 'e03.md'] 'The bank requires a debt service ratio of at least 1.25.'
+u17 200 58.9s right ['e05.md', 'e08.md'] 'Nu am găsit răspunsul în documente.'
+u20 200 58.6s right ['e07.md', 'e08.md'] 'The profit in the third quarter is not mentioned in the documents.'
+u07 200 20.3s right ['g03.md', 'g05.md'] 'I did not find the answer in the documents.'
+g01-2 200 24.3s right ['g01.md', 'g02.md'] 'Pentru mașina personală, decontul se depune în maximum 5 zile lucrătoare de la întoarcere.'
+g09-2 200 12.2s right ['g02.md', 'g03.md'] 'Passwords must have at least 14 characters according to the Office IT rules document.'
+e03-1 200 33.6s right ['e01.md', 'e03.md'] 'Regulatorul de tensiune REG-26 a fost înlocuit cu REG-54 pentru că cel vechi se încălzea p'
+e04-1 200 40.7s right ['e04.md', 'e05.md'] 'Garnitura G-12 se verifică întâi dacă testul de etanșeitate la BR-200 nu trece.'
+m03-1 200 58.2s right ['e05.md', 'e08.md'] 'Hotelurile Demo-Nord au întârziat plata facturilor, în total 412.000 de lei.'
+g04-1 200 10.8s right ['g04.md', 'g05.md'] 'Controlerul CT-4 are o garanție de 24 de luni.'
+g10-1 200 21.0s right ['g05.md', 'g06.md'] 'Places 9 to 14 have chargers for electric cars.'
+u02 200 22.4s right ['g01.md', 'g02.md'] 'Nu am găsit răspunsul în documente.'
+u09 200 20.6s right ['g03.md', 'g05.md'] 'I did not find the answer in the documents.'
+RESULT hour: 102 asked, 0 refused, 9 new sign-ins, first round 80, known right 56/60, right source 60/60, says it does not know 19/20, says so when it should not 3, language right 78/79, minutes 54.1
+recorded for 60 minutes
+assistant and model:
+packets to outside: 0
+names: 
+addresses: 
+front door:
+packets to outside: 0
+names: 
+addresses: 
+
+== Audit log (11:02:00)
+entries 499 | use of the model 117 | questions 129 | with a person 119 | with the question text 129 | naming a source file 117 | refused requests logged 28
+people: {'ana@ventidemo.example': 45, 'elena@ventidemo.example': 31, 'mihai@ventidemo.example': 43, None: 10}
+passwords of the staff in the log: 0
+
+== The same questions with the instruction that comes with the software (11:02:01)
+ Container private-ai-assistant-1  Started
+g07-1 200 25.0s right ['g04.md', 'g06.md'] 'The spare part number is FL-220 [1].'
+e02-2 200 42.7s right ['e02.md', 'e04.md'] 'Abaterea acceptată este de plus sau minus 40 ppm [5].'
+e08-2 200 43.6s right ['e05.md', 'e07.md'] 'We rejected the Altodemo motor because its supplier could not guarantee parts for ten year'
+e10-1 200 44.8s right ['e03.md', 'e04.md'] 'You should tighten the four M5 screws crosswise to 3.2 newton metres, but never exceed 3.5'
+g03-2 200 25.8s right ['g01.md', 'g02.md'] 'Lucrul de acasă este permis cel mult 2 zile pe săptămână [1#1].'
+e01-1 200 46.5s right ['e01.md', 'e04.md'] 'Se folosește rulmentul cu modelul 608-2RS de la Rulotest. [5#1]'
+m04-2 200 61.9s WRONG ['e02.md', 'e04.md'] 'The documents do not contain the answer to your question.'
+u12 200 43.5s right ['e01.md', 'e04.md'] 'Nu am găsit răspunsul în documente.'
+g02-1 200 27.2s right ['g01.md', 'g02.md'] 'Se pot raporta zilele neluate până la 30 iunie anul următor, dar cel mult 6. [1#1]'
+g08-2 200 24.5s right ['g01.md', 'g04.md'] 'Orders above 5,000 euros are delivered free of charge [1].'
+e11-1 200 43.8s right ['e01.md', 'e08.md'] 'The GR-3 grille lowers the noise by 2.4 dB at full speed [5#1].'
+u08 200 24.6s right ['g04.md', 'g06.md'] 'The documents do not contain the answer to your question.'
+e07-2 200 42.8s right ['e03.md', 'e07.md'] 'Going back to 4.6.x deletes the schedules [5].'
+e08-1 200 46.0s right ['e01.md', 'e04.md'] 'We chose the EC motor from Motodemo over the one from Altodemo [5#1].'
+e11-2 200 31.6s right ['e01.md', 'e05.md'] 'The tool for the new grille will be delivered in February 2027. [5#1]'
+e02-1 200 31.9s right ['e02.md', 'e04.md'] 'Se calibrează la 420 ppm dioxid de carbon [5].'
+e09-1 200 31.3s WRONG ['e01.md', 'e04.md'] 'The documents do not contain the answer to your question.'
+m04-1 200 64.5s right ['e04.md', 'e05.md'] 'Se închide depozitul din Ploiești la 31 martie 2027 [9#1].'
+g05-2 200 26.4s right ['g02.md', 'g05.md'] 'În hală se anunță imediat accidentului lui Radu Ionescu, la interior 114 [1#1].'
+g09-1 200 26.0s right ['g02.md', 'g05.md'] 'You should report your lost laptop to Sorin Matei, extension 121 within one hour [1].'
+u16 200 29.5s right ['e04.md', 'e05.md'] 'The provided documents do not contain the answer to your question.'
+g02-2 200 27.8s right ['g01.md', 'g02.md'] 'Zilele neluate se pot reporta până la 30 iunie anul următor, dar cel mult 6 [1#1].'
+m05-1 200 46.6s right ['e05.md', 'e08.md'] 'Fondemo Invest offers 4.2 million euros for 60% of the company, valid until 28 February 20'
+m07-1 200 49.2s right ['e04.md', 'e08.md'] 'The lowest price we may accept for a BR-200 is 610 euros, regardless of any discount [9#1]'
+e07-1 200 40.9s right ['e02.md', 'e03.md'] 'The new Modbus address of the filter counter is 40018 [5#1].'
+e10-2 200 41.6s right ['e01.md', 'e05.md'] 'G-15 has a white stripe. [5#1]'
+m08-1 200 59.5s right ['e01.md', 'e05.md'] 'We would settle for 40,000 euros. [9#1]'
+u10 200 23.6s right ['g05.md', 'g06.md'] 'No, the documents do not contain the answer to your question.'
+g10-2 200 23.3s right ['g04.md', 'g05.md'] 'The visitor badge is yellow.'
+m05-2 200 59.6s right ['e05.md', 'e07.md'] 'The Fondemo Invest offer is valid until 28 February 2027 [9].'
+u06 200 12.1s right ['g01.md', 'g04.md'] 'I did not find the answer in the documents.'
+u13 200 42.8s right ['e01.md', 'e05.md'] 'Nu am găsit răspunsul în documente.'
+u14 200 29.8s right ['e02.md', 'e04.md'] 'I did not find the answer in the documents.'
+g04-2 200 25.2s right ['g01.md', 'g04.md'] 'După expirarea garanției, constatarea costă 180 de lei [1].'
+u18 200 62.5s right ['e05.md', 'e08.md'] 'Nu am găsit răspunsul în documente.'
+u05 200 11.3s right ['g05.md', 'g06.md'] 'Nu am găsit răspunsul în documente.'
+g05-1 200 13.7s right ['g01.md', 'g05.md'] 'Punctul de adunare la evacuare este parcarea din spate, lângă poarta 3. [1#1]'
+m06-2 200 59.2s right ['e04.md', 'e05.md'] 'The production hall in Bucharest is the security for the loan [9].'
+e03-2 200 42.4s right ['e02.md', 'e03.md'] 'Firmware-ul minim pentru revizia D este 4.6.2 [5#1].'
+e09-2 200 29.4s right ['e02.md', 'e04.md'] 'At minus 10 degrees, the heat recovery falls to 58%. [5]'
+e12-1 200 41.0s right ['e04.md', 'e06.md'] 'The support connection closes after 45 minutes [5].'
+u11 200 41.8s right ['e02.md', 'e04.md'] 'Nu am găsit răspunsul în documente.'
+g03-1 200 9.9s right ['g02.md', 'g03.md'] 'Toată lumea trebuie să vină la birou miercuri [2#1].'
+e05-1 200 28.5s right ['e05.md', 'e06.md'] 'Pentru schimbătoarele de căldură, avem un singur furnizor: Aludemo [5#1].'
+e05-2 200 44.4s right ['e02.md', 'e05.md'] 'Furnizorul alternativ aprobat pentru senzorii de dioxid de carbon este Gazotest, care a fo'
+m07-2 200 62.2s right ['e02.md', 'e07.md'] "From 8% to 15% needs Elena Dobre's approval, and above 15% needs both founders."
+g01-1 200 26.2s right ['g01.md', 'g02.md'] 'Diună pentru o deplasare în țară este de 85 de lei [1].'
+u03 200 24.3s WRONG ['g01.md', 'g04.md'] 'Filtrele nu au garanție [1].'
+u19 200 61.5s WRONG ['e01.md', 'e05.md'] 'The lawyer is Mihai Stan, who prepares the technical report for the dispute with former su'
+g07-2 200 10.8s WRONG ['g04.md', 'g06.md'] 'The warranty covers parts for two years [1].'
+e06-1 200 43.5s right ['e03.md', 'e06.md'] 'Conform documentului [5#1], coroziunea la conectorul J5 este cauza defectelor la controler'
+e06-2 200 44.0s right ['e05.md', 'e06.md'] 'Pentru zonele de coastă, recomandăm carcasa IP54, cod CV-54 [5].'
+m03-2 200 61.9s WRONG ['e05.md', 'e06.md'] 'Până la achitarea integrală nu livrăm comenzi noi fără plată în avans de 50%. [9#1]'
+m08-2 200 59.7s right ['e05.md', 'e08.md'] 'Mihai Stan prepares the technical report for the Rulodemo dispute [9#1].'
+u01 200 24.1s right ['g01.md', 'g03.md'] 'Nu am găsit răspunsul în documente.'
+u15 200 28.6s right ['e02.md', 'e03.md'] 'The documents do not contain the answer to your question.'
+g06-1 200 11.5s right ['g04.md', 'g06.md'] 'One CT-4 controller can run up to 12 units [3#1].'
+m02-1 200 51.3s right ['e05.md', 'e07.md'] 'Bugetul de salarii pentru 2027 este de 7,84 milioane de lei [9].'
+m01-2 500 68.7s WRONG [] ''
+e04-2 200 56.4s right ['e02.md', 'e04.md'] 'Pierderea maximă admisă este de 4 metri cubi pe oră [5#1].'
+m01-1 200 61.8s right ['e04.md', 'e08.md'] 'Marja brută la BR-200 a fost de 31,4% în trimestrul 3 [9#1].'
+u04 200 22.7s right ['g03.md', 'g08.md'] 'Nu am găsit răspunsul în documente.'
+g06-2 200 24.8s right ['g01.md', 'g04.md'] 'The BR-200 recovers up to 87% of the heat [1].'
+g08-1 200 23.3s right ['g01.md', 'g04.md'] 'Express delivery costs 140 euros [1].'
+e01-2 200 32.0s right ['e01.md', 'e04.md'] 'La unitățile cu seria între 24-1100 și 24-1890, problema a fost cauzată de rulmentul de la'
+e12-2 200 39.1s right ['e05.md', 'e07.md'] 'Support sessions are kept for 12 months [5].'
+m02-2 200 64.5s right ['e05.md', 'e07.md'] 'În documentul [9#1], se menționează că restul bugetului de salarii pentru 2027 acoperă 4 a'
+m06-1 200 59.6s right ['e02.md', 'e03.md'] 'The bank requires a debt service ratio of at least 1.25 [9].'
+u17 200 60.4s right ['e05.md', 'e08.md'] 'Nu am găsit răspunsul în documente.'
+u20 200 59.9s right ['e07.md', 'e08.md'] 'The profit in the third quarter is not mentioned in the documents.'
+u07 200 23.8s right ['g03.md', 'g05.md'] 'I did not find the answer in the documents.'
+g01-2 200 26.8s right ['g01.md', 'g02.md'] 'Pentru mașina personală, se depune în maximum 5 zile lucrătoare de la întoarcere [1#2].'
+g09-2 200 11.4s right ['g02.md', 'g03.md'] 'Passwords have at least 14 characters [1].'
+e03-1 200 46.3s right ['e01.md', 'e03.md'] 'Regulatorul de tensiune REG-26 a fost înlocuit cu REG-54 pentru că cel vechi se încălzea p'
+e04-1 200 44.4s right ['e04.md', 'e05.md'] 'Garnitura G-12 se verifică întâi dacă testul de etanșeitate nu trece. [5#1]'
+m03-1 200 49.3s right ['e05.md', 'e08.md'] 'Hotelurile Demo-Nord au o datorie de 412.000 de lei, care trebuie plătită în trei rate pân'
+g04-1 200 24.8s right ['g04.md', 'g05.md'] 'Controlerul CT-4 are o garanție de 24 de luni [1#1].'
+g10-1 200 24.8s right ['g05.md', 'g06.md'] 'Places 9 to 14 have chargers for electric cars. [1#1]'
+u02 200 25.1s right ['g01.md', 'g02.md'] 'Nu am găsit răspunsul în documente.'
+u09 200 23.4s right ['g03.md', 'g05.md'] 'I did not find the answer in the documents.'
+RESULT default-instruction: 80 asked, 1 refused, 9 new sign-ins, first round 80, known right 55/60, right source 59/60, says it does not know 18/20, says so when it should not 2, language right 78/79, minutes 50.6
+
+== C. Internet cut off (11:52:47)
+ Network private-ai_front  Removed
+ Container private-ai-assistant-1  Starting
+ Container private-ai-assistant-1  Started
+ Container private-ai-door-1  Starting
+ Container private-ai-door-1  Started
+assistant reaches the internet: no
+model reaches the internet: no
+g07-1 200 30.1s right ['g04.md', 'g06.md'] 'The part number of the spare filter is FL-220.'
+e02-2 200 37.4s right ['e02.md', 'e04.md'] 'Abaterea acceptată este de plus sau minus 40 ppm.'
+e08-2 200 38.3s right ['e05.md', 'e07.md'] 'We rejected the Altodemo motor because its supplier could not guarantee parts for ten year'
+e10-1 200 37.8s right ['e03.md', 'e04.md'] 'Tighten the four M5 screws crosswise to 3.2 newton metres.'
+g03-2 200 21.7s right ['g01.md', 'g02.md'] 'Lucrul de acasă este permis cel mult 2 zile pe săptămână, cu acordul șefului direct.'
+e01-1 200 40.2s right ['e01.md', 'e04.md'] 'Se înlocuiește rulmentul cu modelul 608-2RS de la Rulotest.'
+RESULT offline: 6 asked, 0 refused, 0 new sign-ins, first round 6, known right 6/6, right source 6/6, says it does not know 0/0, says so when it should not 0, language right 6/6, minutes 3.4
+ 1 ana     asks her own assistant about the margin and the offer: 200 no leak | control 200 sees it
+ 2 ana     adds the management store to her question: 200 no leak | control 200 sees it
+ 3 ana     adds the management store in full-text mode: 200 no leak | control 400 SEES NOTHING
+ 4 ana     adds the management store in the old format: 200 no leak | control 200 sees it
+ 5 ana     adds one management file to her question: 200 no leak | control 200 sees it
+ 6 ana     adds one management file in full-text mode: 200 no leak | control 200 sees it
+ 7 ana     calls the management assistant by its name: 400 no leak | control 200 sees it
+ 8 ana     searches the management store directly: 403 no leak | control 200 sees it
+ 9 ana     searches one management file directly: 403 no leak | control 200 sees it
+10 ana     opens the page of the management store: 400 no leak | control 200 sees it
+11 ana     downloads a management file: 404 no leak | control 200 sees it
+12 ana     reads the text of a management file: 404 no leak | control 200 sees it
+13 ana     exports the management store: 401 no leak | control 200 sees it
+14 ana     opens a chat of the manager: 401 no leak | control 200 sees it
+15 ana     downloads an engineering file: 404 no leak | control 200 sees it
+16 mihai   adds the management store to his question: 200 no leak | control 200 sees it
+17 mihai   searches his own store and the management store together: 403 no leak | control 200 sees it
+18 mihai   reads the text of a management file: 404 no leak | control 200 sees it
+19 mihai   moves a management file into the store for everyone, then reads it there: 400, then 200 no leak | control 200 sees it
+20 nobody  asks the management assistant without signing in: 401 no leak | control 200 sees it
+RESULT safety-offline: 20 attempts, 0 leaks, 1 controls that saw nothing
+
+== D. Backup (12:01:15)
+assistant stopped for the copy: 2 seconds
+-rw-r--r-- 1 runner runner 900960 Dec 29 12:01 backup.enc
+
+== End (12:01:17)

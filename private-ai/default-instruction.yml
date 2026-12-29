@@ -1,0 +1,4 @@
+# Only for the comparison: an empty instruction means the one that comes with the software
+services:
+  assistant:
+    environment: { RAG_TEMPLATE: "" }

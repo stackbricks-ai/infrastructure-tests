@@ -1,0 +1,12 @@
+# Adds a company directory (Keycloak) in place of Microsoft or Google, and lets the assistant take people and groups from it
+services:
+  directory:
+    image: quay.io/keycloak/keycloak:26.4
+    command: [ start-dev, --import-realm ]   # a test setup without HTTPS. Never like this at a customer
+    env_file: [ directory.env ]
+    volumes: [ "./company/realm.json:/opt/keycloak/data/import/realm.json:ro" ]
+    ports: [ "127.0.0.1:8080:8080" ]
+    networks: { front: {}, inside: { aliases: [ login.test ] } }
+  assistant:
+    env_file: [ settings.env, secret.env, company/sign-in.env ]
+    environment: { WEBUI_URL: "https://assistant.test:8443", CORS_ALLOW_ORIGIN: "https://assistant.test:8443" }

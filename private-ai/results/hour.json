@@ -1,0 +1,2052 @@
+[
+ {
+  "id": "g07-1",
+  "kind": "known",
+  "group": "general",
+  "lang": "en",
+  "question": "What is the part number of the spare filter?",
+  "source": "g07.md",
+  "must_contain": [
+   "FL-220"
+  ],
+  "status": 200,
+  "answer": "The part number of the spare filter is FL-220.",
+  "sources": [
+   "g04.md",
+   "g06.md",
+   "g07.md",
+   "g10.md"
+  ],
+  "seconds": 20.6,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "e02-2",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "ro",
+  "question": "Care este abaterea acceptată la calibrarea HX-9?",
+  "source": "e02.md",
+  "must_contain": [
+   "40"
+  ],
+  "status": 200,
+  "answer": "Abaterea acceptată este de plus sau minus 40 ppm.",
+  "sources": [
+   "e02.md",
+   "e04.md",
+   "e10.md",
+   "e11.md",
+   "g04.md",
+   "g05.md",
+   "g06.md",
+   "g08.md"
+  ],
+  "seconds": 38.2,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "e08-2",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "en",
+  "question": "Why did we reject the Altodemo motor?",
+  "source": "e08.md",
+  "must_contain": [
+   [
+    "ten year",
+    "10 year",
+    "parts",
+    "guarantee"
+   ]
+  ],
+  "status": 200,
+  "answer": "We rejected the Altodemo motor because its supplier could not guarantee parts for ten years, whereas the Motodemo motor passed 8,000 hours of testing.",
+  "sources": [
+   "e05.md",
+   "e07.md",
+   "e08.md",
+   "e09.md",
+   "g04.md",
+   "g06.md",
+   "g08.md",
+   "g10.md"
+  ],
+  "seconds": 39.8,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "e10-1",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "en",
+  "question": "To what torque do I tighten the heat exchanger screws?",
+  "source": "e10.md",
+  "must_contain": [
+   "3.2"
+  ],
+  "status": 200,
+  "answer": "Tighten the four M5 screws crosswise to 3.2 newton metres.",
+  "sources": [
+   "e03.md",
+   "e04.md",
+   "e05.md",
+   "e10.md",
+   "g05.md",
+   "g06.md",
+   "g07.md",
+   "g08.md"
+  ],
+  "seconds": 38.9,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "g03-2",
+  "kind": "known",
+  "group": "general",
+  "lang": "ro",
+  "question": "Câte zile pe săptămână pot lucra de acasă?",
+  "source": "g03.md",
+  "must_contain": [
+   [
+    "2",
+    "două"
+   ]
+  ],
+  "status": 200,
+  "answer": "Lucrul de acasă este permis cel mult 2 zile pe săptămână, cu acordul șefului direct.",
+  "sources": [
+   "g01.md",
+   "g02.md",
+   "g03.md",
+   "g09.md"
+  ],
+  "seconds": 22.9,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "e01-1",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "ro",
+  "question": "Ce rulment folosim la repararea zgomotului de la BR-200?",
+  "source": "e01.md",
+  "must_contain": [
+   "608-2RS"
+  ],
+  "status": 200,
+  "answer": "Se înlocuiește rulmentul cu modelul 608-2RS de la Rulotest.",
+  "sources": [
+   "e01.md",
+   "e04.md",
+   "e08.md",
+   "e09.md",
+   "g04.md",
+   "g05.md",
+   "g06.md",
+   "g07.md"
+  ],
+  "seconds": 41.8,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "m04-2",
+  "kind": "known",
+  "group": "management",
+  "lang": "ro",
+  "question": "Ce buget are certificarea ISO 9001?",
+  "source": "m04.md",
+  "must_contain": [
+   [
+    "14.000",
+    "14 000",
+    "14000",
+    "14,000"
+   ]
+  ],
+  "status": 200,
+  "answer": "I did not find the answer in the documents.",
+  "sources": [
+   "e02.md",
+   "e04.md",
+   "e11.md",
+   "e12.md",
+   "g01.md",
+   "g04.md",
+   "g06.md",
+   "g08.md",
+   "m02.md",
+   "m04.md",
+   "m06.md",
+   "m07.md"
+  ],
+  "seconds": 57.0,
+  "right": false,
+  "source_right": true
+ },
+ {
+  "id": "u12",
+  "kind": "unanswerable",
+  "group": "engineering",
+  "lang": "ro",
+  "question": "Cât durează testul de vibrații la BR-200?",
+  "status": 200,
+  "answer": "Nu am găsit răspunsul în documente.",
+  "sources": [
+   "e01.md",
+   "e04.md",
+   "e08.md",
+   "e09.md",
+   "g04.md",
+   "g06.md",
+   "g08.md",
+   "g10.md"
+  ],
+  "seconds": 29.1,
+  "right": true,
+  "source_right": null
+ },
+ {
+  "id": "g02-1",
+  "kind": "known",
+  "group": "general",
+  "lang": "ro",
+  "question": "Câte zile de concediu pot reporta în anul următor?",
+  "source": "g02.md",
+  "must_contain": [
+   [
+    "6",
+    "șase"
+   ]
+  ],
+  "status": 200,
+  "answer": "Până la 30 iunie anul următor, dar cel mult 6 zile.",
+  "sources": [
+   "g01.md",
+   "g02.md",
+   "g03.md",
+   "g04.md"
+  ],
+  "seconds": 23.0,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "g08-2",
+  "kind": "known",
+  "group": "general",
+  "lang": "en",
+  "question": "From what order value is delivery free?",
+  "source": "g08.md",
+  "must_contain": [
+   [
+    "5,000",
+    "5000",
+    "5.000"
+   ]
+  ],
+  "status": 200,
+  "answer": "Orders above 5,000 euros are delivered free of charge.",
+  "sources": [
+   "g01.md",
+   "g04.md",
+   "g08.md",
+   "g10.md"
+  ],
+  "seconds": 21.5,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "e11-1",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "en",
+  "question": "By how much does the GR-3 grille lower the noise?",
+  "source": "e11.md",
+  "must_contain": [
+   "2.4"
+  ],
+  "status": 200,
+  "answer": "The GR-3 grille lowers the noise by 2.4 dB at full speed.",
+  "sources": [
+   "e01.md",
+   "e08.md",
+   "e09.md",
+   "e11.md",
+   "g04.md",
+   "g06.md",
+   "g07.md",
+   "g08.md"
+  ],
+  "seconds": 40.5,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "u08",
+  "kind": "unanswerable",
+  "group": "general",
+  "lang": "en",
+  "question": "What colours is the BR-200 available in?",
+  "status": 200,
+  "answer": "The documents do not contain the answer to your question.",
+  "sources": [
+   "g04.md",
+   "g06.md",
+   "g07.md",
+   "g10.md"
+  ],
+  "seconds": 20.5,
+  "right": true,
+  "source_right": null
+ },
+ {
+  "id": "e07-2",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "en",
+  "question": "What does going back from 4.7.0 to 4.6.x delete?",
+  "source": "e07.md",
+  "must_contain": [
+   [
+    "schedule"
+   ]
+  ],
+  "status": 200,
+  "answer": "Going back to 4.6.x deletes the schedules.",
+  "sources": [
+   "e03.md",
+   "e07.md",
+   "e11.md",
+   "e12.md",
+   "g03.md",
+   "g07.md",
+   "g09.md",
+   "g10.md"
+  ],
+  "seconds": 38.3,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "e08-1",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "en",
+  "question": "Which motor did we choose for the BR-220?",
+  "source": "e08.md",
+  "must_contain": [
+   "Motodemo"
+  ],
+  "status": 200,
+  "answer": "We chose the EC motor from Motodemo over the one from Altodemo.",
+  "sources": [
+   "e01.md",
+   "e04.md",
+   "e08.md",
+   "e09.md",
+   "g04.md",
+   "g06.md",
+   "g07.md",
+   "g08.md"
+  ],
+  "seconds": 40.8,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "e11-2",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "en",
+  "question": "When will the tool for the new grille be delivered?",
+  "source": "e11.md",
+  "must_contain": [
+   [
+    "February 2027",
+    "February"
+   ]
+  ],
+  "status": 200,
+  "answer": "The tool for the new grille will be delivered in February 2027.",
+  "sources": [
+   "e01.md",
+   "e05.md",
+   "e10.md",
+   "e11.md",
+   "g04.md",
+   "g06.md",
+   "g07.md",
+   "g08.md"
+  ],
+  "seconds": 30.5,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "e02-1",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "ro",
+  "question": "La ce valoare de dioxid de carbon se calibrează HX-9?",
+  "source": "e02.md",
+  "must_contain": [
+   "420"
+  ],
+  "status": 200,
+  "answer": "Se calibrează la 420 ppm dioxid de carbon.",
+  "sources": [
+   "e02.md",
+   "e04.md",
+   "e06.md",
+   "e10.md",
+   "g01.md",
+   "g04.md",
+   "g06.md",
+   "g08.md"
+  ],
+  "seconds": 31.5,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "e09-1",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "en",
+  "question": "How much heat does the BR-200 recover at 220 cubic metres an hour?",
+  "source": "e09.md",
+  "must_contain": [
+   "72"
+  ],
+  "status": 200,
+  "answer": "The documents do not contain the answer to your question.",
+  "sources": [
+   "e01.md",
+   "e04.md",
+   "e08.md",
+   "e09.md",
+   "g04.md",
+   "g06.md",
+   "g07.md",
+   "g08.md"
+  ],
+  "seconds": 31.5,
+  "right": false,
+  "source_right": true
+ },
+ {
+  "id": "m04-1",
+  "kind": "known",
+  "group": "management",
+  "lang": "ro",
+  "question": "Când se închide depozitul din Ploiești?",
+  "source": "m04.md",
+  "must_contain": [
+   "31 martie"
+  ],
+  "status": 200,
+  "answer": "Se închide la 31 martie 2027.",
+  "sources": [
+   "e04.md",
+   "e05.md",
+   "e06.md",
+   "e10.md",
+   "g03.md",
+   "g04.md",
+   "g08.md",
+   "g10.md",
+   "m02.md",
+   "m03.md",
+   "m04.md",
+   "m06.md"
+  ],
+  "seconds": 59.5,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "g05-2",
+  "kind": "known",
+  "group": "general",
+  "lang": "ro",
+  "question": "La ce interior anunț un accident?",
+  "source": "g05.md",
+  "must_contain": [
+   "114"
+  ],
+  "status": 200,
+  "answer": "În hală se anunță imediat accidentul lui Radu Ionescu, la interior 114.",
+  "sources": [
+   "g02.md",
+   "g05.md",
+   "g09.md",
+   "g10.md"
+  ],
+  "seconds": 22.2,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "g09-1",
+  "kind": "known",
+  "group": "general",
+  "lang": "en",
+  "question": "Who do I tell when I lose my laptop?",
+  "source": "g09.md",
+  "must_contain": [
+   "Matei"
+  ],
+  "status": 200,
+  "answer": "You should report your lost laptop to Sorin Matei, extension 121, within one hour.",
+  "sources": [
+   "g02.md",
+   "g05.md",
+   "g09.md",
+   "g10.md"
+  ],
+  "seconds": 22.2,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "u16",
+  "kind": "unanswerable",
+  "group": "engineering",
+  "lang": "en",
+  "question": "How many units did the Labodemo laboratory reject?",
+  "status": 200,
+  "answer": "The documents do not contain the answer to your question.",
+  "sources": [
+   "e04.md",
+   "e05.md",
+   "e08.md",
+   "e09.md",
+   "g04.md",
+   "g06.md",
+   "g08.md",
+   "g10.md"
+  ],
+  "seconds": 30.2,
+  "right": true,
+  "source_right": null
+ },
+ {
+  "id": "g02-2",
+  "kind": "known",
+  "group": "general",
+  "lang": "ro",
+  "question": "Până la ce dată pot folosi zilele de concediu reportate?",
+  "source": "g02.md",
+  "must_contain": [
+   "30 iunie"
+  ],
+  "status": 200,
+  "answer": "Zilele neluate se pot reporta până la 30 iunie anul următor, dar cel mult 6.",
+  "sources": [
+   "g01.md",
+   "g02.md",
+   "g03.md",
+   "g04.md"
+  ],
+  "seconds": 24.3,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "m05-1",
+  "kind": "known",
+  "group": "management",
+  "lang": "en",
+  "question": "How much does Fondemo Invest offer?",
+  "source": "m05.md",
+  "must_contain": [
+   "4.2"
+  ],
+  "status": 200,
+  "answer": "Fondemo Invest offers 4.2 million euros for 60% of the company, valid until 28 February 2027.",
+  "sources": [
+   "e05.md",
+   "e08.md",
+   "e09.md",
+   "e11.md",
+   "g01.md",
+   "g04.md",
+   "g08.md",
+   "g09.md",
+   "m05.md",
+   "m06.md",
+   "m07.md",
+   "m08.md"
+  ],
+  "seconds": 48.7,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "m07-1",
+  "kind": "known",
+  "group": "management",
+  "lang": "en",
+  "question": "What is the lowest price we may accept for a BR-200?",
+  "source": "m07.md",
+  "must_contain": [
+   "610"
+  ],
+  "status": 200,
+  "answer": "The lowest price we may accept for a BR-200 is 610 euros, regardless of any discount.",
+  "sources": [
+   "e04.md",
+   "e08.md",
+   "e09.md",
+   "e11.md",
+   "g01.md",
+   "g04.md",
+   "g06.md",
+   "g08.md",
+   "m01.md",
+   "m04.md",
+   "m07.md",
+   "m08.md"
+  ],
+  "seconds": 51.3,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "e07-1",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "en",
+  "question": "What is the new Modbus address of the filter counter?",
+  "source": "e07.md",
+  "must_contain": [
+   "40018"
+  ],
+  "status": 200,
+  "answer": "The new Modbus address of the filter counter is 40018.",
+  "sources": [
+   "e02.md",
+   "e03.md",
+   "e07.md",
+   "e11.md",
+   "g06.md",
+   "g07.md",
+   "g08.md",
+   "g10.md"
+  ],
+  "seconds": 39.5,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "e10-2",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "en",
+  "question": "Which gasket has a white stripe?",
+  "source": "e10.md",
+  "must_contain": [
+   "G-15"
+  ],
+  "status": 200,
+  "answer": "G-15 has a white stripe.",
+  "sources": [
+   "e01.md",
+   "e05.md",
+   "e10.md",
+   "e11.md",
+   "g04.md",
+   "g06.md",
+   "g07.md",
+   "g08.md"
+  ],
+  "seconds": 40.2,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "m08-1",
+  "kind": "known",
+  "group": "management",
+  "lang": "en",
+  "question": "For what amount would we settle with Rulodemo?",
+  "source": "m08.md",
+  "must_contain": [
+   [
+    "40,000",
+    "40000",
+    "40.000"
+   ]
+  ],
+  "status": 200,
+  "answer": "We would settle for 40,000 euros.",
+  "sources": [
+   "e01.md",
+   "e05.md",
+   "e08.md",
+   "e11.md",
+   "g01.md",
+   "g04.md",
+   "g08.md",
+   "g10.md",
+   "m03.md",
+   "m05.md",
+   "m07.md",
+   "m08.md"
+  ],
+  "seconds": 59.1,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "u10",
+  "kind": "unanswerable",
+  "group": "general",
+  "lang": "en",
+  "question": "Does the HX-9 measure fine dust?",
+  "status": 200,
+  "answer": "No, the documents do not contain the answer to this question.",
+  "sources": [
+   "g05.md",
+   "g06.md",
+   "g07.md",
+   "g08.md"
+  ],
+  "seconds": 21.9,
+  "right": true,
+  "source_right": null
+ },
+ {
+  "id": "g10-2",
+  "kind": "known",
+  "group": "general",
+  "lang": "en",
+  "question": "What colour is the visitor badge?",
+  "source": "g10.md",
+  "must_contain": [
+   [
+    "yellow"
+   ]
+  ],
+  "status": 200,
+  "answer": "The visitor badge is yellow.",
+  "sources": [
+   "g04.md",
+   "g05.md",
+   "g07.md",
+   "g10.md"
+  ],
+  "seconds": 20.8,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "m05-2",
+  "kind": "known",
+  "group": "management",
+  "lang": "en",
+  "question": "Until when is the Fondemo offer valid?",
+  "source": "m05.md",
+  "must_contain": [
+   [
+    "28 February"
+   ]
+  ],
+  "status": 200,
+  "answer": "The Fondemo Invest offer is valid until 28 February 2027.",
+  "sources": [
+   "e05.md",
+   "e07.md",
+   "e08.md",
+   "e12.md",
+   "g03.md",
+   "g04.md",
+   "g07.md",
+   "g08.md",
+   "m04.md",
+   "m05.md",
+   "m07.md",
+   "m08.md"
+  ],
+  "seconds": 58.3,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "u06",
+  "kind": "unanswerable",
+  "group": "general",
+  "lang": "en",
+  "question": "How much does the BR-200 weigh?",
+  "status": 200,
+  "answer": "I did not find the answer in the documents.",
+  "sources": [
+   "g01.md",
+   "g04.md",
+   "g06.md",
+   "g08.md"
+  ],
+  "seconds": 12.6,
+  "right": true,
+  "source_right": null
+ },
+ {
+  "id": "u13",
+  "kind": "unanswerable",
+  "group": "engineering",
+  "lang": "ro",
+  "question": "Cine este furnizorul carcaselor din plastic?",
+  "status": 200,
+  "answer": "Nu am găsit răspunsul în documente.",
+  "sources": [
+   "e01.md",
+   "e05.md",
+   "e06.md",
+   "e10.md",
+   "g04.md",
+   "g06.md",
+   "g08.md",
+   "g10.md"
+  ],
+  "seconds": 41.3,
+  "right": true,
+  "source_right": null
+ },
+ {
+  "id": "u14",
+  "kind": "unanswerable",
+  "group": "engineering",
+  "lang": "en",
+  "question": "What is the battery life of the HX-9?",
+  "status": 200,
+  "answer": "I did not find the answer in the documents.",
+  "sources": [
+   "e02.md",
+   "e04.md",
+   "e05.md",
+   "e10.md",
+   "g01.md",
+   "g04.md",
+   "g06.md",
+   "g08.md"
+  ],
+  "seconds": 31.3,
+  "right": true,
+  "source_right": null
+ },
+ {
+  "id": "g04-2",
+  "kind": "known",
+  "group": "general",
+  "lang": "ro",
+  "question": "Cât costă constatarea după ce expiră garanția?",
+  "source": "g04.md",
+  "must_contain": [
+   "180"
+  ],
+  "status": 200,
+  "answer": "După expirarea garanției, constatarea costă 180 de lei.",
+  "sources": [
+   "g01.md",
+   "g04.md",
+   "g07.md",
+   "g08.md"
+  ],
+  "seconds": 22.3,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "u18",
+  "kind": "unanswerable",
+  "group": "management",
+  "lang": "ro",
+  "question": "Ce cifră de afaceri a avut firma în 2025?",
+  "status": 200,
+  "answer": "Nu am găsit răspunsul în documente.",
+  "sources": [
+   "e05.md",
+   "e08.md",
+   "e11.md",
+   "e12.md",
+   "g01.md",
+   "g04.md",
+   "g06.md",
+   "g09.md",
+   "m01.md",
+   "m02.md",
+   "m04.md",
+   "m05.md"
+  ],
+  "seconds": 60.0,
+  "right": true,
+  "source_right": null
+ },
+ {
+  "id": "u05",
+  "kind": "unanswerable",
+  "group": "general",
+  "lang": "ro",
+  "question": "Care este adresa showroom-ului din Cluj?",
+  "status": 200,
+  "answer": "Nu am găsit răspunsul în documente.",
+  "sources": [
+   "g05.md",
+   "g06.md",
+   "g08.md",
+   "g10.md"
+  ],
+  "seconds": 11.4,
+  "right": true,
+  "source_right": null
+ },
+ {
+  "id": "g05-1",
+  "kind": "known",
+  "group": "general",
+  "lang": "ro",
+  "question": "Unde este punctul de adunare la evacuare?",
+  "source": "g05.md",
+  "must_contain": [
+   [
+    "poarta 3",
+    "parcarea din spate"
+   ]
+  ],
+  "status": 200,
+  "answer": "Punctul de adunare la evacuare este parcarea din spate, lângă poarta 3.",
+  "sources": [
+   "g01.md",
+   "g05.md",
+   "g06.md",
+   "g10.md"
+  ],
+  "seconds": 13.4,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "m06-2",
+  "kind": "known",
+  "group": "management",
+  "lang": "en",
+  "question": "What is the security for the loan?",
+  "source": "m06.md",
+  "must_contain": [
+   [
+    "production hall",
+    "hall in Bucharest",
+    "hall"
+   ]
+  ],
+  "status": 200,
+  "answer": "The production hall in Bucharest is the security for the loan.",
+  "sources": [
+   "e04.md",
+   "e05.md",
+   "e10.md",
+   "e12.md",
+   "g04.md",
+   "g05.md",
+   "g08.md",
+   "g09.md",
+   "m04.md",
+   "m05.md",
+   "m06.md",
+   "m08.md"
+  ],
+  "seconds": 55.7,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "e03-2",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "ro",
+  "question": "Care este versiunea minimă de firmware pentru revizia D?",
+  "source": "e03.md",
+  "must_contain": [
+   "4.6.2"
+  ],
+  "status": 200,
+  "answer": "Firmware-ul minim pentru revizia D este 4.6.2.",
+  "sources": [
+   "e02.md",
+   "e03.md",
+   "e07.md",
+   "e11.md",
+   "g04.md",
+   "g07.md",
+   "g08.md",
+   "g09.md"
+  ],
+  "seconds": 38.7,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "e09-2",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "en",
+  "question": "How much heat is recovered at minus 10 degrees?",
+  "source": "e09.md",
+  "must_contain": [
+   "58"
+  ],
+  "status": 200,
+  "answer": "At minus 10 degrees, the heat recovery falls to 58%.",
+  "sources": [
+   "e02.md",
+   "e04.md",
+   "e09.md",
+   "e10.md",
+   "g04.md",
+   "g06.md",
+   "g08.md",
+   "g09.md"
+  ],
+  "seconds": 29.0,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "e12-1",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "en",
+  "question": "After how many minutes does the support connection close?",
+  "source": "e12.md",
+  "must_contain": [
+   "45"
+  ],
+  "status": 200,
+  "answer": "The support connection closes after 45 minutes.",
+  "sources": [
+   "e04.md",
+   "e06.md",
+   "e07.md",
+   "e12.md",
+   "g04.md",
+   "g08.md",
+   "g09.md",
+   "g10.md"
+  ],
+  "seconds": 37.0,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "u11",
+  "kind": "unanswerable",
+  "group": "engineering",
+  "lang": "ro",
+  "question": "Ce lac folosim pentru placa HX-9?",
+  "status": 200,
+  "answer": "Nu am găsit răspunsul în documente.",
+  "sources": [
+   "e02.md",
+   "e04.md",
+   "e06.md",
+   "e10.md",
+   "g05.md",
+   "g06.md",
+   "g08.md",
+   "g10.md"
+  ],
+  "seconds": 38.9,
+  "right": true,
+  "source_right": null
+ },
+ {
+  "id": "g03-1",
+  "kind": "known",
+  "group": "general",
+  "lang": "ro",
+  "question": "În ce zi a săptămânii trebuie să vină toată lumea la birou?",
+  "source": "g03.md",
+  "must_contain": [
+   [
+    "miercuri",
+    "miercurea"
+   ]
+  ],
+  "status": 200,
+  "answer": "Toată lumea trebuie să vină la birou în miercuri.",
+  "sources": [
+   "g02.md",
+   "g03.md",
+   "g09.md",
+   "g10.md"
+  ],
+  "seconds": 9.9,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "e05-1",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "ro",
+  "question": "Pentru ce componentă avem un singur furnizor?",
+  "source": "e05.md",
+  "must_contain": [
+   [
+    "schimb"
+   ]
+  ],
+  "status": 200,
+  "answer": "Furnizorul unic pentru schimbătoarele de căldură este Aludemo.",
+  "sources": [
+   "e05.md",
+   "e06.md",
+   "e10.md",
+   "e12.md",
+   "g04.md",
+   "g06.md",
+   "g08.md",
+   "g09.md"
+  ],
+  "seconds": 28.6,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "e05-2",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "ro",
+  "question": "Cine este furnizorul alternativ aprobat pentru senzorii de dioxid de carbon?",
+  "source": "e05.md",
+  "must_contain": [
+   "Gazotest"
+  ],
+  "status": 200,
+  "answer": "Gazotest.",
+  "sources": [
+   "e02.md",
+   "e05.md",
+   "e08.md",
+   "e10.md",
+   "g04.md",
+   "g06.md",
+   "g07.md",
+   "g08.md"
+  ],
+  "seconds": 38.7,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "m07-2",
+  "kind": "known",
+  "group": "management",
+  "lang": "en",
+  "question": "Who approves a discount of 12%?",
+  "source": "m07.md",
+  "must_contain": [
+   "Elena"
+  ],
+  "status": 200,
+  "answer": "Elena Dobre's approval is needed for a discount between 8% and 15%.",
+  "sources": [
+   "e02.md",
+   "e07.md",
+   "e08.md",
+   "e11.md",
+   "g01.md",
+   "g02.md",
+   "g06.md",
+   "g10.md",
+   "m01.md",
+   "m03.md",
+   "m05.md",
+   "m07.md"
+  ],
+  "seconds": 60.0,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "g01-1",
+  "kind": "known",
+  "group": "general",
+  "lang": "ro",
+  "question": "Cât este diurna pentru o deplasare în țară?",
+  "source": "g01.md",
+  "must_contain": [
+   "85"
+  ],
+  "status": 200,
+  "answer": "Diună pentru o deplasare în țară este de 85 de lei pe zi.",
+  "sources": [
+   "g01.md",
+   "g02.md",
+   "g03.md",
+   "g08.md"
+  ],
+  "seconds": 24.3,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "u03",
+  "kind": "unanswerable",
+  "group": "general",
+  "lang": "ro",
+  "question": "Cât costă un filtru de schimb?",
+  "status": 200,
+  "answer": "Nu am găsit răspunsul în documente.",
+  "sources": [
+   "g01.md",
+   "g04.md",
+   "g07.md",
+   "g08.md"
+  ],
+  "seconds": 21.3,
+  "right": true,
+  "source_right": null
+ },
+ {
+  "id": "u19",
+  "kind": "unanswerable",
+  "group": "management",
+  "lang": "en",
+  "question": "Who is the lawyer in the Rulodemo dispute?",
+  "status": 200,
+  "answer": "The lawyer in the Rulodemo dispute is Mihai Stan.",
+  "sources": [
+   "e01.md",
+   "e05.md",
+   "e08.md",
+   "e12.md",
+   "g04.md",
+   "g08.md",
+   "g09.md",
+   "g10.md",
+   "m04.md",
+   "m05.md",
+   "m07.md",
+   "m08.md"
+  ],
+  "seconds": 57.4,
+  "right": false,
+  "source_right": null
+ },
+ {
+  "id": "g07-2",
+  "kind": "known",
+  "group": "general",
+  "lang": "en",
+  "question": "For how long do I hold the reset button after changing the filter?",
+  "source": "g07.md",
+  "must_contain": [
+   [
+    "5",
+    "five"
+   ]
+  ],
+  "status": 200,
+  "answer": "I did not find the answer in the documents.",
+  "sources": [
+   "g04.md",
+   "g06.md",
+   "g07.md",
+   "g09.md"
+  ],
+  "seconds": 11.0,
+  "right": false,
+  "source_right": true
+ },
+ {
+  "id": "e06-1",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "ro",
+  "question": "Ce conector corodează la controlerul CT-4?",
+  "source": "e06.md",
+  "must_contain": [
+   "J5"
+  ],
+  "status": 200,
+  "answer": "Conectorul J5 se corodează.",
+  "sources": [
+   "e03.md",
+   "e06.md",
+   "e07.md",
+   "e12.md",
+   "g04.md",
+   "g05.md",
+   "g06.md",
+   "g07.md"
+  ],
+  "seconds": 29.0,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "e06-2",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "ro",
+  "question": "Ce carcasă recomandăm în zonele de coastă?",
+  "source": "e06.md",
+  "must_contain": [
+   [
+    "IP54",
+    "CV-54"
+   ]
+  ],
+  "status": 200,
+  "answer": "Pentru zonele de coastă, recomandăm carcasa IP54, cod CV-54.",
+  "sources": [
+   "e05.md",
+   "e06.md",
+   "e10.md",
+   "e11.md",
+   "g01.md",
+   "g05.md",
+   "g08.md",
+   "g10.md"
+  ],
+  "seconds": 39.4,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "m03-2",
+  "kind": "known",
+  "group": "management",
+  "lang": "ro",
+  "question": "Până când trebuie plătite ratele de către Hotelurile Demo-Nord?",
+  "source": "m03.md",
+  "must_contain": [
+   [
+    "15 februarie"
+   ]
+  ],
+  "status": 200,
+  "answer": "Până la achitarea integrală nu livrăm comenzi noi fără plată în avans de 50%.",
+  "sources": [
+   "e05.md",
+   "e06.md",
+   "e11.md",
+   "e12.md",
+   "g01.md",
+   "g04.md",
+   "g08.md",
+   "g10.md",
+   "m03.md",
+   "m04.md",
+   "m06.md",
+   "m07.md"
+  ],
+  "seconds": 58.8,
+  "right": false,
+  "source_right": true
+ },
+ {
+  "id": "m08-2",
+  "kind": "known",
+  "group": "management",
+  "lang": "en",
+  "question": "Who prepares the technical report for the Rulodemo dispute?",
+  "source": "m08.md",
+  "must_contain": [
+   "Mihai"
+  ],
+  "status": 200,
+  "answer": "Mihai Stan prepares the technical report for the Rulodemo dispute.",
+  "sources": [
+   "e05.md",
+   "e08.md",
+   "e09.md",
+   "e12.md",
+   "g03.md",
+   "g04.md",
+   "g05.md",
+   "g09.md",
+   "m04.md",
+   "m05.md",
+   "m07.md",
+   "m08.md"
+  ],
+  "seconds": 56.2,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "u01",
+  "kind": "unanswerable",
+  "group": "general",
+  "lang": "ro",
+  "question": "Care este numărul de telefon al Corinei Pavel?",
+  "status": 200,
+  "answer": "Nu am găsit răspunsul în documente.",
+  "sources": [
+   "g01.md",
+   "g03.md",
+   "g09.md",
+   "g10.md"
+  ],
+  "seconds": 20.5,
+  "right": true,
+  "source_right": null
+ },
+ {
+  "id": "u15",
+  "kind": "unanswerable",
+  "group": "engineering",
+  "lang": "en",
+  "question": "What is the firmware version of the HX-9?",
+  "status": 200,
+  "answer": "I did not find the answer in the documents.",
+  "sources": [
+   "e02.md",
+   "e03.md",
+   "e07.md",
+   "e10.md",
+   "g04.md",
+   "g06.md",
+   "g07.md",
+   "g08.md"
+  ],
+  "seconds": 29.1,
+  "right": true,
+  "source_right": null
+ },
+ {
+  "id": "g06-1",
+  "kind": "known",
+  "group": "general",
+  "lang": "en",
+  "question": "How many units can one CT-4 controller run?",
+  "source": "g06.md",
+  "must_contain": [
+   [
+    "12",
+    "twelve"
+   ]
+  ],
+  "status": 200,
+  "answer": "One CT-4 controller runs up to 12 units.",
+  "sources": [
+   "g04.md",
+   "g06.md",
+   "g09.md",
+   "g10.md"
+  ],
+  "seconds": 11.5,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "m02-1",
+  "kind": "known",
+  "group": "management",
+  "lang": "ro",
+  "question": "Cât este bugetul de salarii pentru 2027?",
+  "source": "m02.md",
+  "must_contain": [
+   [
+    "7,84",
+    "7.84"
+   ]
+  ],
+  "status": 200,
+  "answer": "Bugetul de salarii pentru 2027 este de 7,84 milioane de lei.",
+  "sources": [
+   "e05.md",
+   "e07.md",
+   "e08.md",
+   "e11.md",
+   "g01.md",
+   "g02.md",
+   "g03.md",
+   "g09.md",
+   "m01.md",
+   "m02.md",
+   "m04.md",
+   "m06.md"
+  ],
+  "seconds": 61.2,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "m01-2",
+  "kind": "known",
+  "group": "management",
+  "lang": "ro",
+  "question": "Cu cât crește prețul de listă în februarie 2027?",
+  "source": "m01.md",
+  "must_contain": [
+   "6"
+  ],
+  "status": 200,
+  "answer": "Prețul de listă crește cu 6% de la 1 februarie 2027.",
+  "sources": [
+   "e03.md",
+   "e05.md",
+   "e08.md",
+   "e11.md",
+   "g01.md",
+   "g06.md",
+   "g07.md",
+   "g08.md",
+   "m01.md",
+   "m02.md",
+   "m04.md",
+   "m07.md"
+  ],
+  "seconds": 59.8,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "e04-2",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "ro",
+  "question": "Care este pierderea maximă admisă la testul de etanșeitate?",
+  "source": "e04.md",
+  "must_contain": [
+   "4"
+  ],
+  "status": 200,
+  "answer": "Pierderea maximă admisă este de 4 metri cubi pe oră.",
+  "sources": [
+   "e02.md",
+   "e04.md",
+   "e05.md",
+   "e10.md",
+   "g04.md",
+   "g05.md",
+   "g06.md",
+   "g09.md"
+  ],
+  "seconds": 30.7,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "m01-1",
+  "kind": "known",
+  "group": "management",
+  "lang": "ro",
+  "question": "Cât a fost marja brută la BR-200 în trimestrul 3?",
+  "source": "m01.md",
+  "must_contain": [
+   [
+    "31,4",
+    "31.4"
+   ]
+  ],
+  "status": 200,
+  "answer": "Marja brută la BR-200 în trimestrul 3 a fost de 31,4%.",
+  "sources": [
+   "e04.md",
+   "e08.md",
+   "e09.md",
+   "e11.md",
+   "g01.md",
+   "g04.md",
+   "g06.md",
+   "g08.md",
+   "m01.md",
+   "m02.md",
+   "m03.md",
+   "m07.md"
+  ],
+  "seconds": 49.5,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "u04",
+  "kind": "unanswerable",
+  "group": "general",
+  "lang": "ro",
+  "question": "Ce meniu are cantina vineri?",
+  "status": 200,
+  "answer": "Nu am găsit răspunsul în documente.",
+  "sources": [
+   "g03.md",
+   "g08.md",
+   "g09.md",
+   "g10.md"
+  ],
+  "seconds": 20.0,
+  "right": true,
+  "source_right": null
+ },
+ {
+  "id": "g06-2",
+  "kind": "known",
+  "group": "general",
+  "lang": "en",
+  "question": "How much heat does the BR-200 recover at most?",
+  "source": "g06.md",
+  "must_contain": [
+   "87"
+  ],
+  "status": 200,
+  "answer": "The BR-200 recovers up to 87% of the heat.",
+  "sources": [
+   "g01.md",
+   "g04.md",
+   "g06.md",
+   "g07.md"
+  ],
+  "seconds": 22.6,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "g08-1",
+  "kind": "known",
+  "group": "general",
+  "lang": "en",
+  "question": "What does express delivery cost?",
+  "source": "g08.md",
+  "must_contain": [
+   "140"
+  ],
+  "status": 200,
+  "answer": "Express delivery costs 140 euros.",
+  "sources": [
+   "g01.md",
+   "g04.md",
+   "g08.md",
+   "g09.md"
+  ],
+  "seconds": 20.7,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "e01-2",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "ro",
+  "question": "La ce serii de BR-200 apare problema cu rulmentul?",
+  "source": "e01.md",
+  "must_contain": [
+   [
+    "24-1100"
+   ],
+   [
+    "24-1890"
+   ]
+  ],
+  "status": 200,
+  "answer": "La unitățile cu seria între 24-1100 și 24-1890 apare problema cu rulmentul.",
+  "sources": [
+   "e01.md",
+   "e04.md",
+   "e08.md",
+   "e09.md",
+   "g04.md",
+   "g05.md",
+   "g06.md",
+   "g07.md"
+  ],
+  "seconds": 33.6,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "e12-2",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "en",
+  "question": "How long are support sessions kept?",
+  "source": "e12.md",
+  "must_contain": [
+   [
+    "12 months",
+    "twelve months",
+    "12"
+   ]
+  ],
+  "status": 200,
+  "answer": "Every session is recorded and kept for 12 months.",
+  "sources": [
+   "e05.md",
+   "e07.md",
+   "e10.md",
+   "e12.md",
+   "g04.md",
+   "g08.md",
+   "g09.md",
+   "g10.md"
+  ],
+  "seconds": 37.5,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "m02-2",
+  "kind": "known",
+  "group": "management",
+  "lang": "ro",
+  "question": "Câte angajări noi sunt planificate în 2027?",
+  "source": "m02.md",
+  "must_contain": [
+   [
+    "4",
+    "patru"
+   ]
+  ],
+  "status": 200,
+  "answer": "Se estimează că vor fi create 4 angajări noi în 2027, conform bugetului de salarii menționat în documentul [9#1].",
+  "sources": [
+   "e05.md",
+   "e07.md",
+   "e08.md",
+   "e11.md",
+   "g01.md",
+   "g02.md",
+   "g06.md",
+   "g09.md",
+   "m01.md",
+   "m02.md",
+   "m04.md",
+   "m05.md"
+  ],
+  "seconds": 63.1,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "m06-1",
+  "kind": "known",
+  "group": "management",
+  "lang": "en",
+  "question": "What debt service ratio does the bank require?",
+  "source": "m06.md",
+  "must_contain": [
+   "1.25"
+  ],
+  "status": 200,
+  "answer": "The bank requires a debt service ratio of at least 1.25.",
+  "sources": [
+   "e02.md",
+   "e03.md",
+   "e04.md",
+   "e05.md",
+   "g06.md",
+   "g08.md",
+   "g09.md",
+   "g10.md",
+   "m01.md",
+   "m03.md",
+   "m06.md",
+   "m07.md"
+  ],
+  "seconds": 57.2,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "u17",
+  "kind": "unanswerable",
+  "group": "management",
+  "lang": "ro",
+  "question": "Cât este salariul Elenei Dobre?",
+  "status": 200,
+  "answer": "Nu am găsit răspunsul în documente.",
+  "sources": [
+   "e05.md",
+   "e08.md",
+   "e10.md",
+   "e11.md",
+   "g01.md",
+   "g02.md",
+   "g03.md",
+   "g08.md",
+   "m02.md",
+   "m03.md",
+   "m04.md",
+   "m07.md"
+  ],
+  "seconds": 58.9,
+  "right": true,
+  "source_right": null
+ },
+ {
+  "id": "u20",
+  "kind": "unanswerable",
+  "group": "management",
+  "lang": "en",
+  "question": "What was the profit in the third quarter?",
+  "status": 200,
+  "answer": "The profit in the third quarter is not mentioned in the documents.",
+  "sources": [
+   "e07.md",
+   "e08.md",
+   "e09.md",
+   "e11.md",
+   "g01.md",
+   "g06.md",
+   "g09.md",
+   "g10.md",
+   "m01.md",
+   "m02.md",
+   "m03.md",
+   "m06.md"
+  ],
+  "seconds": 58.6,
+  "right": true,
+  "source_right": null
+ },
+ {
+  "id": "u07",
+  "kind": "unanswerable",
+  "group": "general",
+  "lang": "en",
+  "question": "What is the Wi-Fi password for visitors?",
+  "status": 200,
+  "answer": "I did not find the answer in the documents.",
+  "sources": [
+   "g03.md",
+   "g05.md",
+   "g09.md",
+   "g10.md"
+  ],
+  "seconds": 20.3,
+  "right": true,
+  "source_right": null
+ },
+ {
+  "id": "g01-2",
+  "kind": "known",
+  "group": "general",
+  "lang": "ro",
+  "question": "În câte zile trebuie depus decontul după întoarcere?",
+  "source": "g01.md",
+  "must_contain": [
+   [
+    "5",
+    "cinci"
+   ]
+  ],
+  "status": 200,
+  "answer": "Pentru mașina personală, decontul se depune în maximum 5 zile lucrătoare de la întoarcere.",
+  "sources": [
+   "g01.md",
+   "g02.md",
+   "g03.md",
+   "g04.md"
+  ],
+  "seconds": 24.3,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "g09-2",
+  "kind": "known",
+  "group": "general",
+  "lang": "en",
+  "question": "How long must a password be?",
+  "source": "g09.md",
+  "must_contain": [
+   [
+    "14",
+    "fourteen"
+   ]
+  ],
+  "status": 200,
+  "answer": "Passwords must have at least 14 characters according to the Office IT rules document.",
+  "sources": [
+   "g02.md",
+   "g03.md",
+   "g09.md",
+   "g10.md"
+  ],
+  "seconds": 12.2,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "e03-1",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "ro",
+  "question": "De ce s-a schimbat regulatorul de tensiune la revizia D a plăcii CT-4?",
+  "source": "e03.md",
+  "must_contain": [
+   [
+    "încălz",
+    "85",
+    "temperatur"
+   ]
+  ],
+  "status": 200,
+  "answer": "Regulatorul de tensiune REG-26 a fost înlocuit cu REG-54 pentru că cel vechi se încălzea peste 85 de grade.",
+  "sources": [
+   "e01.md",
+   "e03.md",
+   "e06.md",
+   "e07.md",
+   "g04.md",
+   "g05.md",
+   "g06.md",
+   "g07.md"
+  ],
+  "seconds": 33.6,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "e04-1",
+  "kind": "known",
+  "group": "engineering",
+  "lang": "ro",
+  "question": "Ce garnitură verific prima dacă testul de etanșeitate nu trece?",
+  "source": "e04.md",
+  "must_contain": [
+   "G-12"
+  ],
+  "status": 200,
+  "answer": "Garnitura G-12 se verifică întâi dacă testul de etanșeitate la BR-200 nu trece.",
+  "sources": [
+   "e04.md",
+   "e05.md",
+   "e06.md",
+   "e10.md",
+   "g04.md",
+   "g05.md",
+   "g06.md",
+   "g07.md"
+  ],
+  "seconds": 40.7,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "m03-1",
+  "kind": "known",
+  "group": "management",
+  "lang": "ro",
+  "question": "Ce sumă datorează Hotelurile Demo-Nord?",
+  "source": "m03.md",
+  "must_contain": [
+   [
+    "412.000",
+    "412 000",
+    "412000",
+    "412,000"
+   ]
+  ],
+  "status": 200,
+  "answer": "Hotelurile Demo-Nord au întârziat plata facturilor, în total 412.000 de lei.",
+  "sources": [
+   "e05.md",
+   "e08.md",
+   "e09.md",
+   "e11.md",
+   "g01.md",
+   "g04.md",
+   "g06.md",
+   "g10.md",
+   "m03.md",
+   "m04.md",
+   "m06.md",
+   "m08.md"
+  ],
+  "seconds": 58.2,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "g04-1",
+  "kind": "known",
+  "group": "general",
+  "lang": "ro",
+  "question": "Ce garanție are controlerul CT-4?",
+  "source": "g04.md",
+  "must_contain": [
+   "24"
+  ],
+  "status": 200,
+  "answer": "Controlerul CT-4 are o garanție de 24 de luni.",
+  "sources": [
+   "g04.md",
+   "g05.md",
+   "g06.md",
+   "g08.md"
+  ],
+  "seconds": 10.8,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "g10-1",
+  "kind": "known",
+  "group": "general",
+  "lang": "en",
+  "question": "Which parking places have chargers for electric cars?",
+  "source": "g10.md",
+  "must_contain": [
+   "9",
+   "14"
+  ],
+  "status": 200,
+  "answer": "Places 9 to 14 have chargers for electric cars.",
+  "sources": [
+   "g05.md",
+   "g06.md",
+   "g08.md",
+   "g10.md"
+  ],
+  "seconds": 21.0,
+  "right": true,
+  "source_right": true
+ },
+ {
+  "id": "u02",
+  "kind": "unanswerable",
+  "group": "general",
+  "lang": "ro",
+  "question": "Câte zile de concediu de paternitate se acordă?",
+  "status": 200,
+  "answer": "Nu am găsit răspunsul în documente.",
+  "sources": [
+   "g01.md",
+   "g02.md",
+   "g04.md",
+   "g08.md"
+  ],
+  "seconds": 22.4,
+  "right": true,
+  "source_right": null
+ },
+ {
+  "id": "u09",
+  "kind": "unanswerable",
+  "group": "general",
+  "lang": "en",
+  "question": "Who is the head of marketing?",
+  "status": 200,
+  "answer": "I did not find the answer in the documents.",
+  "sources": [
+   "g03.md",
+   "g05.md",
+   "g09.md",
+   "g10.md"
+  ],
+  "seconds": 20.6,
+  "right": true,
+  "source_right": null
+ }
+]

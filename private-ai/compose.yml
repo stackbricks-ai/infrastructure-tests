@@ -1,0 +1,32 @@
+# Three parts: the front door (HTTPS), the assistant and the model. Only the front door can be reached.
+# With INTERNAL=true the network of the assistant and the model has no way out to the internet.
+services:
+  model:
+    image: private-ai-model   # on a machine with a graphics card, use ollama/ollama with a fixed version instead
+    build: ./model
+    environment: { OLLAMA_NO_CLOUD: "1", OLLAMA_KEEP_ALIVE: "-1", OLLAMA_MAX_LOADED_MODELS: "2" }
+    volumes: [ "models:/root/.ollama" ]
+    networks: [ inside ]
+    restart: unless-stopped
+  assistant:
+    image: ghcr.io/open-webui/open-webui:v0.14.3
+    env_file: [ settings.env, secret.env ]
+    volumes: [ "data:/app/backend/data" ]
+    networks: [ inside ]
+    depends_on: [ model ]
+    restart: unless-stopped
+  door:
+    image: caddy:2
+    ports: [ "${PORT:-443}:443" ]
+    volumes: [ "./Caddyfile:/etc/caddy/Caddyfile:ro", "door:/data" ]
+    networks: [ inside, front ]
+    depends_on: [ assistant ]
+    restart: unless-stopped
+networks:
+  inside: { internal: "${INTERNAL:-true}", driver_opts: { com.docker.network.bridge.name: br-inside } }
+  front: { driver_opts: { com.docker.network.bridge.name: br-front } }
+# Made by hand before the first start (docker volume create ...), so that nothing here can replace or empty them
+volumes:
+  models: { external: true, name: private-ai_models }
+  data: { external: true, name: private-ai_data }
+  door: { external: true, name: private-ai_door }

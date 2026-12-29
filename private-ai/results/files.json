@@ -1,0 +1,204 @@
+{
+ "files": [
+  {
+   "file": "raport-service.docx",
+   "upload": 200,
+   "status": "completed",
+   "message": "",
+   "characters": 413,
+   "facts_found": [
+    "21 aprilie 2027",
+    "înlocuit șase filtre",
+    "senzor decalat cu 90 ppm",
+    "motor M-7"
+   ],
+   "facts_missing": [],
+   "added_to_store": 200,
+   "add_message": "",
+   "seconds": 1.0
+  },
+  {
+   "file": "lista-preturi.xlsx",
+   "upload": 200,
+   "status": "completed",
+   "message": "",
+   "characters": 2354,
+   "facts_found": [
+    "VF-117",
+    "VM-217",
+    "504",
+    "Motoare"
+   ],
+   "facts_missing": [],
+   "added_to_store": 200,
+   "add_message": "",
+   "seconds": 5.6
+  },
+  {
+   "file": "instruire.pptx",
+   "upload": 200,
+   "status": "completed",
+   "message": "",
+   "characters": 294,
+   "facts_found": [
+    "18 mai 2027",
+    "2.350"
+   ],
+   "facts_missing": [],
+   "added_to_store": 200,
+   "add_message": "",
+   "seconds": 0.7
+  },
+  {
+   "file": "manual-ct9.pdf",
+   "upload": 200,
+   "status": "completed",
+   "message": "",
+   "characters": 10962,
+   "facts_found": [
+    "E47",
+    "9 seconds",
+    "0.6 newton"
+   ],
+   "facts_missing": [],
+   "added_to_store": 200,
+   "add_message": "",
+   "seconds": 21.9
+  },
+  {
+   "file": "proces-verbal-scanat.pdf",
+   "upload": 200,
+   "status": "failed",
+   "message": "The content provided is empty. Please ensure that there is text or data present before proceeding.",
+   "characters": 0,
+   "facts_found": [],
+   "facts_missing": [
+    "12.600"
+   ],
+   "added_to_store": 400,
+   "add_message": "{\"detail\":\"400: The content provided is empty. Please ensure that there is text or data present before proceeding.\"}",
+   "seconds": 0.1
+  },
+  {
+   "file": "contract-vechi.doc",
+   "upload": 200,
+   "status": "failed",
+   "message": "Save the .doc file as .docx, or configure a document extractor that supports .doc.",
+   "characters": 0,
+   "facts_found": [],
+   "facts_missing": [
+    "45 de zile"
+   ],
+   "added_to_store": 400,
+   "add_message": "{\"detail\":\"400: The content provided is empty. Please ensure that there is text or data present before proceeding.\"}",
+   "seconds": 0.0
+  }
+ ],
+ "answers": [
+  {
+   "question": "Pe ce dată este următoarea vizită de service la clădirea Teiul?",
+   "status": 200,
+   "answer": "Următoarea vizită de service la clădirea Teiul este pe 21 aprilie 2027.",
+   "right": true,
+   "source_right": true,
+   "sources": [
+    "g05.md",
+    "g10.md",
+    "instruire.pptx",
+    "raport-service.docx"
+   ],
+   "seconds": 22.9
+  },
+  {
+   "question": "Ce defect are unitatea U-34 din clădirea Teiul?",
+   "status": 200,
+   "answer": "Unitatea U-34 este blocată de un ventilator.",
+   "right": true,
+   "source_right": true,
+   "sources": [
+    "g05.md",
+    "g09.md",
+    "g10.md",
+    "raport-service.docx"
+   ],
+   "seconds": 22.1
+  },
+  {
+   "question": "Cât costă articolul VM-217?",
+   "status": 200,
+   "answer": "Articolul VM-217 costa 504 lei.",
+   "right": true,
+   "source_right": true,
+   "sources": [
+    "g08.md",
+    "lista-preturi.xlsx"
+   ],
+   "seconds": 37.6
+  },
+  {
+   "question": "Cât costă articolul VF-117?",
+   "status": 200,
+   "answer": "Articolul VF-117 costă 91 lei.",
+   "right": true,
+   "source_right": true,
+   "sources": [
+    "g08.md",
+    "instruire.pptx",
+    "lista-preturi.xlsx"
+   ],
+   "seconds": 37.6
+  },
+  {
+   "question": "Unde are loc a doua sesiune de instruire din 2027?",
+   "status": 200,
+   "answer": "Sesiunea a doua are loc pe 18 mai 2027, la Brașov.",
+   "right": true,
+   "source_right": true,
+   "sources": [
+    "g05.md",
+    "instruire.pptx",
+    "manual-ct9.pdf"
+   ],
+   "seconds": 25.9
+  },
+  {
+   "question": "What does error E47 mean on the CT-9 controller?",
+   "status": 200,
+   "answer": "Error E47 means that the outdoor sensor is missing. Hold the green button for 9 seconds to continue without it.",
+   "right": true,
+   "source_right": true,
+   "sources": [
+    "g06.md",
+    "manual-ct9.pdf"
+   ],
+   "seconds": 26.3
+  },
+  {
+   "question": "For how long do I hold the green button on the CT-9?",
+   "status": 200,
+   "answer": "I did not find the answer in the documents.",
+   "right": false,
+   "source_right": true,
+   "sources": [
+    "g04.md",
+    "g06.md",
+    "manual-ct9.pdf"
+   ],
+   "seconds": 23.5
+  },
+  {
+   "question": "Cât este garanția de bună execuție din procesul-verbal?",
+   "status": 200,
+   "answer": "Nu am găsit răspunsul în documente.",
+   "right": false,
+   "source_right": false,
+   "sources": [
+    "g04.md",
+    "g08.md",
+    "g09.md",
+    "instruire.pptx"
+   ],
+   "seconds": 17.3
+  }
+ ]
+}

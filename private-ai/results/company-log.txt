@@ -1,0 +1,113 @@
+ door Pulled 
+ assistant Pulled 
+#7 [2/2] RUN apt-get update -qq && apt-get install -y -qq curl ca-certificates zstd >/dev/null  && curl -fsSL https://ollama.com/download/ollama-linux-amd64.tar.zst -o /tmp/o.tar.zst  && tar --zstd -xf /tmp/o.tar.zst -C /usr --exclude='*cuda*' --exclude='*mlx*' --exclude='*vulkan*' --exclude='*rocm*'  && truncate -s 0 /tmp/o.tar.zst && du -sh /usr/lib/ollama && /usr/bin/ollama --version
+#7 19.30 Warning: client version is 0.40.26
+qwen3.5:2b loaded
+bge-m3 loaded
+ Container private-ai-assistant-1  Started
+ Container private-ai-door-1  Starting
+ Container private-ai-door-1  Started
+directory answers
+assistant answers
+Google Chrome 158.0.8127.88 
+people 4, groups 3, documents 30
+
+== Company sign-in
+ioana signs in with the company account: True
+ioana reads: {'general': 200, 'engineering': 404, 'management': 404}
+paul signs in with the company account: True
+paul reads: {'general': 200, 'engineering': 200, 'management': 404}
+vera signs in with the company account: True
+vera reads: {'general': 200, 'engineering': 200, 'management': 200}
+sara signs in with the company account: True
+sara reads: {'general': 200, 'engineering': 200, 'management': 404}
+someone in the directory without any group signs in: {'sign-in': True, 'general': 401, 'engineering': 401, 'management': 401}
+    https://assistant.test:8443/
+a directory account with the address of an existing account takes it over: False
+    https://assistant.test:8443/auth?error=Uh-oh%21+This+email+is+already+registered.+Sign+in+with+your+existing+account+or+choose+another+email+to+start+anew. | Skip to main content
+
+-- Paul leaves engineering, but stays in the company
+Paul reads an engineering file, still signed in from before: 200
+Paul after a new sign-in: {'general': 200, 'engineering': 404, 'management': 404}
+Paul's sign-in from before, afterwards: 404
+
+-- Vera leaves the company: her account is switched off in the directory
+Vera reads a management file, still signed in from before: 200
+Vera signs in again: False
+the directory ends all her sign-ins: 204
+Vera's sign-in from before, afterwards: 401
+
+-- Sara loses all her groups, but her account stays on
+Sara after a new sign-in: {'sign-in': True, 'general': 200, 'engineering': 200, 'management': 404}
+    https://assistant.test:8443/
+
+-- Noah is like Sara, but he also has a basic group that nobody loses
+Noah reads: {'general': 200, 'engineering': 200, 'management': 404}
+Noah loses all his other groups and signs in again: False
+    https://assistant.test:8443/auth?error=You+do+not+have+permission+to+access+this+resource.+Please+contact+your+administrator+for+assistance. | 
+Noah reads a general file, still signed in from before: 200
+and after the directory ends his sign-ins: 401
+
+-- What Ioana sees
+    picture saved
+    noah@ventidemo.example user ['engineering', 'general']
+    tim@ventidemo.example pending []
+    sara@ventidemo.example user ['engineering', 'general']
+    vera@ventidemo.example user ['engineering', 'general', 'management']
+    paul@ventidemo.example user ['general']
+    ioana@ventidemo.example user ['general']
+    dan@ventidemo.example user ['engineering', 'general']
+    elena@ventidemo.example user ['engineering', 'general', 'management']
+    mihai@ventidemo.example user ['engineering', 'general']
+    ana@ventidemo.example user ['general']
+    admin@ventidemo.example admin []
+RESULT sign-in: 0 results differ from what we expected
+
+== Office files, without the internet
+{"file": "raport-service.docx", "upload": 200, "status": "completed", "message": "", "characters": 413, "facts_found": ["21 aprilie 2027", "înlocuit șase filtre", "senzor decalat cu 90 ppm", "motor M-7"], "facts_missing": [], "added_to_store": 200, "add_message": "", "seconds": 1.0}
+{"file": "lista-preturi.xlsx", "upload": 200, "status": "completed", "message": "", "characters": 2354, "facts_found": ["VF-117", "VM-217", "504", "Motoare"], "facts_missing": [], "added_to_store": 200, "add_message": "", "seconds": 5.6}
+{"file": "instruire.pptx", "upload": 200, "status": "completed", "message": "", "characters": 294, "facts_found": ["18 mai 2027", "2.350"], "facts_missing": [], "added_to_store": 200, "add_message": "", "seconds": 0.7}
+{"file": "manual-ct9.pdf", "upload": 200, "status": "completed", "message": "", "characters": 10962, "facts_found": ["E47", "9 seconds", "0.6 newton"], "facts_missing": [], "added_to_store": 200, "add_message": "", "seconds": 21.9}
+{"file": "proces-verbal-scanat.pdf", "upload": 200, "status": "failed", "message": "The content provided is empty. Please ensure that there is text or data present before proceeding.", "characters": 0, "facts_found": [], "facts_missing": ["12.600"], "added_to_store": 400, "add_message": "{\"detail\":\"400: The content provided is empty. Please ensure that there is text or data present before proceeding.\"}", "seconds": 0.1}
+{"file": "contract-vechi.doc", "upload": 200, "status": "failed", "message": "Save the .doc file as .docx, or configure a document extractor that supports .doc.", "characters": 0, "facts_found": [], "facts_missing": ["45 de zile"], "added_to_store": 400, "add_message": "{\"detail\":\"400: The content provided is empty. Please ensure that there is text or data present before proceeding.\"}", "seconds": 0.0}
+200 right source 22.9s Pe ce dată este următoarea vizită de service la clădirea Tei => Următoarea vizită de service la clădirea Teiul este pe 21 aprilie 2027.
+200 right source 22.1s Ce defect are unitatea U-34 din clădirea Teiul? => Unitatea U-34 este blocată de un ventilator.
+200 right source 37.6s Cât costă articolul VM-217? => Articolul VM-217 costa 504 lei.
+200 right source 37.6s Cât costă articolul VF-117? => Articolul VF-117 costă 91 lei.
+200 right source 25.9s Unde are loc a doua sesiune de instruire din 2027? => Sesiunea a doua are loc pe 18 mai 2027, la Brașov.
+200 right source 26.3s What does error E47 mean on the CT-9 controller? => Error E47 means that the outdoor sensor is missing. Hold the green button for 9 seconds to continue without it.
+200 WRONG source 23.5s For how long do I hold the green button on the CT-9? => I did not find the answer in the documents.
+200 WRONG NO SOURCE 17.3s Cât este garanția de bună execuție din procesul-verbal? => Nu am găsit răspunsul în documente.
+
+== Errors in the log of the assistant
+assistant-1  | INFO  [alembic.runtime.migration] Running upgrade 3af16a1c9fb6 -> 38d63c18f30f, Add oauth_session table
+assistant-1  | INFO  [alembic.runtime.migration] Running upgrade 1ce6ade7d93b -> 6d09d1bf1f23, repair double encoded user oauth
+assistant-1  | 2026-12-29 13:21:33.289 | ERROR    | open_webui.utils.oauth:handle_callback:2427 - Error during OAuth process: 400: Uh-oh! This email is already registered. Sign in with your existing account or choose another email to start anew.
+assistant-1  | 2026-12-29 13:21:49.435 | WARNING  | open_webui.utils.oauth:handle_backchannel_logout:2702 - Back-channel logout: user c21c67a6-bfa9-4758-9699-0a075c79628a, provider oidc, deleting session 951c1b4c-1baa-452f-b150-689d243f92f6
+assistant-1  | 2026-12-29 13:21:49.442 | INFO     | open_webui.utils.oauth:handle_backchannel_logout:2712 - Back-channel logout: revoked sessions for user c21c67a6-bfa9-4758-9699-0a075c79628a (email=vera@ventidemo.example, provider=oidc, sessions_deleted=1)
+assistant-1  | 2026-12-29 13:21:49.442 | INFO     | open_webui.utils.oauth:handle_backchannel_logout:2720 - Back-channel logout: completed for 1 user(s)
+assistant-1  | 2026-12-29 13:22:01.569 | WARNING  | open_webui.utils.oauth:get_user_role:1796 - OAuth role management enabled but user roles do not match any allowed/admin roles. User roles: ['everyone'], allowed: ['general'], admin: ['assistant-administrators
+assistant-1  | 2026-12-29 13:22:01.569 | ERROR    | open_webui.utils.oauth:handle_callback:2427 - Error during OAuth process: 403: You do not have permission to access this resource. Please contact your administrator for assistance.
+assistant-1  | 2026-12-29 13:22:02.383 | WARNING  | open_webui.utils.oauth:handle_backchannel_logout:2702 - Back-channel logout: user a660bcac-309f-44b5-8f13-d06d154be50d, provider oidc, deleting session 788e8198-0b87-4690-b0b3-f7cabe0a1a80
+assistant-1  | 2026-12-29 13:22:02.386 | INFO     | open_webui.utils.oauth:handle_backchannel_logout:2712 - Back-channel logout: revoked sessions for user a660bcac-309f-44b5-8f13-d06d154be50d (email=noah@ventidemo.example, provider=oidc, sessions_deleted=1)
+assistant-1  | 2026-12-29 13:22:02.386 | INFO     | open_webui.utils.oauth:handle_backchannel_logout:2720 - Back-channel logout: completed for 1 user(s)
+assistant-1  | 2026-12-29 13:22:11.255 | INFO     | open_webui.utils.oauth:_refresh_token:1000 - Successfully refreshed token for session c78abe22-797c-42d3-b2cc-5c25765292fb
+assistant-1  | 2026-12-29 13:22:51.148 | INFO     | open_webui.utils.oauth:_refresh_token:1000 - Successfully refreshed token for session c78abe22-797c-42d3-b2cc-5c25765292fb
+assistant-1  | 2026-12-29 13:24:21.748 | ERROR    | open_webui.routers.retrieval:index_file:1933 - The content provided is empty. Please ensure that there is text or data present before proceeding.
+assistant-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/middleware/errors.py", line 164, in __call__
+assistant-1  |     raise ValueError(ERROR_MESSAGES.EMPTY_CONTENT)
+assistant-1  | ValueError: The content provided is empty. Please ensure that there is text or data present before proceeding.
+assistant-1  | 2026-12-29 13:24:21.762 | ERROR    | open_webui.routers.files:_process_handler:371 - Error processing file: d4d0e7c4-d186-4247-8690-5806ded89cc4
+assistant-1  | 2026-12-29 13:24:21.788 | ERROR    | open_webui.routers.retrieval:index_file:1933 - The content provided is empty. Please ensure that there is text or data present before proceeding.
+assistant-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/middleware/errors.py", line 164, in __call__
+assistant-1  |     raise ValueError(ERROR_MESSAGES.EMPTY_CONTENT)
+assistant-1  | ValueError: The content provided is empty. Please ensure that there is text or data present before proceeding.
+assistant-1  | 2026-12-29 13:24:21.804 | ERROR    | open_webui.routers.retrieval:index_file:1933 - Save the .doc file as .docx, or configure a document extractor that supports .doc.
+assistant-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/middleware/errors.py", line 164, in __call__
+assistant-1  |     raise ValueError(
+assistant-1  | ValueError: Save the .doc file as .docx, or configure a document extractor that supports .doc.
+assistant-1  | 2026-12-29 13:24:21.807 | ERROR    | open_webui.routers.files:_process_handler:371 - Error processing file: 9f1ca1cb-3ba8-458f-a2ac-512129bcaf90
+assistant-1  | 2026-12-29 13:24:21.831 | ERROR    | open_webui.routers.retrieval:index_file:1933 - The content provided is empty. Please ensure that there is text or data present before proceeding.
+assistant-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/middleware/errors.py", line 164, in __call__
+assistant-1  |     raise ValueError(ERROR_MESSAGES.EMPTY_CONTENT)
+assistant-1  | ValueError: The content provided is empty. Please ensure that there is text or data present before proceeding.

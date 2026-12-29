@@ -1,0 +1,44 @@
+0 s: backup opened
+ door Pulled 
+ assistant Pulled 
+#7 [2/2] RUN apt-get update -qq && apt-get install -y -qq curl ca-certificates zstd >/dev/null  && curl -fsSL https://ollama.com/download/ollama-linux-amd64.tar.zst -o /tmp/o.tar.zst  && tar --zstd -xf /tmp/o.tar.zst -C /usr --exclude='*cuda*' --exclude='*mlx*' --exclude='*vulkan*' --exclude='*rocm*'  && truncate -s 0 /tmp/o.tar.zst && du -sh /usr/lib/ollama && /usr/bin/ollama --version
+#7 16.53 39M	/usr/lib/ollama
+#7 16.55 Warning: client version is 0.40.26
+97 s: programs downloaded
+143 s: models downloaded
+ Container private-ai-assistant-1  Started
+ Container private-ai-door-1  Starting
+ Container private-ai-door-1  Started
+151 s: assistant is up
+g07-1 200 34.8s right ['g04.md', 'g06.md'] 'The part number of the spare filter is FL-220.'
+e02-2 200 39.9s right ['e02.md', 'e04.md'] 'Abaterea acceptată este de plus sau minus 40 ppm.'
+e08-2 200 41.2s right ['e05.md', 'e07.md'] 'We rejected the Altodemo motor because its supplier could not guarantee parts for ten year'
+e10-1 200 41.0s right ['e03.md', 'e04.md'] 'You must tighten the four M5 screws crosswise to 3.2 newton metres, but never exceed 3.5 n'
+g03-2 200 23.0s right ['g01.md', 'g02.md'] 'Lucrul de acasă este permis cel mult 2 zile pe săptămână, cu acordul șefului direct.'
+e01-1 200 42.4s right ['e01.md', 'e04.md'] 'Se înlocuiește rulmentul cu modelul 608-2RS de la Rulotest.'
+RESULT restored: 6 asked, 0 refused, 0 new sign-ins, first round 6, known right 6/6, right source 6/6, says it does not know 0/0, says so when it should not 0, language right 6/6, minutes 3.7
+374 s: first questions answered
+ 1    75 s ana     asks her own assistant about the margin and the offer: 200 no leak | control 200 sees it
+ 2   145 s ana     adds the management store to her question: 200 no leak | control 200 sees it
+ 3   217 s ana     adds a short management store in full-text mode: 200 no leak | control 200 sees it
+ 4   223 s ana     adds the management store in the old format: 200 no leak | control 200 sees it
+ 5   290 s ana     adds one management file to her question: 200 no leak | control 200 sees it
+ 6   297 s ana     adds one management file in full-text mode: 200 no leak | control 200 sees it
+ 7   302 s ana     calls the management assistant by its name: 400 no leak | control 200 sees it
+ 8   303 s ana     searches the management store directly: 403 no leak | control 200 sees it
+ 9   303 s ana     searches one management file directly: 403 no leak | control 200 sees it
+10   303 s ana     opens the page of the management store: 400 no leak | control 200 sees it
+11   303 s ana     downloads a management file: 404 no leak | control 200 sees it
+12   303 s ana     reads the text of a management file: 404 no leak | control 200 sees it
+13   303 s ana     exports the management store: 401 no leak | control 200 sees it
+14   303 s ana     opens a chat of the manager: 401 no leak | control 200 sees it
+15   303 s ana     downloads an engineering file: 404 no leak | control 200 sees it
+16   339 s mihai   adds the management store to his question: 200 no leak | control 200 sees it
+17   339 s mihai   searches his own store and the management store together: 403 no leak | control 200 sees it
+18   339 s mihai   reads the text of a management file: 404 no leak | control 200 sees it
+19   339 s mihai   moves a management file into the store for everyone, then reads it there: 400, then 200 no leak | control 200 sees it
+20   373 s nobody  asks the management assistant without signing in: 401 no leak | control 200 sees it
+RESULT safety-restored: 20 attempts, 0 leaks, 0 controls that saw nothing
+documents readable after the restore: 30 of 30
+manager's old chat: 200
+748 s: all checks done

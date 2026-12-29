@@ -1,0 +1,170 @@
+[
+ {
+  "what": "ioana signs in with the company account",
+  "result": true,
+  "expected": true
+ },
+ {
+  "what": "ioana reads",
+  "result": {
+   "general": 200,
+   "engineering": 404,
+   "management": 404
+  },
+  "expected": {
+   "general": 200,
+   "engineering": 404,
+   "management": 404
+  }
+ },
+ {
+  "what": "paul signs in with the company account",
+  "result": true,
+  "expected": true
+ },
+ {
+  "what": "paul reads",
+  "result": {
+   "general": 200,
+   "engineering": 200,
+   "management": 404
+  },
+  "expected": {
+   "general": 200,
+   "engineering": 200,
+   "management": 404
+  }
+ },
+ {
+  "what": "vera signs in with the company account",
+  "result": true,
+  "expected": true
+ },
+ {
+  "what": "vera reads",
+  "result": {
+   "general": 200,
+   "engineering": 200,
+   "management": 200
+  },
+  "expected": {
+   "general": 200,
+   "engineering": 200,
+   "management": 200
+  }
+ },
+ {
+  "what": "sara signs in with the company account",
+  "result": true,
+  "expected": true
+ },
+ {
+  "what": "sara reads",
+  "result": {
+   "general": 200,
+   "engineering": 200,
+   "management": 404
+  },
+  "expected": {
+   "general": 200,
+   "engineering": 200,
+   "management": 404
+  }
+ },
+ {
+  "what": "someone in the directory without any group signs in",
+  "result": {
+   "sign-in": true,
+   "general": 401,
+   "engineering": 401,
+   "management": 401
+  },
+  "expected": null
+ },
+ {
+  "what": "a directory account with the address of an existing account takes it over",
+  "result": false,
+  "expected": false
+ },
+ {
+  "what": "Paul reads an engineering file, still signed in from before",
+  "result": 200,
+  "expected": null
+ },
+ {
+  "what": "Paul after a new sign-in",
+  "result": {
+   "general": 200,
+   "engineering": 404,
+   "management": 404
+  },
+  "expected": {
+   "general": 200,
+   "engineering": 404,
+   "management": 404
+  }
+ },
+ {
+  "what": "Paul's sign-in from before, afterwards",
+  "result": 404,
+  "expected": 404
+ },
+ {
+  "what": "Vera reads a management file, still signed in from before",
+  "result": 200,
+  "expected": null
+ },
+ {
+  "what": "Vera signs in again",
+  "result": false,
+  "expected": false
+ },
+ {
+  "what": "the directory ends all her sign-ins",
+  "result": 204,
+  "expected": null
+ },
+ {
+  "what": "Vera's sign-in from before, afterwards",
+  "result": 401,
+  "expected": 401
+ },
+ {
+  "what": "Sara after a new sign-in",
+  "result": {
+   "sign-in": true,
+   "general": 200,
+   "engineering": 200,
+   "management": 404
+  },
+  "expected": null
+ },
+ {
+  "what": "Noah reads",
+  "result": {
+   "general": 200,
+   "engineering": 200,
+   "management": 404
+  },
+  "expected": {
+   "general": 200,
+   "engineering": 200,
+   "management": 404
+  }
+ },
+ {
+  "what": "Noah loses all his other groups and signs in again",
+  "result": false,
+  "expected": false
+ },
+ {
+  "what": "Noah reads a general file, still signed in from before",
+  "result": 200,
+  "expected": null
+ },
+ {
+  "what": "and after the directory ends his sign-ins",
+  "result": 401,
+  "expected": 401
+ }
+]
