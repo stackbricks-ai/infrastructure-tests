@@ -1,0 +1,7 @@
+coredns 18.23MB
+door 6.349MB
+litellm 1.097GB
+local-path-provisioner 12.33MB
+ollama 965.2MB
+postgres 51.62MB
+machine used 2935 MB of 5931

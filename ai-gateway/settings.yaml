@@ -1,0 +1,18 @@
+# Our settings: the gateway uses its built-in price list instead of downloading one,
+# and no pod in the namespace may open a connection to anything outside it.
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: gateway-settings, namespace: ai }
+data:
+  LITELLM_LOCAL_MODEL_COST_MAP: "True"
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: nothing-leaves, namespace: ai }
+spec:
+  podSelector: {}
+  policyTypes: [Egress]
+  egress:
+    - to: [{ podSelector: {} }]
+    - to: [{ namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: kube-system } }, podSelector: { matchLabels: { k8s-app: kube-dns } } }]
+      ports: [{ protocol: UDP, port: 53 }, { protocol: TCP, port: 53 }]

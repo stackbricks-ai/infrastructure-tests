@@ -1,0 +1,8 @@
+everything ready	97 seconds	-
+0 default settings, for comparison	1 packets left the machine, to: raw.githubusercontent.com	-
+1 a team without a key is refused	20 requests, HTTP codes: 401 x20, requests that reached the model: 0	pass
+2 a team over its limit is stopped	limit 0.0005, 4 requests answered until 0.000624 was spent, then: first request HTTP 422, the next 10: 422 x10, payments meanwhile HTTP 200	pass
+3 each request is logged with the team	30 requests answered: 30, rows found: 30 after at most 10 seconds, rows with the right team, key name, model, tokens and time: 30, rows that hold the text of the question: 0, refused requests of interns in the log: 11	pass
+4 the provider's key is not visible to teams	331 addresses asked with a team key (HTTP 200 x75, HTTP 202 x1, HTTP 204 x1, HTTP 400 x22, HTTP 401 x152, HTTP 403 x28, HTTP 404 x14, HTTP 405 x5, HTTP 409 x1, HTTP 422 x15, HTTP 500 x11, HTTP 501 x4, HTTP 503 x2), answers that hold the provider key: 0, control: answers that hold the team's own key name: 2, administrator's model list holds the provider key: no	pass
+5 nothing goes to other addresses	1804 seconds with a restart and 83 logged requests, packets that left the machine: 1 apart from 42 for names, time and address renewal, attempts by pods that the rule stopped: 46	FAIL
+whole run	2482 seconds	-

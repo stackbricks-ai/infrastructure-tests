@@ -1,0 +1,115 @@
+# One internal address for AI models: LiteLLM in front, PostgreSQL for keys and logs,
+# and a small model behind a door that asks for the "provider key".
+# The three secrets (master key, provider key, database password) are made by trial.sh.
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: database, namespace: ai }
+spec:
+  selector: { matchLabels: { app: database } }
+  template:
+    metadata: { labels: { app: database } }
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:17-alpine
+          env:
+            - { name: POSTGRES_DB, value: gateway }
+            - { name: POSTGRES_USER, value: gateway }
+            - { name: POSTGRES_PASSWORD, valueFrom: { secretKeyRef: { name: gateway, key: database-password } } }
+          readinessProbe: { exec: { command: [pg_isready, -U, gateway] }, periodSeconds: 3 }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: database, namespace: ai }
+spec: { selector: { app: database }, ports: [{ port: 5432 }] }
+---
+# The model stands in for a provider. Ollama listens inside the pod only.
+# The door in front of it answers 401 unless the request carries the provider key.
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: door, namespace: ai }
+data:
+  default.conf.template: |
+    log_format door '$time_iso8601 $status $request_method $uri';
+    server {
+      listen 8080;
+      access_log /dev/stdout door;
+      location / {
+        if ($http_authorization != "Bearer ${PROVIDER_KEY}") { return 401; }
+        proxy_pass http://127.0.0.1:11434;
+        proxy_read_timeout 300s;
+      }
+    }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: model, namespace: ai }
+spec:
+  selector: { matchLabels: { app: model } }
+  template:
+    metadata: { labels: { app: model } }
+    spec:
+      containers:
+        - name: ollama
+          image: ollama/ollama:latest
+          env:
+            - { name: OLLAMA_HOST, value: "127.0.0.1:11434" }
+            - { name: OLLAMA_KEEP_ALIVE, value: "-1" }
+        - name: door
+          image: nginx:alpine
+          env:
+            - { name: PROVIDER_KEY, valueFrom: { secretKeyRef: { name: gateway, key: provider-key } } }
+          ports: [{ containerPort: 8080 }]
+          volumeMounts: [{ name: door, mountPath: /etc/nginx/templates }]
+      volumes: [{ name: door, configMap: { name: door } }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: model, namespace: ai }
+spec: { selector: { app: model }, ports: [{ port: 8080 }] }
+---
+# The invented price lets a spending limit work with a model that costs nothing.
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: gateway, namespace: ai }
+data:
+  config.yaml: |
+    model_list:
+      - model_name: company-model
+        litellm_params:
+          model: openai/MODEL
+          api_base: http://model:8080/v1
+          api_key: os.environ/PROVIDER_KEY
+          input_cost_per_token: 0.000002
+          output_cost_per_token: 0.000004
+    general_settings:
+      master_key: os.environ/LITELLM_MASTER_KEY
+      database_url: os.environ/DATABASE_URL
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: gateway, namespace: ai }
+spec:
+  selector: { matchLabels: { app: gateway } }
+  template:
+    metadata: { labels: { app: gateway } }
+    spec:
+      containers:
+        - name: litellm
+          image: LITELLM_IMAGE
+          args: [--config, /etc/gateway/config.yaml, --port, "4000"]
+          envFrom: [{ configMapRef: { name: gateway-settings, optional: true } }]
+          env:
+            - { name: LITELLM_MASTER_KEY, valueFrom: { secretKeyRef: { name: gateway, key: master-key } } }
+            - { name: PROVIDER_KEY, valueFrom: { secretKeyRef: { name: gateway, key: provider-key } } }
+            - { name: DATABASE_PASSWORD, valueFrom: { secretKeyRef: { name: gateway, key: database-password } } }
+            - { name: DATABASE_URL, value: "postgresql://gateway:$(DATABASE_PASSWORD)@database:5432/gateway" }
+          ports: [{ containerPort: 4000 }]
+          readinessProbe: { httpGet: { path: /health/readiness, port: 4000 }, periodSeconds: 5 }
+          volumeMounts: [{ name: config, mountPath: /etc/gateway }]
+      volumes: [{ name: config, configMap: { name: gateway } }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: gateway, namespace: ai }
+spec: { type: NodePort, selector: { app: gateway }, ports: [{ port: 4000, nodePort: 30400 }] }

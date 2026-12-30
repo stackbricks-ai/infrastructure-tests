@@ -1,0 +1,5 @@
+LiteLLM v1.116.0, the free part (MIT licence)
+k3s v1.37.4+k3s1
+Ollama 0.40.26, model qwen2.5:0.5b, no graphics card
+PostgreSQL 17.12
+Machine: 4 processor cores, 6 GB of memory

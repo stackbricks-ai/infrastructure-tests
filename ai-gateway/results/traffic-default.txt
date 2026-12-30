@@ -1,0 +1,12 @@
+Default settings, connections that left the machine (packets, kind, address, port):
+1 OTHER 185.199.108.133 port 443
+2 name lookup the-local-resolver port 53
+2 name lookup ff02::fb port 5353
+3 time 86.127.71.168 port 123
+Default settings, connections that pods opened to the outside:
+1 OTHER 185.199.108.133 port 443
+2 name lookup the-local-resolver port 53
+Names that pods asked for, outside the cluster:
+      4 raw.githubusercontent.com.
+Names that the machine looked up for them and for itself:
+      2 raw.githubusercontent.com.

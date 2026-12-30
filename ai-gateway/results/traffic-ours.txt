@@ -1,0 +1,31 @@
+Our settings, connections that left the machine (packets, kind, address, port):
+1 OTHER 151.101.66.132 port 443
+13 name lookup the-local-resolver port 53
+27 name lookup ff02::fb port 5353
+2 time 86.127.71.168 port 123
+Our settings, connections that pods tried to open to the outside (stopped by the rule):
+10 OTHER 162.159.140.245 port 443
+9 OTHER 172.66.0.243 port 443
+4 OTHER 185.199.108.133 port 443
+2 OTHER 185.199.109.133 port 443
+1 OTHER 185.199.110.133 port 443
+8 OTHER 185.199.111.133 port 443
+6 OTHER 66.33.60.67 port 443
+4 OTHER 76.76.21.98 port 443
+2 OTHER 80.90.16.91 port 443
+10 name lookup the-local-resolver port 53
+Names that pods asked for, outside the cluster:
+      4 api.openai.com.
+      8 docs.litellm.ai.
+      4 raw.githubusercontent.com.
+      4 www.ecb.europa.eu.
+Names that the machine looked up for them and for itself:
+      2 api.openai.com.
+      4 docs.litellm.ai.
+      2 metadata.ftp-master.debian.org.
+      2 raw.githubusercontent.com.
+      2 www.ecb.europa.eu.
+Pods:
+10.42.0.6 ai/database-78fb4b686c-jqcjq
+10.42.0.9 ai/gateway-79c4749646-2m5lp
+10.42.0.2 ai/model-594dc98c5-dmqkw
