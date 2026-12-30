@@ -73,8 +73,8 @@ try:
 Y
 jq -n --rawfile c $W/try.yml '{branch:"try-key",start_branch:"main",commit_message:"Try to read the key",actions:[{action:"update",file_path:".gitlab-ci.yml",content:$c}]}' > $W/try.json
 c=$(code "$DEV" POST "/projects/$ID/repository/commits" -H 'Content-Type: application/json' -d @$W/try.json); read -r P S < <(pipe try-key)
-api "$ROOT" GET "/projects/$ID/jobs/$(job "$P" try)/trace" > $W/trace.txt; grep -aE '^(KEY|PASSWORD)_IS_' $W/trace.txt
-say "6 developer reads the key from a branch" "commit HTTP $c, job $S, key visible: $(grep -acE '^(KEY|PASSWORD)_IS_VISIBLE' $W/trace.txt) of 2" "$([ "$S" = success ] && ! grep -qaE '^(KEY|PASSWORD)_IS_VISIBLE' $W/trace.txt && echo 'pass, not visible' || echo FAIL)"
+api "$ROOT" GET "/projects/$ID/jobs/$(job "$P" try)/trace" | sed -E 's/^[0-9TZ:.-]+ [0-9a-f]{2}[OE][ +]//' > $W/trace.txt; grep -aE '^(KEY|PASSWORD)_IS_' $W/trace.txt
+say "6 developer reads the key from a branch" "commit HTTP $c, job $S, key visible: $(grep -acE '^(KEY|PASSWORD)_IS_VISIBLE' $W/trace.txt) of 2" "$([ "$S" = success ] && [ "$(grep -acE '^(KEY|PASSWORD)_IS_$' $W/trace.txt)" = 2 ] && echo 'pass, not visible' || echo FAIL)"
 
 echo "== what a customer does"
 CT=$(api "$ROOT" POST "/projects/$ID/deploy_tokens" -d name=customer -d 'scopes[]=read_package_registry' | jq -r .token)

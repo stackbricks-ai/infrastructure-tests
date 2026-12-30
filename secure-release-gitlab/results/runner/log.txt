@@ -1,0 +1,69 @@
+== start GitLab on the first machine
+GitLab ready	117 seconds	-
+== project, people, rules
+{"username":"developer","access_level":30}
+{"name":"v*","create_access_levels":["Maintainers"]}
+{"package_name_pattern":"export","minimum_access_level_for_push":"maintainer"}
+{"key":"SIGNING_KEY","variable_type":"file","protected":true}
+{"key":"COSIGN_PASSWORD","masked":true,"protected":true}
+== two runners
+Configuration (with the authentication token) was saved in "/etc/gitlab-runner/config.toml"[0;m 
+Configuration (with the authentication token) was saved in "/etc/gitlab-runner/config.toml"[0;m 
+{"description":"ordinary","access_level":"not_protected","run_untagged":true,"tag_list":[],"status":"online"}
+{"description":"signing","access_level":"ref_protected","run_untagged":false,"tag_list":["signing"],"status":"online"}
+GitLab 19.7.0, Community Edition
+GitLab Runner 19.7.0
+Docker 26.1.5+dfsg1 on the first machine, 26.1.5+dfsg1 on the second
+syft 1.58.0
+grype 0.124.0
+cosign v2.5.2
+== 1 a release
+build success on ordinary, check success on ordinary, publish success on signing, sign success on signing
+1 developer presses the sign button	HTTP 403	pass, refused
+2 release 1.0.1, where each job ran	build success on ordinary, check success on ordinary, publish success on signing, sign success on signing	pass
+== 2 a developer's branch asks for the signing runner
+3 branch job asks for the signing runner	commit HTTP 201, 300 seconds, job state/runner: pending/none x20, signing runner online, asked GitLab for work 101 times and was given 0 jobs	pass, never picked up
+== 3 a developer's branch looks for the key on the ordinary runner
+SIGNING_KEY is empty
+COSIGN_PASSWORD is empty
+4 branch job looks for the key	commit HTTP 201, ask success on ordinary, empty: 2 of 2	pass, both empty
+5 developer creates a release tag from that branch	HTTP 400	pass, refused
+== 4 the releases are still signed
+6 customer checks release 1.0.1	signature 0, checksums 0	pass
+build success on ordinary, check success on ordinary, publish success on signing, sign success on signing
+7 release 1.0.2 after the attempts	build success on ordinary, check success on ordinary, publish success on signing, sign success on signing, signature 0, checksums 0	pass
+8 customer checks a changed file	signature 0, checksums 1	pass, change detected
+== 5 what the Docker of the second machine ran
+comm: file 1 is not in sorted order
+comm: input is not in sorted order
+9 jobs that got a container on the second machine	jobs 5 6 13 14, sign and publish jobs were 5 6 13 14, also seen on the first machine: none	pass, only signing and publishing
+Second machine, containers created (job, image):
+      1  gitlab/gitlab-runner:latest
+      1 13 registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper@sha256:2a69e6be0adcf91963fe976c50afea278316ab4d6c22a2f99759c74c1c68b5db
+      1 13 sha256:11e9f49d4cd992faec6259c6c51d54d3ba2d60d9b9eea9469d7c8689a15473b2
+      2 13 sha256:d1853d5d897c91e95ff50b87d1f7f707a03c3b2ed57a47b5d32115076d0ece4d
+      1 14 registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper@sha256:2a69e6be0adcf91963fe976c50afea278316ab4d6c22a2f99759c74c1c68b5db
+      1 14 sha256:11e9f49d4cd992faec6259c6c51d54d3ba2d60d9b9eea9469d7c8689a15473b2
+      2 14 sha256:d1853d5d897c91e95ff50b87d1f7f707a03c3b2ed57a47b5d32115076d0ece4d
+      1 5 registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper@sha256:2a69e6be0adcf91963fe976c50afea278316ab4d6c22a2f99759c74c1c68b5db
+      1 5 sha256:11e9f49d4cd992faec6259c6c51d54d3ba2d60d9b9eea9469d7c8689a15473b2
+      2 5 sha256:d1853d5d897c91e95ff50b87d1f7f707a03c3b2ed57a47b5d32115076d0ece4d
+      1 6 registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper@sha256:2a69e6be0adcf91963fe976c50afea278316ab4d6c22a2f99759c74c1c68b5db
+      1 6 sha256:11e9f49d4cd992faec6259c6c51d54d3ba2d60d9b9eea9469d7c8689a15473b2
+      2 6 sha256:d1853d5d897c91e95ff50b87d1f7f707a03c3b2ed57a47b5d32115076d0ece4d
+Second machine, listening ports:
+0.0.0.0:22
+0.0.0.0:5355
+127.0.0.1:32939
+127.0.0.53%lo:53
+127.0.0.54:53
+[::]:22
+[::]:5355
+Protected branches:
+{"name":"main","push":["Maintainers"],"merge":["Maintainers"]}
+v1.0.1 build 7s, check 10s, publish 6s, sign 6s
+v1.0.2 build 7s, check 10s, publish 5s, sign 5s
+time after GitLab was ready	439 seconds	-
+first machine: gitlab 3.175GiB / 7.761GiB
+first machine: runner 37.8MiB / 7.761GiB
+second machine: runner 103.6MiB / 2.909GiB

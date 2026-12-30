@@ -1,0 +1,2 @@
+SIGNING_KEY is empty
+COSIGN_PASSWORD is empty

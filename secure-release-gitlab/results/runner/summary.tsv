@@ -1,0 +1,11 @@
+GitLab ready	117 seconds	-
+1 developer presses the sign button	HTTP 403	pass, refused
+2 release 1.0.1, where each job ran	build success on ordinary, check success on ordinary, publish success on signing, sign success on signing	pass
+3 branch job asks for the signing runner	commit HTTP 201, 300 seconds, job state/runner: pending/none x20, signing runner online, asked GitLab for work 101 times and was given 0 jobs	pass, never picked up
+4 branch job looks for the key	commit HTTP 201, ask success on ordinary, empty: 2 of 2	pass, both empty
+5 developer creates a release tag from that branch	HTTP 400	pass, refused
+6 customer checks release 1.0.1	signature 0, checksums 0	pass
+7 release 1.0.2 after the attempts	build success on ordinary, check success on ordinary, publish success on signing, sign success on signing, signature 0, checksums 0	pass
+8 customer checks a changed file	signature 0, checksums 1	pass, change detected
+9 jobs that got a container on the second machine	jobs 5 6 13 14, sign and publish jobs were 5 6 13 14, also seen on the first machine: none	pass, only signing and publishing
+time after GitLab was ready	439 seconds	-

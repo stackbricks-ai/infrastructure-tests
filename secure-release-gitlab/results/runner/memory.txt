@@ -1,0 +1,3 @@
+first machine: gitlab 3.175GiB / 7.761GiB
+first machine: runner 37.8MiB / 7.761GiB
+second machine: runner 103.6MiB / 2.909GiB

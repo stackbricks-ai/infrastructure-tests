@@ -1,0 +1,6 @@
+GitLab 19.7.0, Community Edition
+GitLab Runner 19.7.0
+Docker 26.1.5+dfsg1 on the first machine, 26.1.5+dfsg1 on the second
+syft 1.58.0
+grype 0.124.0
+cosign v2.5.2

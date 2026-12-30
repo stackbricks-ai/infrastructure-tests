@@ -1,0 +1,2 @@
+v1.0.1 build 7s, check 10s, publish 6s, sign 6s
+v1.0.2 build 7s, check 10s, publish 5s, sign 5s

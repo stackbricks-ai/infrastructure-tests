@@ -1,0 +1,24 @@
+Second machine, containers created (job, image):
+      1  gitlab/gitlab-runner:latest
+      1 13 registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper@sha256:2a69e6be0adcf91963fe976c50afea278316ab4d6c22a2f99759c74c1c68b5db
+      1 13 sha256:11e9f49d4cd992faec6259c6c51d54d3ba2d60d9b9eea9469d7c8689a15473b2
+      2 13 sha256:d1853d5d897c91e95ff50b87d1f7f707a03c3b2ed57a47b5d32115076d0ece4d
+      1 14 registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper@sha256:2a69e6be0adcf91963fe976c50afea278316ab4d6c22a2f99759c74c1c68b5db
+      1 14 sha256:11e9f49d4cd992faec6259c6c51d54d3ba2d60d9b9eea9469d7c8689a15473b2
+      2 14 sha256:d1853d5d897c91e95ff50b87d1f7f707a03c3b2ed57a47b5d32115076d0ece4d
+      1 5 registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper@sha256:2a69e6be0adcf91963fe976c50afea278316ab4d6c22a2f99759c74c1c68b5db
+      1 5 sha256:11e9f49d4cd992faec6259c6c51d54d3ba2d60d9b9eea9469d7c8689a15473b2
+      2 5 sha256:d1853d5d897c91e95ff50b87d1f7f707a03c3b2ed57a47b5d32115076d0ece4d
+      1 6 registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper@sha256:2a69e6be0adcf91963fe976c50afea278316ab4d6c22a2f99759c74c1c68b5db
+      1 6 sha256:11e9f49d4cd992faec6259c6c51d54d3ba2d60d9b9eea9469d7c8689a15473b2
+      2 6 sha256:d1853d5d897c91e95ff50b87d1f7f707a03c3b2ed57a47b5d32115076d0ece4d
+Second machine, listening ports:
+0.0.0.0:22
+0.0.0.0:5355
+127.0.0.1:32939
+127.0.0.53%lo:53
+127.0.0.54:53
+[::]:22
+[::]:5355
+Protected branches:
+{"name":"main","push":["Maintainers"],"merge":["Maintainers"]}
