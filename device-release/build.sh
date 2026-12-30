@@ -2,6 +2,7 @@
 # $1 = Buildroot version. Builds the device image and writes its component list.
 set -euo pipefail
 V=$1; H=$PWD; t0=$SECONDS
+rm -rf br   # the source folder of an earlier build. Its results stay in out-<version>
 git clone -q --depth 1 -b "$V" https://github.com/buildroot/buildroot br
 grep -vE 'GLOBAL_PATCH_DIR|HOST_QEMU|HOST_LINUX_HEADERS|KERNEL_CUSTOM_VERSION|ROOTFS_POST_IMAGE|POST_SCRIPT_ARGS' br/configs/qemu_arm_versatile_defconfig > br/.config
 cat device.fragment >> br/.config; echo "BR2_ROOTFS_OVERLAY=\"$H/overlay\"" >> br/.config
