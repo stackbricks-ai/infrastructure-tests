@@ -83,6 +83,8 @@ OUT=$PWD/results-second ./second.sh                          # a second cluster 
 python3 ready-check.py v1.36.4 result.tsv folder-with-files  # only the check, on the cluster that kubectl points to
 ```
 
+These are separate trials. Remove the clusters after each one, with `kind delete cluster --name shop` and `kind delete cluster --name next`. `run.sh` empties the folder in `OUT` first, so never point it at a folder with other files.
+
 ## What went wrong
 
 - Our first correction deleted an address range to write it anew. Kubernetes waits until no program uses an address from it, so the run hung until we stopped it after 41 minutes. In a later run the order program had such an address (`history/direct-first-attempt/extra_range.txt`).

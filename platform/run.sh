@@ -1,6 +1,8 @@
 #!/bin/bash
 # The acceptance tests of the platform package, on a local cluster. Every time is wall-clock seconds.
-set -uo pipefail; cd "$(dirname "$0")"; O=$PWD/results; mkdir -p $O; : > $O/times.tsv; : > $O/tests.tsv; exec > >(tee $O/log.txt) 2>&1
+set -uo pipefail; cd "$(dirname "$0")"
+if kind get clusters 2>/dev/null | grep -qx staging; then echo "The cluster of an earlier run is still there. Remove it first: kind delete cluster --name staging && rm -f 1-cluster/*.tfstate* 2-platform/*.tfstate*"; exit 1; fi
+O=$PWD/results; mkdir -p $O; : > $O/times.tsv; : > $O/tests.tsv; exec > >(tee $O/log.txt) 2>&1
 export TF_IN_AUTOMATION=1 KUBECONFIG=/tmp/staging.kubeconfig TF_VAR_backup_dir=/tmp/backup; mkdir -p /tmp/backup; chmod 777 /tmp/backup
 say() { echo; echo "=== $(date -u +%H:%M:%S) $*"; }
 rec() { printf "%s\t%s\t%s\n" "$1" "$2" "$3" | tee -a $O/times.tsv; }

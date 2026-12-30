@@ -45,6 +45,7 @@ What this does not show:
 
 - It is one version of one program with one small model, 30 short documents and four people. It is not a security audit.
 - Wrong answers remain. A person has to check the source that is shown with each answer.
+- The recording covers IPv4 only. Docker gives containers no IPv6 address unless someone switches it on, and our settings do not.
 - The recording does not see name lookups, because Docker does them for the containers. It would see any connection that follows.
 - We did not test sign-in with Microsoft or Google, 20 people at once, thousands of documents, or an update with data in it.
 - Keycloak ran in its test mode without HTTPS. Never run it like that for real.
@@ -52,7 +53,16 @@ What this does not show:
 
 To compare models on your own computer, start [Ollama](https://ollama.com) and run `python3 compare.py`. It gives every model the same passages, so only the answers differ. `crowd.py` measures how long people wait when many ask at once.
 
-The other scripts need a throwaway Linux machine with Docker, 8 GB of memory, 15 GB of free disk, tcpdump, tshark and, for `company.sh`, Chrome. They change `/etc/hosts` and use port 8443. All passwords are made at the start and disappear with the machine.
+To run the test itself, take one fresh machine for each script:
+
+```bash
+export BACKUP_KEY=$(openssl rand -hex 32)   # write it down, the restore needs it
+./trial.sh                                  # about 2 hours and 15 minutes, or 25 minutes with SHORT=1
+./restore.sh                                # second machine, with the same key and the file backup.enc from the first
+./company.sh                                # third machine, needs no key
+```
+
+These scripts need a throwaway Linux machine with Docker, 8 GB of memory, 15 GB of free disk, tcpdump, tshark and, for `company.sh`, Chrome. They change `/etc/hosts` and use port 8443. All passwords are made at the start and disappear with the machine.
 
 The numbers are in `results` and come from two runs of 29 December 2026. The answers, the traffic and the log are from the long run (`log.txt`). The 20 attempts, the offline part and the restore are from a shorter one the same evening (`SHORT=1`, `log-short.txt`), because in the long run the control of attempt 3 did not fit in the model's working memory and proved nothing. It uses a small store since then.
 

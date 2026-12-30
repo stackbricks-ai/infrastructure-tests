@@ -1,7 +1,7 @@
 #!/bin/bash
 # The whole trial: a cluster on the old version, problems, check, corrections, upgrade under traffic, and the way back.
 # ENTRANCE=Cluster OUT=$PWD/results-entrance ./run.sh repeats it with another setting of the entrance. WAY=direct goes back without the backup. CHECK_ONLY=1 stops before the corrections.
-set -uo pipefail; . "$(dirname "$0")/lib.sh"; rm -rf "${O:?}"/*; exec > >(tee $O/log.txt) 2>&1; ALL=$(now); export OWN=shop,shop-copy,office
+set -uo pipefail; . "$(dirname "$0")/lib.sh"; clean; rm -rf "${O:?}"/*; exec > >(tee $O/log.txt) 2>&1; ALL=$(now); export OWN=shop,shop-copy,office
 say "machine: $(nproc) processors, $(free -g | awk '/Mem/{print $2}') GB"; ./tools.sh || exit 1
 KIND_EXTRA=$U/system/cluster.yaml OUT=$O/ready $MOVE/ready.sh || exit 1
 { echo "from	$KUBE"; echo "to	$NEW"; echo "kubectl	$(kubectl version --client -o json | jq -r .clientVersion.gitVersion)"; echo "kind	$(kind version | cut -d' ' -f2)"; echo "helm	$(helm version --short)"; echo "cert-manager	$CERT_OLD, then $CERT_NEW"; echo "entrance	${ENTRANCE:-Local}"; echo "way back	${WAY:-backup}"; } | tee $O/versions.tsv

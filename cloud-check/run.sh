@@ -1,5 +1,7 @@
 #!/bin/bash
-set -uo pipefail; cd "$(dirname "$0")"; O=results; mkdir -p $O; exec > >(tee $O/log.txt) 2>&1
+set -uo pipefail; cd "$(dirname "$0")"
+if kind get clusters 2>/dev/null | grep -qx shop; then echo "A cluster named shop is still there. Remove it first: kind delete cluster --name shop"; exit 1; fi
+O=results; mkdir -p $O; exec > >(tee $O/log.txt) 2>&1
 say() { echo; echo "=== $(date -u +%H:%M:%S) $*"; }
 say "machine: $(nproc) processors, $(free -g | awk '/Mem/{print $2}') GB"
 ./cluster.sh || exit 1

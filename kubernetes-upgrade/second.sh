@@ -1,6 +1,6 @@
 #!/bin/bash
 # The other way: a second cluster on the new version next to the old one. Only the name moves, so the way back is the name again.
-set -uo pipefail; . "$(dirname "$0")/lib.sh"; exec > >(tee $O/log.txt) 2>&1; ALL=$(now); ./tools.sh || exit 1
+set -uo pipefail; . "$(dirname "$0")/lib.sh"; clean; exec > >(tee $O/log.txt) 2>&1; ALL=$(now); ./tools.sh || exit 1
 OUT=$O/ready $MOVE/ready.sh || exit 1; FIRST=$(newip); FAST=1 python3 $MOVE/check.py $SHOP $FIRST $O/first.tsv; free -m
 rm -f $W/stop; python3 $MOVE/traffic.py $SHOP $FIRST $O/traffic_shop.tsv $W/stop & P=$!; event "part: before"; sleep 30
 say "a second cluster on $NEW"; event "part: second cluster built beside the first"; T=$(now); kubectl config use-context kind-shop

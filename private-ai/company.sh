@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Office files and company sign-in. The assistant has no way to the internet from its first start. Run it only on a throwaway machine.
 set -uo pipefail
+if docker volume inspect private-ai_data >/dev/null 2>&1; then echo "This machine already ran one of the tests. Each script needs its own fresh machine."; exit 1; fi
 cd "$(dirname "$0")"; mkdir -p results; exec > >(tee results/company-log.txt) 2>&1
 export PORT=8443 BASE=https://assistant.test:8443 INTERNAL=true MODEL=${MODEL:-qwen3.5:2b} WEBUI_ADMIN_EMAIL=admin@ventidemo.example WEBUI_ADMIN_PASSWORD=$(openssl rand -hex 16) KC_BOOTSTRAP_ADMIN_USERNAME=directory-admin KC_BOOTSTRAP_ADMIN_PASSWORD=$(openssl rand -hex 16)
 CS=$(openssl rand -hex 24)

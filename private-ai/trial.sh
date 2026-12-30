@@ -2,11 +2,13 @@
 # First machine: default settings, then our settings, the safety tests, one hour of traffic, no internet, backup.
 # Nothing is deleted here. Run it only on a throwaway machine.
 set -uo pipefail
+: "${BACKUP_KEY:?Set it first, for example with: export BACKUP_KEY=\$(openssl rand -hex 32)}"
+if docker volume inspect private-ai_data >/dev/null 2>&1; then echo "This machine already ran one of the tests. Each script needs its own fresh machine."; exit 1; fi
 cd "$(dirname "$0")"; mkdir -p results; export SHORT=${SHORT:-}   # SHORT=1 skips the default settings and the long rounds of questions
 LOG=results/log${SHORT:+-short}.txt; : > $LOG; exec > >(tee -a $LOG) 2>&1
 CAP=$(mktemp -d)   # traffic recordings stay outside the results folder
 export PORT=8443 BASE=https://assistant.test:8443   # 443 is taken on the test machine
-export MODEL=${MODEL:-gemma3:1b} WEBUI_ADMIN_EMAIL=admin@ventidemo.example WEBUI_ADMIN_PASSWORD=$(openssl rand -hex 16); MINUTES=${MINUTES:-60}
+export MODEL=${MODEL:-qwen3.5:2b} WEBUI_ADMIN_EMAIL=admin@ventidemo.example WEBUI_ADMIN_PASSWORD=$(openssl rand -hex 16); MINUTES=${MINUTES:-60}
 step(){ echo; echo "== $* ($(date -u +%H:%M:%S))"; }
 wait_up(){ for i in $(seq 1 120); do curl -s -o /dev/null -w '%{http_code}' $2 "$1/health" 2>/dev/null | grep -q 200 && return 0; sleep 2; done; echo "NOT UP: $1"; docker compose logs --tail 40; return 1; }
 subnet(){ docker network inspect -f '{{range .IPAM.Config}}{{.Subnet}}{{end}}' "$1"; }

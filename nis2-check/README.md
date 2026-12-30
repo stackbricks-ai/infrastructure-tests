@@ -10,14 +10,14 @@ This is not the official audit, which only auditors certified by DNSC can do. Wh
 ## Files
 
 - `1_build.sh` builds the servers with their gaps.
-- `2_check.sh` checks the controls and writes one line of evidence for each. It changes no settings.
+- `2_check.sh` checks the controls and writes one line of evidence for each. It changes no settings. It refreshes the list of updates and tries one sign-in with an employee's key.
 - `3_correct.sh` and `3b_logs.sh` make the corrections.
 - `4_tests.sh` tests them: sign-in, networks, alert and restore.
 - `results` holds our run of 27 December 2026.
 
 ## Run it
 
-Use a throwaway Ubuntu machine with internet access. `run.sh` installs LXD, stops Docker and changes the machine's firewall rules, so never run it on a machine that you need. It takes about 20 minutes.
+Use a throwaway Ubuntu machine with internet access. `run.sh` installs LXD, stops Docker and changes the machine's firewall rules, so never run it on a machine that you need. It takes about 20 minutes. Run it once per machine, from a fresh copy of this folder, because the corrections also rewrite the lists in `company`.
 
 ```shell
 ./run.sh

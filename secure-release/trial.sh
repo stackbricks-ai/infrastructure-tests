@@ -4,6 +4,9 @@ set -uo pipefail
 R=results; O=out; mkdir -p $R $O; : > $R/summary.tsv
 say(){ printf '%s\t%s\t%s\n' "$1" "$2" "$3" | tee -a $R/summary.tsv; }
 t0=$SECONDS
+# The trial updates the two components in package.json. Afterwards the old files come back, so it can run again.
+K=$(mktemp -d); cp package.json package-lock.json "$K/"; trap 'cp "$K"/* .; rm -rf "$K" cosign.key cosign.pub' EXIT
+rm -f cosign.key cosign.pub
 syft version | sed -n 's/^Version: */syft /p' | tee $R/tools.txt
 grype version | sed -n 's/^Version: */grype /p' | tee -a $R/tools.txt
 cosign version 2>&1 | sed -n 's/^GitVersion: */cosign /p' | tee -a $R/tools.txt
@@ -39,6 +42,5 @@ say "4 altered program" "checksum $h" "$([ $h -ne 0 ] && echo 'pass, change dete
 ( cd $O && sha256sum after.tar after.cdx.json after.spdx.json > SHA256SUMS )
 cosign verify-blob --key cosign.pub --insecure-ignore-tlog=true --bundle $O/SHA256SUMS.bundle $O/SHA256SUMS >/dev/null 2>&1; v=$?
 say "4 altered program and checksum list" "signature $v" "$([ $v -ne 0 ] && echo 'pass, change detected' || echo FAIL)"
-rm -f cosign.key
 say "time on the build machine" "$((SECONDS-t0)) seconds" "-"
 grep -q FAIL $R/summary.tsv && exit 1 || exit 0

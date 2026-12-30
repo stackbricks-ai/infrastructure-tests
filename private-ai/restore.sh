@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 # Second machine: nothing on it but Docker, this folder, the encrypted backup and its key.
 set -uo pipefail
+: "${BACKUP_KEY:?Set it to the key that trial.sh used}"
+if docker volume inspect private-ai_data >/dev/null 2>&1; then echo "This machine already ran one of the tests. Each script needs its own fresh machine."; exit 1; fi
 cd "$(dirname "$0")"; mkdir -p results; exec > >(tee results/restore-log.txt) 2>&1
 export PORT=8443 BASE=https://assistant.test:8443   # 443 is taken on the test machine
-export MODEL=${MODEL:-gemma3:1b}; T0=$(date +%s); el(){ echo "$(( $(date +%s)-T0 )) s: $*"; }
+export MODEL=${MODEL:-qwen3.5:2b}; T0=$(date +%s); el(){ echo "$(( $(date +%s)-T0 )) s: $*"; }
 openssl enc -d -aes-256-cbc -pbkdf2 -pass "pass:$BACKUP_KEY" -in backup.enc | tar xz && el "backup opened"
 set -a; . ./secret.env; set +a
 echo "127.0.0.1 assistant.test" | sudo tee -a /etc/hosts >/dev/null

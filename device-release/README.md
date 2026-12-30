@@ -41,4 +41,4 @@ To run it:
 ./check.sh 2025.02 2025.02.21
 ```
 
-The build needs Debian 12 with [Buildroot's usual packages](https://buildroot.org/downloads/manual/manual.html#requirement), and as root also `FORCE_UNSAFE_CONFIGURE=1`. The checks need QEMU, Syft, Grype and Cosign. We built each version on its own machine. `sample.py` made the random cases. The signing key is made at the start and disappears with the machine. The numbers are in `results`, from 28 December 2026. Your own numbers will differ with the date.
+The build needs Debian 12 with [Buildroot's usual packages](https://buildroot.org/downloads/manual/manual.html#requirement), and as root also `FORCE_UNSAFE_CONFIGURE=1`. The checks need QEMU, Syft, Grype and Cosign. We built each version on its own machine. `sample.py` made the random cases. We removed the email addresses of the patch authors from the two component lists in `results`. Nothing else in them was changed. The signing key is made at the start and disappears with the machine. The numbers are in `results`, from 28 December 2026. Your own numbers will differ with the date.

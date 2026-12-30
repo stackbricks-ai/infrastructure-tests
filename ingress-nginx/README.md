@@ -39,11 +39,13 @@ Needs Docker, kind, kubectl, helm, jq and Python 3 on Linux. Use a throwaway mac
 ./ready.sh   # only a cluster with the move already done
 ```
 
+Each command needs a machine without the cluster of an earlier run. Remove it with `kind delete cluster --name shop`. `run.sh` empties the `results` folder first.
+
 The test [kubernetes-upgrade](../kubernetes-upgrade) starts from this cluster.
 
 ## What this does not show
 
-- About 20 requests a second from one machine. No heavy load.
+- About 20 requests a second from one machine. No heavy load. A request counts as failed if it gets no answer or an unexpected one.
 - Addresses were remembered for 30 seconds. Real providers can keep them longer, so leave the old gateway running for a day or two.
 - No certificates that renew themselves, no sign-in through another service, no address filters and no custom NGINX snippets.
 - Sticky sessions use a field that is still in the experimental part of Gateway API.

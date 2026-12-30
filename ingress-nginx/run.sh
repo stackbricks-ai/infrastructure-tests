@@ -1,6 +1,6 @@
 #!/bin/bash
 # The whole trial. FAST=1 leaves out the questions that take more than a minute.
-set -uo pipefail; . "$(dirname "$0")/lib.sh"; rm -rf "${O:?}"/*; exec > >(tee $O/log.txt) 2>&1; export FAST=${FAST:-}; ALL=$(now)
+set -uo pipefail; . "$(dirname "$0")/lib.sh"; clean; rm -rf "${O:?}"/*; exec > >(tee $O/log.txt) 2>&1; export FAST=${FAST:-}; ALL=$(now)
 say "machine: $(nproc) processors, $(free -g | awk '/Mem/{print $2}') GB"
 ./1-before.sh || exit 1; OLD=$(oldip)
 { echo "node image	$KUBE"; kubectl version | sed 's/: /\t/'; echo "kind	$(kind version | cut -d' ' -f2)"; echo "helm	$(helm version --short)"; } | tee $O/versions.tsv
