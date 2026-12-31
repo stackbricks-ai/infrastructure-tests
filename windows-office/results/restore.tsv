@@ -1,0 +1,12 @@
+copy of both running machines	52 seconds	13G on the host
+both machines deleted	machines left: 0	-
+both machines written back	18 seconds	-
+domain controller answers	72 seconds	-
+office usable again, from the start of the restore	108 seconds	pass
+domain answers	office.example.test, 6 people	pass
+file server trusts the domain	True	pass
+ana (engineering) opens Engineering	reads 200 files	pass
+bogdan (office) opens Engineering	refused	pass, refused
+bogdan (office) opens Common	reads 201 files	pass
+ana (engineering) opens Management	refused	pass, refused
+files compared with the build	7707E3F7A0D44014 601	pass, identical

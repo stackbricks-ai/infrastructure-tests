@@ -1,0 +1,6 @@
+process,use,owner
+dns,name service of the domain,ana
+Microsoft.ActiveDirectory.WebServices,directory service for administration,ana
+dfsrs,copies the sign-in scripts between domain controllers,ana
+ismserv,directory messaging,ana
+qemu-ga,agent of the virtual machine host,ana

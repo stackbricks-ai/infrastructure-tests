@@ -1,0 +1,14 @@
+DC01 installed and answering	208 seconds
+FS01 installed and answering	211 seconds
+domain office.example.test answers	410 seconds
+people and groups	6 people, 3 groups
+FS01 joined the domain	503 seconds
+folders and files	3 shared folders, 600 files, 120 MB
+domain answers	office.example.test, 6 people	pass
+file server trusts the domain	True	pass
+ana (engineering) opens Engineering	reads 200 files	pass
+bogdan (office) opens Engineering	refused	pass, refused
+bogdan (office) opens Common	reads 200 files	pass
+ana (engineering) opens Management	refused	pass, refused
+files after the build	AF07121A32AD7D87 600	-
+whole build	575 seconds
