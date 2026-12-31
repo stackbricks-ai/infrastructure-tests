@@ -1,8 +1,9 @@
-# NIS2 technical check for one Windows server. Reads only: it changes no settings, accounts, services or files,
+# NIS2 technical check for one Windows server. On a server that is joined to a domain it also reads the accounts of the domain. Reads only: it changes no settings, accounts, services or files,
 # except the result file that it writes. Run it in PowerShell as an administrator, with the customer's administrator present.
 #   .\check-windows.ps1 -Company .\company -Out .\result.tsv
 # Status: in_place, partly, missing, or by_hand when the server alone cannot show the answer.
 # A reading that fails is named in the result, and its control becomes by_hand. It never looks clean.
+# The domain accounts can be read only when the script runs under a domain account or as the system account.
 param([string]$Company = "$PSScriptRoot\company", [string]$Out = "$PSScriptRoot\result.tsv")
 if (-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { Write-Error 'Start PowerShell as an administrator.'; exit 1 }
 $ErrorActionPreference = 'SilentlyContinue'
@@ -26,13 +27,28 @@ $prog = $tcp | ForEach-Object { (Get-Process -Id $_.OwningProcess).ProcessName }
 $unk = $prog | Where-Object { $_ -notin @((Csv 'software.csv').process) }
 St 'ID.AM-02.1' $(if ($unk) { 'partly' } else { 'in_place' }) "programs that accept connections, besides Windows itself: $(List $prog); not on the list: $(List $unk)" 'open ports'
 
-# Sign-in
-$all = @(Get-Reading 'accounts' { Get-LocalUser }); $users = @($all | Where-Object Enabled)
+# Sign-in. A domain controller has no local accounts: there the accounts of the domain take their place.
+$domain = (Get-CimInstance Win32_ComputerSystem).PartOfDomain; $dc = $os.ProductType -eq 2
+$all = @(if (-not $dc) { Get-Reading 'accounts' { Get-LocalUser } }); $users = @($all | Where-Object Enabled)
 $known = @($people.account) + @($people.account | ForEach-Object { "$_-admin" })
 $shared = $users.Name | Where-Object { $_ -notin $known }
 $noexp = $users | Where-Object { -not $_.PasswordRequired } | ForEach-Object Name
-$domain = (Get-CimInstance Win32_ComputerSystem).PartOfDomain
-St 'PR.AA-01.1' $(if ($shared -or $noexp) { 'partly' } else { 'in_place' }) "enabled accounts that belong to no person on the list: $(List $shared); accounts marked as needing no password: $(List $noexp); joined to a domain: $domain$(if ($domain) { ', so check the domain accounts too' })" 'accounts'
+# Domain accounts of people only: the accounts of computers are left out. Administrator groups are followed through groups inside groups.
+$dOn = @(); $dAdm = @(); $loc = @(if (-not $dc) { 'accounts' }); $dom = @(if ($domain) { 'domain accounts' })
+function DirFind($filter, $props) { $q = New-Object DirectoryServices.DirectorySearcher([adsi]'', $filter, [string[]]$props); $q.PageSize = 500; $q.FindAll() }
+if ($domain) {
+  $dAll = @(Get-Reading 'domain accounts' { DirFind '(&(objectCategory=person)(objectClass=user))' 'samaccountname','useraccountcontrol','lastlogontimestamp','whencreated' | ForEach-Object { $p = $_.Properties; $uac = [int]$p['useraccountcontrol'][0]
+    [pscustomobject]@{ Name = [string]$p['samaccountname'][0]; Enabled = -not ($uac -band 2); NoPassword = [bool]($uac -band 32); Last = $(if ($p['lastlogontimestamp'].Count) { [datetime]::FromFileTime($p['lastlogontimestamp'][0]) }); Created = [datetime]$p['whencreated'][0] } } })
+  $dOn = @($dAll | Where-Object Enabled)
+  $dAdm = @(Get-Reading 'domain administrators' { $sid = (New-Object Security.Principal.SecurityIdentifier(([adsi]'').objectSid[0], 0)).Value
+    foreach ($g in "$sid-512", "$sid-518", "$sid-519", 'S-1-5-32-544') { foreach ($grp in DirFind "(objectSid=$g)" 'distinguishedname') { $dn = ([string]$grp.Properties['distinguishedname'][0]).Replace('\', '\5c').Replace('*', '\2a').Replace('(', '\28').Replace(')', '\29')
+      DirFind "(&(objectCategory=person)(objectClass=user)(|(memberOf:1.2.840.113556.1.4.1941:=$dn)(primaryGroupID=$($g.Split('-')[-1]))))" 'samaccountname' | ForEach-Object { [string]$_.Properties['samaccountname'][0] } } } }) | Sort-Object -Unique | Where-Object { $_ -in $dOn.Name }
+}
+$dShared = $dOn.Name | Where-Object { $_ -notin $known }; $dNoPw = @($dOn | Where-Object NoPassword).Name
+$ev = "enabled accounts that belong to no person on the list: $(List $shared); accounts marked as needing no password: $(List $noexp); joined to a domain: $domain"
+if ($dc) { $ev = "a domain controller has no local accounts; joined to a domain: True" }
+if ($domain) { $ev += "; enabled domain accounts that belong to no person on the list: $(List $dShared); domain accounts marked as needing no password: $(List $dNoPw)" }
+St 'PR.AA-01.1' $(if ($shared -or $noexp -or $dShared -or $dNoPw) { 'partly' } else { 'in_place' }) $ev ($loc + $dom)
 $rdp = (Get-Reading 'Remote Desktop setting' { Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server' -Name fDenyTSConnections }).fDenyTSConnections -eq 0
 $nla = (Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp').UserAuthentication -eq 1
 $ssh = (Get-Service sshd).Status -eq 'Running'; $winrm = (Get-Service WinRM).Status -eq 'Running' -and ($tcp.LocalPort -contains 5985 -or $tcp.LocalPort -contains 5986)
@@ -41,13 +57,16 @@ $third = Get-ChildItem $base | ForEach-Object { $id = $_.PSChildName; $dll = (Ge
 $st = if (-not $rdp -and -not $ssh -and -not $winrm) { 'in_place' } elseif ($third) { 'by_hand' } else { 'missing' }
 St 'PR.AA-03.2' $st "Remote Desktop on: $rdp, network level authentication: $nla; SSH on: $ssh; PowerShell remoting on: $winrm; second-step program installed: $(List $third)$(if ($st -ne 'in_place') { '. Try a sign-in with the customer, because a gateway in front may ask for the second step' })" 'Remote Desktop setting','open ports'
 $shut = @($all | Where-Object { -not $_.Enabled }).Name
-$adm = @(Get-Reading 'administrators' { Get-LocalGroupMember -SID S-1-5-32-544 }).Name | ForEach-Object { ($_ -split '\\')[-1] }
-$daily = $adm | Where-Object { $_ -notmatch '-admin$' -and $_ -and $_ -notin 'Administrator','Domain Admins' -and $_ -notin $shut }
+$adm = @(if (-not $dc) { @(Get-Reading 'administrators' { Get-LocalGroupMember -SID S-1-5-32-544 }).Name | ForEach-Object { ($_ -split '\\')[-1] } })
+$daily = @($adm | Where-Object { $_ -notin $shut }) + @($dAdm) | Where-Object { $_ -notmatch '-admin$' -and $_ -and $_ -notin 'Administrator','Domain Admins' } | Sort-Object -Unique
 $laps = [bool](Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\LAPS').BackupDirectory -or [bool](Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Policies\LAPS').BackupDirectory
-St 'PR.AA-05.4' $(if ($daily) { 'missing' } elseif (-not $laps) { 'partly' } else { 'in_place' }) "everyday accounts with administrator rights: $(List $daily); Windows LAPS sets a different administrator password on each machine: $laps" 'accounts','administrators'
+$ev = "everyday accounts with administrator rights: $(List $daily); $(if ($dc) { 'Windows LAPS does not apply: a domain controller has no local administrator' } else { "Windows LAPS sets a different administrator password on each machine: $laps" })"
+if ($domain) { $ev += "; open accounts in the administrator groups of the domain: $(List $dAdm)" }
+St 'PR.AA-05.4' $(if ($daily) { 'missing' } elseif (-not $laps -and -not $dc) { 'partly' } else { 'in_place' }) $ev ($loc + @(if (-not $dc) { 'administrators' }) + $dom + @(if ($domain) { 'domain administrators' }))
 $left = @($people | Where-Object { $_.left -and [datetime]$_.left -le $today }).account
-$open = $users.Name | Where-Object { $_ -in $left -or ($_ -replace '-admin$') -in $left }
-St 'PR.AA-05.5' $(if ($open) { 'missing' } else { 'by_hand' }) "open accounts of people who left: $(List $open); ask who closes accounts, and how fast" 'accounts'
+$open = @($users.Name) + @($dOn.Name) | Where-Object { $_ -and ($_ -in $left -or ($_ -replace '-admin$') -in $left) } | Sort-Object -Unique
+$idle = @($dOn | Where-Object { ($_.Last -and $_.Last -lt $today.AddDays(-90)) -or (-not $_.Last -and $_.Created -lt $today.AddDays(-90)) }).Name
+St 'PR.AA-05.5' $(if ($open) { 'missing' } else { 'by_hand' }) "open accounts of people who left: $(List $open)$(if ($domain) { "; open domain accounts with no sign-in for 90 days: $(List $idle)" }); ask who closes accounts, and how fast" ($loc + $dom)
 
 # Updates. Dates are the end of extended support, from Microsoft's lifecycle pages.
 $end = @{ '9600'='2023-10-10'; '14393'='2027-01-12'; '17763'='2029-01-09'; '20348'='2031-10-14'; '26100'='2034-11-14' }[$os.BuildNumber]

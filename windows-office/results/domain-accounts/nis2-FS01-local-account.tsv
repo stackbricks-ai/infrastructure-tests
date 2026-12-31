@@ -1,0 +1,17 @@
+ID.AM-01.1	in_place	this server is on the equipment list: True; Microsoft Windows Server 2025 Standard Evaluation 10.0.26100
+ID.AM-02.1	in_place	programs that accept connections, besides Windows itself: none; not on the list: none
+PR.AA-01.1	by_hand	NOT READ: domain accounts (Exception calling "FindAll" with "0" argument(s): "The specified domain either does not exist or could not be contacted.). enabled accounts that belong to no person on the list: localadmin; accounts marked as needing no password: localadmin; joined to a domain: True; enabled domain accounts that belong to no person on the list: none; domain accounts marked as needing no password: none
+PR.AA-03.2	missing	Remote Desktop on: False, network level authentication: True; SSH on: False; PowerShell remoting on: True; second-step program installed: none. Try a sign-in with the customer, because a gateway in front may ask for the second step
+PR.AA-05.4	by_hand	NOT READ: domain accounts (Exception calling "FindAll" with "0" argument(s): "The specified domain either does not exist or could not be contacted.), domain administrators (Cannot index into a null array.). everyday accounts with administrator rights: localadmin; Windows LAPS sets a different administrator password on each machine: False; open accounts in the administrator groups of the domain: none
+PR.AA-05.5	by_hand	NOT READ: domain accounts (Exception calling "FindAll" with "0" argument(s): "The specified domain either does not exist or could not be contacted.). open accounts of people who left: none; open domain accounts with no sign-in for 90 days: none; ask who closes accounts, and how fast
+PR.PS-02.1	missing	security updates waiting: 2 KB5137282 KB5143580; last update installed: 2026-01-14; automatic updates on: True; support ends: 2034-11-14
+PR.IR-01.1	partly	firewall off, or open by default, for: none; administration, file and database ports open to every address: 135 445 5985; ports in use: 135 139 445 5985 47001 49664 49665 49666 49667 49690 49698
+PR.IR-01.2	by_hand	this server: (address in the lab network)/24. Scan from an office computer and compare the networks
+PR.PS-04.1	partly	security log: 20 MB, mode Circular, oldest message 0 days old; sent to another machine: Windows forwarding False, programs: none
+PR.PS-04.4	missing	the logs leave this server nowhere, so nothing can notice when they stop
+PR.DS-11.1	missing	Windows Server Backup, last good copy: none, kept on: none, on this same server: False; other backup programs: none. The order asks for almost continuous copies of critical data
+PR.DS-11.2	missing	last recorded restore test: none
+PR.DS-11.3	by_hand	ask to see the copy in the second location, with its date
+PR.DS-11.4	missing	no recorded test to compare with the continuity plan
+PR.DS-11.5	missing	Windows settings (system state) in the last Windows Server Backup copy: False
+

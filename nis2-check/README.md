@@ -25,7 +25,7 @@ Use a throwaway Ubuntu machine with internet access. `run.sh` installs LXD, stop
 
 ## Windows, AWS, Azure and Microsoft 365
 
-`windows/check-windows.ps1` checks one Windows server. We ran it on a temporary Windows Server 2025 machine, before and after fixes, and compared 1,326 settings to show that the check changes none of them. `windows/trial.ps1` builds the gaps, so never run it on a machine that you need.
+`windows/check-windows.ps1` checks one Windows server. We ran it on a temporary Windows Server 2025 machine, before and after fixes, and compared 1,326 settings to show that the check changes none of them. `windows/trial.ps1` builds the gaps, so never run it on a machine that you need. On a server that is joined to a domain the check also reads the accounts of the domain: people who left, accounts that belong to nobody, and everyday accounts in the administrator groups, also through groups inside groups. We tried that part on 31 December 2026 in an invented office with a domain controller and a file server. See `../windows-office`.
 
 `aws/check-aws.py` checks one AWS account with read-only calls. We ran it against [moto](https://github.com/getmoto/moto), a simulated account. The two Systems Manager calls are not supported there, so those answers are untested.
 

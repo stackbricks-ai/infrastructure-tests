@@ -1,0 +1,7 @@
+1	pass	florin named as open on both servers
+2	pass	the machine account DC01$ is not named
+3	pass	administrators read on the domain controller
+4	pass	scanner named on both servers
+5	pass	dan named as an everyday administrator on both servers
+6	pass	elena, inside a group inside Domain Admins, named on both servers
+7	pass	under a local account the three controls say NOT READ and by_hand
